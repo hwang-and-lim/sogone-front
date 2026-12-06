@@ -1,0 +1,21 @@
+import { ApiError } from "@/lib/api/client";
+
+/** 인증 API 오류 코드를 화면 문구로 바꿔요 */
+const MESSAGES: Record<string, string> = {
+  INVALID_CREDENTIALS: "이메일 또는 비밀번호가 맞지 않아요.",
+  ACCOUNT_LOCKED: "여러 번 틀려서 잠시 잠겼어요. 잠시 후 다시 시도해 주세요.",
+  INVALID_EMAIL: "이메일 형식을 확인해 주세요.",
+  NOT_VERIFY_EMAIL: "이메일 인증을 먼저 마쳐 주세요.",
+  NO_MATCH_CODE: "인증 코드가 맞지 않아요.",
+  TOO_MANY_ATTEMPTS: "요청이 너무 많아요. 잠시 후 다시 시도해 주세요.",
+  DUPLICATE_EMAIL: "이미 가입한 이메일이에요.",
+  DUPLICATE_NICKNAME: "이미 쓰고 있는 닉네임이에요.",
+  USER_RESTRICTED: "이용이 제한된 계정이에요.",
+};
+
+export function authErrorMessage(error: unknown) {
+  if (error instanceof ApiError) {
+    return MESSAGES[error.code] ?? error.message;
+  }
+  return "요청을 처리하지 못했어요. 잠시 후 다시 시도해 주세요.";
+}

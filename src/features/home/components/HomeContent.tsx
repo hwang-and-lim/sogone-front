@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useCallback, useState } from "react";
-import { AmbientBackground } from "@/components/ui/AmbientBackground";
 import { ApiError } from "@/lib/api/client";
 import { useAsync } from "@/hooks/useAsync";
 import { addToWishlist, getHome, removeFromWishlist, reportImpression } from "../api";
@@ -25,11 +24,9 @@ export function HomeContent() {
 function HomeView({ data }: { data: HomeResponse }) {
   const wishlist = useWishlist(data);
   const today = data.today.items[0];
-  const backgroundTracks = [...data.today.items, ...data.sections.flatMap((s) => s.items)].map((i) => i.track);
 
   return (
     <div className="flex flex-col gap-10 sm:gap-14">
-      <AmbientBackground tracks={backgroundTracks} />
       <Greeting nickname={data.greeting.nickname} ratingCount={data.greeting.ratingCount} />
 
       {today && (
