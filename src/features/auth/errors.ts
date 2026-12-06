@@ -11,6 +11,9 @@ const MESSAGES: Record<string, string> = {
   DUPLICATE_EMAIL: "이미 가입한 이메일이에요.",
   DUPLICATE_NICKNAME: "이미 쓰고 있는 닉네임이에요.",
   USER_RESTRICTED: "이용이 제한된 계정이에요.",
+  INVALID_SOCIAL_TOKEN: "로그인 정보를 확인하지 못했어요. 다시 시도해 주세요.",
+  UNSUPPORTED_PROVIDER: "지원하지 않는 로그인 방법이에요.",
+  EXTERNAL_API_UNAVAILABLE: "로그인 서비스에 잠시 연결할 수 없어요. 잠시 후 다시 시도해 주세요.",
 };
 
 export function authErrorMessage(error: unknown) {

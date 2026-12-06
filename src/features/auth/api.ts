@@ -26,6 +26,28 @@ export async function login(email: string, password: string) {
   );
 }
 
+/**
+ * 1-4 소셜 로그인·가입. 카카오(웹)는 인가 코드(code), Google·Apple은 ID 토큰(token)을 보내요.
+ * 처음이면 가입하고 isNewUser: true가 와요
+ */
+export async function socialLogin(
+  provider: "kakao" | "google" | "apple",
+  credential: { code?: string; token?: string; nickname?: string | null },
+) {
+  if (USE_MOCK) return saveToken({ accessToken: "mock-token", isNewUser: false });
+  return saveToken(
+    await apiFetch<TokenResponse>(`/api/auth/social/${provider}`, {
+      method: "POST",
+      body: {
+        token: credential.token ?? null,
+        code: credential.code ?? null,
+        nickname: credential.nickname ?? null,
+        platform: PLATFORM,
+      },
+    }),
+  );
+}
+
 /** 1-3 이메일 가입. 1-1에서 인증을 마친 이메일만 가입할 수 있어요 */
 export async function signup(input: { email: string; password: string; nickname: string }) {
   if (USE_MOCK) return saveToken({ accessToken: "mock-token", isNewUser: true });
