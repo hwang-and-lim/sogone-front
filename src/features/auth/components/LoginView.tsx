@@ -1,14 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { AmbientBackground } from "@/components/ui/AmbientBackground";
 import { MailIcon } from "@/components/ui/icons";
 import { fallbackGradient } from "@/lib/artwork";
 import { EmailAuthModal, type EmailAuthMode } from "./EmailAuthModal";
 
-// 배경과 표지에 쓸 색 (실제 앨범아트 대신 그라데이션)
+// 표지에 쓸 색 (실제 앨범아트 대신 그라데이션)
 const SEEDS = ["sogone-a", "sogone-b", "sogone-c", "sogone-d"];
-const AMBIENT = SEEDS.map((appleId) => ({ appleId, artworkUrl: null }));
 
 /** 로그인 첫 화면 (디자인: w-01-login) */
 export function LoginView() {
@@ -19,7 +17,6 @@ export function LoginView() {
 
   return (
     <div className="mx-auto flex max-w-[400px] flex-col items-center pt-4 text-center sm:pt-10">
-      <AmbientBackground tracks={AMBIENT} />
       <CoverArt />
 
       <h1 className="mt-8 text-[30px] font-extrabold tracking-tight">소곤</h1>
