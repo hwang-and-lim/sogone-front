@@ -86,7 +86,7 @@ function SocialButton({
     <button
       type="button"
       onClick={onClick}
-      className={`relative flex h-[52px] w-full items-center justify-center rounded-md px-12 text-[15px] font-bold transition hover:brightness-[1.03] [&>svg]:absolute [&>svg]:left-5 ${className}`}
+      className={`flex h-[52px] w-full items-center justify-center gap-2 rounded-md px-5 text-[15px] font-bold transition hover:brightness-[1.03] ${className}`}
     >
       {children}
     </button>
