@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Suspense } from "react";
 
 const NAV_ITEMS = [
   { href: "/", label: "홈" },
@@ -9,14 +10,28 @@ const NAV_ITEMS = [
   { href: "/community", label: "커뮤니티" },
 ] as const;
 
+/**
+ * 주요 메뉴. 주소를 읽는 부분은 Suspense로 감싸서,
+ * 주소를 빌드 때 알 수 없는 화면(곡 상세 등)에서도 헤더를 미리 그려 둘 수 있게 해요
+ */
 export function MainNav() {
-  const pathname = usePathname();
+  return (
+    <Suspense fallback={<NavLinks pathname={null} />}>
+      <CurrentNav />
+    </Suspense>
+  );
+}
 
+function CurrentNav() {
+  return <NavLinks pathname={usePathname()} />;
+}
+
+function NavLinks({ pathname }: { pathname: string | null }) {
   return (
     <nav aria-label="주요 메뉴">
       <ul className="flex items-center gap-4 text-sm sm:gap-6 sm:text-[15px]">
         {NAV_ITEMS.map(({ href, label }) => {
-          const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
+          const active = pathname !== null && (href === "/" ? pathname === "/" : pathname.startsWith(href));
           return (
             <li key={href}>
               <Link

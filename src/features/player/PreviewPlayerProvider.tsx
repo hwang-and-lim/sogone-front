@@ -7,6 +7,9 @@ type PreviewPlayer = {
   playingId: string | null;
   /** 같은 곡이면 멈추고, 다른 곡이면 그 곡을 처음부터 재생해요 */
   toggle: (appleId: string, previewUrl: string) => void;
+  /** 재생 위치(초). 재생 중인 곡에만 의미가 있어요 */
+  currentTime: number;
+  duration: number;
 };
 
 const PreviewPlayerContext = createContext<PreviewPlayer | null>(null);
@@ -15,17 +18,24 @@ const PreviewPlayerContext = createContext<PreviewPlayer | null>(null);
 export function PreviewPlayerProvider({ children }: { children: React.ReactNode }) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [playingId, setPlayingId] = useState<string | null>(null);
+  const [time, setTime] = useState({ currentTime: 0, duration: 0 });
 
   useEffect(() => {
     const audio = new Audio();
     const stop = () => setPlayingId(null);
+    const tick = () =>
+      setTime({ currentTime: audio.currentTime, duration: Number.isFinite(audio.duration) ? audio.duration : 0 });
     audio.addEventListener("ended", stop);
     audio.addEventListener("error", stop);
+    audio.addEventListener("timeupdate", tick);
+    audio.addEventListener("loadedmetadata", tick);
     audioRef.current = audio;
     return () => {
       audio.pause();
       audio.removeEventListener("ended", stop);
       audio.removeEventListener("error", stop);
+      audio.removeEventListener("timeupdate", tick);
+      audio.removeEventListener("loadedmetadata", tick);
     };
   }, []);
 
@@ -41,13 +51,14 @@ export function PreviewPlayerProvider({ children }: { children: React.ReactNode 
       }
 
       audio.src = previewUrl;
+      setTime({ currentTime: 0, duration: 0 });
       setPlayingId(appleId);
       audio.play().catch(() => setPlayingId(null));
     },
     [playingId],
   );
 
-  return <PreviewPlayerContext value={{ playingId, toggle }}>{children}</PreviewPlayerContext>;
+  return <PreviewPlayerContext value={{ playingId, toggle, ...time }}>{children}</PreviewPlayerContext>;
 }
 
 export function usePreviewPlayer() {
