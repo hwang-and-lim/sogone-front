@@ -1,4 +1,5 @@
 import { apiFetch, USE_MOCK } from "@/lib/api/client";
+import { rememberMockSession } from "@/lib/auth/session";
 import { setAccessToken } from "@/lib/auth/token";
 
 // API 문서 1장 인증
@@ -10,6 +11,7 @@ const PLATFORM = "WEB";
 /** 로그인·가입이 끝나면 토큰을 저장하고, 온보딩이 필요한지 돌려줘요 */
 function saveToken({ accessToken, isNewUser }: TokenResponse) {
   setAccessToken(accessToken);
+  rememberMockSession(true);
   return { isNewUser };
 }
 
@@ -59,4 +61,5 @@ export async function logout() {
     await apiFetch<null>("/api/auth/logout", { method: "POST" }).catch(() => {});
   }
   setAccessToken(null);
+  rememberMockSession(false);
 }
