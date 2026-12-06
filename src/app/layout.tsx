@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { GlassBackdrop } from "@/components/layout/GlassBackdrop";
 import { PreviewPlayerProvider } from "@/features/player/PreviewPlayerProvider";
 import "./globals.css";
 
@@ -22,6 +23,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="ko" className={`${pretendard.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
+        <GlassBackdrop />
         <PreviewPlayerProvider>{children}</PreviewPlayerProvider>
       </body>
     </html>
