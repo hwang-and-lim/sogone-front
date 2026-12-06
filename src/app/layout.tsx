@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { SiteFooter } from "@/components/layout/SiteFooter";
-import { SiteHeader } from "@/components/layout/SiteHeader";
 import { PreviewPlayerProvider } from "@/features/player/PreviewPlayerProvider";
 import "./globals.css";
 
@@ -24,11 +22,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="ko" className={`${pretendard.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
-        <PreviewPlayerProvider>
-          <SiteHeader />
-          <main className="page-container flex-1 pt-8 sm:pt-10">{children}</main>
-          <SiteFooter />
-        </PreviewPlayerProvider>
+        <PreviewPlayerProvider>{children}</PreviewPlayerProvider>
       </body>
     </html>
   );
