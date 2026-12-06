@@ -7,7 +7,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
     <>
       <header className="glass-bar sticky top-0 z-30">
         <div className="page-container flex h-16">
-          <Link href="/login" aria-label="소곤" className="flex shrink-0 items-center">
+          <Link href="/" aria-label="소곤 홈" className="flex shrink-0 items-center">
             <Logo />
           </Link>
         </div>
