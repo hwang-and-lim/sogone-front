@@ -82,10 +82,6 @@ export function OnboardingFlow() {
           selected={artists}
           onToggle={toggleArtist}
           onNext={() => go(3)}
-          onSkip={() => {
-            setArtists([]);
-            go(3);
-          }}
         />
       )}
       {step === 3 && (

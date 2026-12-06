@@ -13,11 +13,10 @@ type ArtistStepProps = {
   selected: Artist[];
   onToggle: (artist: Artist) => void;
   onNext: () => void;
-  onSkip: () => void;
 };
 
 /** 2/3 아티스트 선택 (디자인: w-03-artists) */
-export function ArtistStep({ genres, selected, onToggle, onNext, onSkip }: ArtistStepProps) {
+export function ArtistStep({ genres, selected, onToggle, onNext }: ArtistStepProps) {
   const [query, setQuery] = useState("");
   const q = useDebouncedValue(query.trim());
   const searching = q.length >= 2;
@@ -38,7 +37,7 @@ export function ArtistStep({ genres, selected, onToggle, onNext, onSkip }: Artis
       <StepHeader
         step={2}
         title="즐겨 듣는 아티스트가 있나요?"
-        description={`${genres.map((g) => g.name).join(", ")} 아티스트 중에서 보여드려요. 건너뛰어도 괜찮아요.`}
+        description={`${genres.map((g) => g.name).join(", ")} 아티스트 중에서 1명 이상 골라 주세요.`}
       />
 
       <div className="mt-5">
@@ -52,7 +51,7 @@ export function ArtistStep({ genres, selected, onToggle, onNext, onSkip }: Artis
         )}
         {list.status === "success" && list.data.length === 0 && (
           <p className="py-10 text-center text-sm text-muted">
-            {searching ? "검색 결과가 없어요." : "보여드릴 아티스트가 없어요."}
+            {searching ? "검색 결과가 없어요." : "보여드릴 아티스트가 없어요. 검색해서 골라 주세요."}
           </p>
         )}
         {list.status === "success" && (
@@ -87,9 +86,9 @@ export function ArtistStep({ genres, selected, onToggle, onNext, onSkip }: Artis
       </div>
 
       <StepFooter>
-        <button type="button" onClick={onSkip} className="h-11 text-[15px] text-muted hover:text-ink">
-          건너뛰기
-        </button>
+        <p className="text-[13px] text-muted" aria-live="polite">
+          {selected.length}명 골랐어요
+        </p>
         <Button onClick={onNext} disabled={selected.length === 0} className="px-6">
           다음
         </Button>

@@ -14,7 +14,7 @@ export function StepHeader({ step, title, description }: { step: number; title: 
   );
 }
 
-/** 아래쪽 버튼 줄: 왼쪽 안내·건너뛰기, 오른쪽 다음 */
+/** 아래쪽 버튼 줄: 왼쪽 고른 개수, 오른쪽 다음 */
 export function StepFooter({ children }: { children: ReactNode }) {
   return <div className="mt-8 flex items-center justify-between gap-4">{children}</div>;
 }
