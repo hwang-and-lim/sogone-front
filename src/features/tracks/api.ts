@@ -6,7 +6,27 @@ import type { PostCard, RateResponse, ReviewItem, SimilarTrack, TrackDetail } fr
 /** 5-3 곡 상세. 없으면 404 TRACK_NOT_FOUND */
 export async function getTrack(appleId: string): Promise<TrackDetail> {
   if (USE_MOCK) return mockTrackDetail(appleId);
-  return apiFetch<TrackDetail>(`/api/tracks/${appleId}`);
+  return normalizeTrack(await apiFetch<RawTrackDetail>(`/api/tracks/${appleId}`));
+}
+
+/** 실제 서버 응답은 문서와 조금 달라요 (artistDisplayName, appleId 없는 artists, 비로그인 때 빠지는 필드) */
+type RawTrackDetail = Omit<TrackDetail, "artistName" | "artists" | "topTags" | "inWishlist"> & {
+  artistName?: string;
+  artistDisplayName?: string;
+  artists?: { appleId?: string; name: string; role?: string }[];
+  topTags?: TrackDetail["topTags"];
+  inWishlist?: boolean;
+};
+
+function normalizeTrack({ artistName, artistDisplayName, artists, topTags, inWishlist, ...rest }: RawTrackDetail): TrackDetail {
+  return {
+    ...rest,
+    artistName: artistName ?? artistDisplayName ?? "",
+    // appleId가 없으면 아티스트 화면으로 보낼 수 없어서 링크 없이 이름만 보여 줘요
+    artists: (artists ?? []).flatMap((a) => (a.appleId ? [{ appleId: a.appleId, name: a.name, role: a.role ?? "MAIN" }] : [])),
+    topTags: topTags ?? [],
+    inWishlist: inWishlist ?? false,
+  };
 }
 
 /** 5-4 비슷한 곡 */
