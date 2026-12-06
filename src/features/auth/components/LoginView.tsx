@@ -100,11 +100,11 @@ function CoverArt() {
     <div aria-hidden className="relative h-[150px] w-[220px]">
       <div className="absolute left-[70px] top-[6px] size-[136px] rounded-full bg-[radial-gradient(circle,#e9e7df_0_6%,#3a3a3a_7%_15%,#1c1c1c_16%_100%)] shadow-lg" />
       <div
-        className="absolute left-[8px] top-[18px] size-[118px] -rotate-[8deg] rounded-xl shadow-[0_12px_28px_rgb(21_25_26/0.22)]"
+        className="absolute left-[8px] top-[18px] size-[118px] -rotate-[8deg] shadow-[0_12px_28px_rgb(21_25_26/0.22)]"
         style={{ background: fallbackGradient(SEEDS[0]) }}
       />
       <div
-        className="absolute left-[54px] top-[10px] size-[124px] rotate-[6deg] rounded-xl shadow-[0_14px_32px_rgb(21_25_26/0.25)]"
+        className="absolute left-[54px] top-[10px] size-[124px] rotate-[6deg] shadow-[0_14px_32px_rgb(21_25_26/0.25)]"
         style={{ background: fallbackGradient(SEEDS[1]) }}
       />
     </div>
