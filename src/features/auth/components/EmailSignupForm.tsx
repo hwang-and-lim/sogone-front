@@ -187,7 +187,7 @@ export function EmailSignupForm({ onSuccess, onSwitch }: EmailSignupFormProps) {
         </p>
       )}
 
-      <Button type="submit" disabled={!canSubmit || busy === "submit"} className="h-[50px]">
+      <Button type="submit" disabled={!canSubmit || busy === "submit"}>
         {busy === "submit" ? "가입하는 중…" : "가입하기"}
       </Button>
       <SwitchLink question="이미 계정이 있나요?" action="로그인" onClick={onSwitch} />

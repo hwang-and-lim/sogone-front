@@ -57,7 +57,7 @@ export function EmailLoginForm({ onSuccess, onSwitch }: EmailLoginFormProps) {
           {error}
         </p>
       )}
-      <Button type="submit" disabled={pending} className="mt-1 h-[50px]">
+      <Button type="submit" disabled={pending} className="mt-1">
         {pending ? "로그인하는 중…" : "로그인"}
       </Button>
       <SwitchLink question="아직 계정이 없나요?" action="가입하기" onClick={onSwitch} />
