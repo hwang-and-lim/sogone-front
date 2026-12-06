@@ -26,17 +26,21 @@ export function LoginView() {
       <p className="mt-2 text-base text-ink-sub">들어본 곡에 별점을 남기면 다음에 들을 곡을 골라 드려요</p>
 
       <div className="mt-9 flex w-full flex-col gap-2.5">
-        <SocialButton onClick={() => showPreparing("카카오")} className="rounded-md bg-[#fee500] text-[#191919]">
-          <KakaoIcon /> 카카오로 시작하기
+        <SocialButton onClick={() => showPreparing("카카오")} className="bg-[#fee500] text-[#191919]">
+          <KakaoIcon />
+          카카오로 시작하기
         </SocialButton>
-        <SocialButton onClick={() => showPreparing("Google")} className="glass rounded-full text-ink">
-          <GoogleIcon /> Google로 시작하기
+        <SocialButton onClick={() => showPreparing("Google")} className="bg-white text-ink shadow-[inset_0_0_0_1px_var(--color-line)]">
+          <GoogleIcon />
+          Google로 시작하기
         </SocialButton>
-        <SocialButton onClick={() => showPreparing("Apple")} className="rounded-md bg-black text-[#f8f8f3]">
-          <AppleIcon /> Apple로 시작하기
+        <SocialButton onClick={() => showPreparing("Apple")} className="bg-black text-[#f8f8f3]">
+          <AppleIcon />
+          Apple로 시작하기
         </SocialButton>
-        <SocialButton onClick={() => setMode("signup")} className="glass rounded-full text-ink">
-          <MailIcon className="size-5" /> 이메일로 시작하기
+        <SocialButton onClick={() => setMode("signup")} className="glass text-ink">
+          <MailIcon className="size-5" />
+          이메일로 시작하기
         </SocialButton>
       </div>
 
@@ -82,7 +86,7 @@ function SocialButton({
     <button
       type="button"
       onClick={onClick}
-      className={`flex h-[52px] w-full items-center justify-center gap-2.5 text-[15px] font-bold transition hover:brightness-[1.03] ${className}`}
+      className={`relative flex h-[52px] w-full items-center justify-center rounded-md px-12 text-[15px] font-bold transition hover:brightness-[1.03] [&>svg]:absolute [&>svg]:left-5 ${className}`}
     >
       {children}
     </button>
