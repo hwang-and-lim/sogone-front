@@ -13,10 +13,11 @@ type ArtistStepProps = {
   selected: Artist[];
   onToggle: (artist: Artist) => void;
   onNext: () => void;
+  onBack: () => void;
 };
 
 /** 2/3 아티스트 선택 (디자인: w-03-artists) */
-export function ArtistStep({ genres, selected, onToggle, onNext }: ArtistStepProps) {
+export function ArtistStep({ genres, selected, onToggle, onNext, onBack }: ArtistStepProps) {
   const [query, setQuery] = useState("");
   const q = useDebouncedValue(query.trim());
   const searching = q.length >= 2;
@@ -31,11 +32,13 @@ export function ArtistStep({ genres, selected, onToggle, onNext }: ArtistStepPro
   const suggested = useAsync(loadSuggested);
   const results = useAsync(loadSearch);
   const list = searching ? results : suggested;
+  const artists = list.data ? (searching ? list.data : withSelected(list.data, selected)) : [];
 
   return (
     <section>
       <StepHeader
         step={2}
+        onBack={onBack}
         title="즐겨 듣는 아티스트가 있나요?"
         description={`${genres.map((g) => g.name).join(", ")} 아티스트 중에서 1명 이상 골라 주세요.`}
       />
@@ -49,14 +52,14 @@ export function ArtistStep({ genres, selected, onToggle, onNext }: ArtistStepPro
         {list.status === "error" && (
           <p className="py-6 text-center text-sm text-accent-strong">아티스트를 불러오지 못했어요.</p>
         )}
-        {list.status === "success" && list.data.length === 0 && (
+        {list.status === "success" && artists.length === 0 && (
           <p className="py-6 text-center text-sm text-muted">
             {searching ? "검색 결과가 없어요." : "보여드릴 아티스트가 없어요. 검색해서 골라 주세요."}
           </p>
         )}
         {list.status === "success" && (
           <ul className="grid grid-cols-3 gap-x-4 gap-y-6 sm:grid-cols-5 md:grid-cols-7">
-            {list.data.map((artist) => {
+            {artists.map((artist) => {
               const on = selected.some((a) => a.appleId === artist.appleId);
               return (
                 <li key={artist.appleId}>
@@ -95,6 +98,11 @@ export function ArtistStep({ genres, selected, onToggle, onNext }: ArtistStepPro
       </StepFooter>
     </section>
   );
+}
+
+/** 장르를 바꾸거나 검색해서 고른 아티스트도 다시 뺄 수 있게 맨 앞에 보여요 */
+function withSelected(suggested: Artist[], selected: Artist[]) {
+  return [...selected.filter((s) => !suggested.some((a) => a.appleId === s.appleId)), ...suggested];
 }
 
 /** 여러 장르에 겹친 아티스트는 한 번만 보여요 */
