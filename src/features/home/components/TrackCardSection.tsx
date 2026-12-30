@@ -13,7 +13,7 @@ export function TrackCardSection({ section }: { section: RecommendationSection }
   return (
     <section aria-labelledby={headingId}>
       <SectionHeader id={headingId} title={section.title} />
-      <ul className="-mx-5 flex snap-x scroll-px-5 gap-4 sm:scroll-px-8 overflow-x-auto px-5 pb-2 sm:-mx-8 sm:px-8 lg:mx-0 lg:grid lg:grid-cols-6 lg:overflow-visible lg:px-0">
+      <ul className="-mx-4 flex snap-x scroll-px-4 gap-4 overflow-x-auto px-4 pb-2 sm:-mx-6 sm:scroll-px-6 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-6 lg:overflow-visible lg:px-0">
         {section.items.map((item) => (
           <li key={item.impressionId} className="w-[130px] shrink-0 snap-start lg:w-auto">
             <Link
@@ -31,7 +31,7 @@ export function TrackCardSection({ section }: { section: RecommendationSection }
                 sizes="(min-width: 1024px) 110px, 130px"
                 vinyl
               />
-              <p className="mt-2.5 truncate text-sm font-medium text-ink group-hover:underline">{item.track.title}</p>
+              <p className="mt-2 truncate text-sm font-medium text-ink group-hover:underline">{item.track.title}</p>
               <p className="truncate text-[13px] text-muted">{item.track.artistName}</p>
             </Link>
           </li>

@@ -33,14 +33,14 @@ export function SocialCallback({ provider }: { provider: string }) {
 
   if (error) {
     return (
-      <div className="mx-auto flex max-w-[400px] flex-col items-center gap-4 pt-16 text-center">
+      <div className="mx-auto flex min-h-80 max-w-[400px] flex-col items-center justify-center gap-2 text-center">
         <h1 className="text-xl font-bold">로그인하지 못했어요</h1>
         <p role="alert" className="text-sm text-ink-sub">
           {error}
         </p>
         <Link
           href="/login"
-          className="mt-2 inline-flex h-[52px] items-center rounded-full bg-accent px-6 text-[15px] font-bold text-white"
+          className="mt-4 inline-flex h-[52px] items-center rounded-full bg-accent px-6 text-[15px] font-bold text-white"
         >
           로그인 화면으로
         </Link>
@@ -49,7 +49,7 @@ export function SocialCallback({ provider }: { provider: string }) {
   }
 
   return (
-    <div role="status" aria-label="로그인하는 중" className="flex flex-col items-center gap-4 pt-24">
+    <div role="status" aria-label="로그인하는 중" className="flex min-h-80 flex-col items-center justify-center gap-4">
       <span className="size-6 animate-spin rounded-full border-2 border-ink/15 border-t-accent" />
       <p className="text-sm text-ink-sub">로그인하는 중이에요</p>
     </div>

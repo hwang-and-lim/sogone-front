@@ -4,10 +4,10 @@ export function TrackDetailSkeleton() {
     <div
       role="status"
       aria-label="곡 정보를 불러오는 중"
-      className="grid animate-pulse gap-x-14 gap-y-8 md:grid-cols-[minmax(0,1fr)_340px]"
+      className="grid animate-pulse gap-6 md:grid-cols-[minmax(0,1fr)_340px]"
     >
-      <div className="flex flex-col gap-8">
-        <div className="flex items-center gap-5">
+      <div className="flex flex-col gap-6">
+        <div className="flex items-center gap-4">
           <div className="size-[110px] rounded-sm bg-ink/10" />
           <div className="flex flex-col gap-2">
             <div className="h-9 w-56 rounded bg-ink/10" />

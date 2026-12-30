@@ -14,7 +14,7 @@ export function ForYouSection({ section }: { section: RecommendationSection }) {
   return (
     <section aria-labelledby={headingId}>
       <SectionHeader id={headingId} title={section.title} />
-      <ul className="grid gap-x-8 md:grid-cols-2">
+      <ul className="grid gap-x-6 md:grid-cols-2">
         {section.items.map((item) => (
           <li key={item.impressionId} className="border-t border-line">
             <Link

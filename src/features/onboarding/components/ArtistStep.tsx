@@ -40,22 +40,22 @@ export function ArtistStep({ genres, selected, onToggle, onNext }: ArtistStepPro
         description={`${genres.map((g) => g.name).join(", ")} 아티스트 중에서 1명 이상 골라 주세요.`}
       />
 
-      <div className="mt-5">
+      <div className="mt-6">
         <SearchField label="아티스트 검색" value={query} onChange={(e) => setQuery(e.target.value)} />
       </div>
 
       <div className="mt-6 min-h-[264px]">
-        {list.status === "loading" && <p className="py-10 text-center text-sm text-muted">불러오는 중…</p>}
+        {list.status === "loading" && <p className="py-6 text-center text-sm text-muted">불러오는 중…</p>}
         {list.status === "error" && (
-          <p className="py-10 text-center text-sm text-accent-strong">아티스트를 불러오지 못했어요.</p>
+          <p className="py-6 text-center text-sm text-accent-strong">아티스트를 불러오지 못했어요.</p>
         )}
         {list.status === "success" && list.data.length === 0 && (
-          <p className="py-10 text-center text-sm text-muted">
+          <p className="py-6 text-center text-sm text-muted">
             {searching ? "검색 결과가 없어요." : "보여드릴 아티스트가 없어요. 검색해서 골라 주세요."}
           </p>
         )}
         {list.status === "success" && (
-          <ul className="grid grid-cols-3 gap-x-3 gap-y-5 sm:grid-cols-5 md:grid-cols-7">
+          <ul className="grid grid-cols-3 gap-x-4 gap-y-6 sm:grid-cols-5 md:grid-cols-7">
             {list.data.map((artist) => {
               const on = selected.some((a) => a.appleId === artist.appleId);
               return (
@@ -89,7 +89,7 @@ export function ArtistStep({ genres, selected, onToggle, onNext }: ArtistStepPro
         <p className="text-[13px] text-muted" aria-live="polite">
           {selected.length}명 골랐어요
         </p>
-        <Button onClick={onNext} disabled={selected.length === 0} className="px-6">
+        <Button onClick={onNext} disabled={selected.length === 0}>
           다음
         </Button>
       </StepFooter>

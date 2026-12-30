@@ -8,7 +8,7 @@ export function CommunitySection({ title, posts }: { title: string; posts: PostC
   return (
     <section aria-labelledby="section-community">
       <SectionHeader id="section-community" title={title} moreHref="/community" />
-      <ul className="grid gap-5 md:grid-cols-3 md:gap-5">
+      <ul className="grid gap-x-6 md:grid-cols-3">
         {posts.map((post) => (
           <li key={post.postId}>
             <CommunityCard post={post} />
@@ -26,7 +26,7 @@ function CommunityCard({ post }: { post: PostCard }) {
     <Link
       href={`/community/posts/${post.postId}`}
       prefetch={false}
-      className="group flex h-full flex-col glass-card rounded-[20px] p-5 transition hover:bg-white/60"
+      className="group flex h-full flex-col border-t border-line py-4"
     >
       <div className="flex gap-2" aria-hidden>
         {covers.map((cover) => (
@@ -35,12 +35,12 @@ function CommunityCard({ post }: { post: PostCard }) {
           </div>
         ))}
       </div>
-      <p className="mt-3.5 line-clamp-2 text-[15px] font-bold text-ink group-hover:underline">{post.title}</p>
-      <div className="mt-auto flex items-center justify-between pt-3 text-[13px] text-muted">
+      <p className="mt-2 line-clamp-2 text-[15px] font-bold text-ink group-hover:underline">{post.title}</p>
+      <div className="mt-auto flex items-center justify-between pt-2 text-[13px] text-muted">
         <span>
           {post.user.nickname}님의 추천 {post.attachments.length}곡
         </span>
-        <span className="inline-flex items-center gap-1">
+        <span className="inline-flex items-center gap-2">
           <HeartIcon className="size-4" />
           <span className="sr-only">좋아요</span>
           {post.likeCount.toLocaleString("ko-KR")}

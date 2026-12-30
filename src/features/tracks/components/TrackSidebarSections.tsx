@@ -15,14 +15,14 @@ export function RatingDistribution({ rating }: { rating: RatingDetail }) {
   const strong = [...stars].sort((a, b) => b - a).slice(0, 2);
 
   return (
-    <section>
+    <section className="glass-card rounded-[20px] p-6">
       <SideHeading>별점 분포</SideHeading>
-      <ul className="mt-4 flex flex-col gap-2">
+      <ul className="mt-2 flex flex-col gap-2">
         {[5, 4, 3, 2, 1].map((star) => {
           const n = stars[star - 1];
           const percent = total === 0 ? 0 : Math.round((n / total) * 100);
           return (
-            <li key={star} className="flex items-center gap-3 text-[13px] text-muted">
+            <li key={star} className="flex items-center gap-2 text-[13px] text-muted">
               <span className="w-7 shrink-0">{star}점</span>
               <span className="glass h-2 flex-1 overflow-hidden rounded">
                 <span
@@ -42,15 +42,15 @@ export function RatingDistribution({ rating }: { rating: RatingDetail }) {
 export function TopTags({ tags }: { tags: TrackDetail["topTags"] }) {
   if (tags.length === 0) return null;
   return (
-    <section>
+    <section className="glass-card rounded-[20px] p-6">
       <SideHeading>많이 붙은 태그</SideHeading>
-      <ul className="mt-4 flex flex-wrap gap-2">
+      <ul className="mt-2 flex flex-wrap gap-2">
         {tags.map((tag) => (
           <li key={tag.id}>
             <Link
               href={`/tags/${tag.id}`}
               prefetch={false}
-              className="glass inline-flex h-8 items-center rounded-2xl px-[15px] text-[13px] font-medium ring-1 ring-line ring-inset hover:bg-white/60"
+              className="glass inline-flex h-12 items-center rounded-full px-4 text-[13px] font-medium ring-1 ring-line ring-inset hover:bg-white/60"
             >
               #{tag.name}
             </Link>
@@ -71,10 +71,10 @@ const SERVICES: { key: keyof StreamingLinks; label: string; className: string }[
 /** 다른 앱에서 듣기. 서버가 만든 링크를 그대로 써요 */
 export function ListenLinks({ links }: { links: StreamingLinks | null }) {
   return (
-    <section>
+    <section className="glass-card rounded-[20px] p-6">
       <SideHeading>다른 앱에서 듣기</SideHeading>
       {links ? (
-        <ul className="mt-3 grid grid-cols-2 gap-2">
+        <ul className="mt-2 grid grid-cols-2 gap-2">
           {SERVICES.map(({ key, label, className }) =>
             links[key] ? (
               <li key={key}>
@@ -82,7 +82,7 @@ export function ListenLinks({ links }: { links: StreamingLinks | null }) {
                   href={links[key]}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`flex h-11 items-center justify-center rounded-[22px] text-sm font-bold transition hover:brightness-95 ${className}`}
+                  className={`flex h-12 items-center justify-center rounded-full text-sm font-bold transition hover:brightness-95 ${className}`}
                 >
                   {label}
                 </a>
@@ -91,7 +91,7 @@ export function ListenLinks({ links }: { links: StreamingLinks | null }) {
           )}
         </ul>
       ) : (
-        <p className="mt-3 text-[13px] text-muted">Apple Music에서 내려간 곡이라 링크를 보여 드릴 수 없어요.</p>
+        <p className="mt-2 text-[13px] text-muted">Apple Music에서 내려간 곡이라 링크를 보여 드릴 수 없어요.</p>
       )}
     </section>
   );
@@ -101,15 +101,15 @@ export function ListenLinks({ links }: { links: StreamingLinks | null }) {
 export function RelatedPosts({ posts }: { posts: PostCard[] }) {
   if (posts.length === 0) return null;
   return (
-    <section>
+    <section className="glass-card rounded-[20px] p-6">
       <SideHeading>이 곡이 추천된 글</SideHeading>
-      <ul className="mt-1">
+      <ul>
         {posts.map((post) => {
           const first = post.attachments[0];
           const art = first?.kind === "TRACK" ? first.track : first?.album;
           return (
             <li key={post.postId}>
-              <Link href={`/community/posts/${post.postId}`} prefetch={false} className="group flex gap-3 py-3">
+              <Link href={`/community/posts/${post.postId}`} prefetch={false} className="group flex gap-4 py-2">
                 <div className="w-14 shrink-0">
                   <Artwork
                     seed={art?.appleId ?? String(post.postId)}
@@ -121,12 +121,12 @@ export function RelatedPosts({ posts }: { posts: PostCard[] }) {
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="line-clamp-2 text-[15px] font-medium group-hover:underline">{post.title}</p>
-                  <p className="mt-1 text-[13px] text-ink-sub">
+                  <p className="mt-2 text-[13px] text-ink-sub">
                     {post.user.nickname}님의 추천 {post.attachments.length}곡
                   </p>
                 </div>
-                <span className="flex shrink-0 items-start gap-1 pt-0.5 text-[13px] text-muted">
-                  <HeartIcon className="mt-0.5 size-3.5" />
+                <span className="flex shrink-0 h-6 items-center gap-2 text-[13px] text-muted">
+                  <HeartIcon className="size-3.5" />
                   {post.likeCount}
                 </span>
               </Link>

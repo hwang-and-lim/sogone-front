@@ -8,20 +8,21 @@ export function TrackHero({ track }: { track: TrackDetail }) {
   const mainArtist = track.artists.find((a) => a.role === "MAIN") ?? track.artists[0];
 
   return (
-    <header className="flex items-center gap-5">
-      <Artwork
-        seed={track.album.appleId}
-        artworkUrl={track.album.artworkUrl}
-        alt={`${track.album.title} 앨범아트`}
-        size={300}
-        sizes="120px"
-        vinyl
-        priority
-        className="w-[110px] shrink-0 sm:w-[120px]"
-      />
+    <header className="flex items-center gap-4">
+      <div className="w-[110px] shrink-0 sm:w-[120px]">
+        <Artwork
+          seed={track.album.appleId}
+          artworkUrl={track.album.artworkUrl}
+          alt={`${track.album.title} 앨범아트`}
+          size={300}
+          sizes="120px"
+          vinyl
+          priority
+        />
+      </div>
       <div className="min-w-0">
         <h1 className="text-[28px] font-extrabold leading-tight tracking-tight sm:text-4xl">{track.title}</h1>
-        <p className="mt-1 text-[17px] font-medium text-ink-sub">
+        <p className="mt-2 text-[17px] font-medium text-ink-sub">
           {mainArtist ? (
             <Link href={`/artists/${mainArtist.appleId}`} prefetch={false} className="hover:underline">
               {track.artistName}
@@ -30,7 +31,7 @@ export function TrackHero({ track }: { track: TrackDetail }) {
             track.artistName
           )}
         </p>
-        <p className="mt-1 text-[13px] text-muted">
+        <p className="mt-2 text-[13px] text-muted">
           {year && `${year}년 · `}
           <Link href={`/albums/${track.album.appleId}`} prefetch={false} className="hover:underline">
             「{track.album.title}」

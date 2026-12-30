@@ -51,13 +51,13 @@ export function LoginView() {
   };
 
   return (
-    <div className="mx-auto flex max-w-[400px] flex-col items-center pt-4 text-center sm:pt-10">
+    <div className="mx-auto flex max-w-[400px] flex-col items-center text-center">
       <CoverArt />
 
-      <h1 className="mt-8 text-[30px] font-extrabold tracking-tight">소곤</h1>
+      <h1 className="mt-6 text-[30px] font-extrabold tracking-tight">소곤</h1>
       <p className="mt-2 text-base text-ink-sub">들어본 곡에 별점을 남기면 다음에 들을 곡을 골라 드려요</p>
 
-      <div className="mt-9 flex w-full flex-col gap-2.5">
+      <div className="mt-6 flex w-full flex-col gap-2">
         <SocialButton onClick={() => startSocial("kakao")} disabled={pending !== null} className="bg-[#fee500] text-[#191919]">
           <KakaoIcon />
           카카오로 시작하기
@@ -76,19 +76,19 @@ export function LoginView() {
         </SocialButton>
       </div>
 
-      <p role="status" className="mt-3 min-h-5 text-[13px] font-semibold text-accent-strong">
+      <p role="status" className="mt-2 text-[13px] font-semibold text-accent-strong">
         {notice}
       </p>
 
       <button
         type="button"
         onClick={() => setMode("login")}
-        className="mt-1 text-sm font-semibold text-ink-sub underline-offset-4 hover:underline"
+        className="h-12 text-sm font-semibold text-ink-sub underline-offset-4 hover:underline"
       >
         이미 계정이 있나요? 이메일로 로그인
       </button>
 
-      <p className="mt-6 text-xs text-muted">
+      <p className="mt-2 text-xs text-muted">
         시작하면{" "}
         <a href="#" className="underline underline-offset-2">
           이용약관
@@ -121,7 +121,7 @@ function SocialButton({
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className={`flex h-[52px] w-full items-center justify-center rounded-md px-5 text-[15px] font-bold transition hover:brightness-[1.03] disabled:cursor-wait disabled:opacity-60 ${className}`}
+      className={`flex h-[52px] w-full items-center justify-center rounded-md px-6 text-[15px] font-bold transition hover:brightness-[1.03] disabled:cursor-wait disabled:opacity-60 ${className}`}
     >
       {/* 아이콘 시작점을 버튼끼리 맞추려고 가장 긴 문구 너비로 고정해요 */}
       <span className="flex w-[148px] items-center gap-2">{children}</span>
@@ -156,7 +156,7 @@ function KakaoIcon() {
 
 function GoogleIcon() {
   return (
-    <svg aria-hidden viewBox="0 0 24 24" className="mx-px size-[18px]">
+    <svg aria-hidden viewBox="-1.33 -1.33 26.67 26.67" className="size-5">
       <path fill="#4285F4" d="M22.5 12.2c0-.8-.1-1.5-.2-2.2H12v4.2h5.9a5 5 0 0 1-2.2 3.3v2.7h3.5c2.1-1.9 3.3-4.7 3.3-8Z" />
       <path fill="#34A853" d="M12 23c3 0 5.5-1 7.2-2.7l-3.5-2.7c-1 .7-2.2 1-3.7 1-2.8 0-5.2-1.9-6.1-4.5H2.3v2.8A11 11 0 0 0 12 23Z" />
       <path fill="#FBBC05" d="M5.9 14.1a6.6 6.6 0 0 1 0-4.2V7.1H2.3a11 11 0 0 0 0 9.8l3.6-2.8Z" />

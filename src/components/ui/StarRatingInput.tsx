@@ -10,24 +10,24 @@ type StarRatingInputProps = {
   disabled?: boolean;
 };
 
-/** 별 다섯 개, 반 칸씩 눌러 0.5~5.0점을 고르는 입력 */
+/** 별 다섯 개, 반 칸씩 눌러 0.5~5.0점을 고르는 입력. 별 한 칸이 48px이고, 첫 별이 글자 시작선에 맞게 8px 당겨요 */
 export function StarRatingInput({ value, onChange, disabled = false }: StarRatingInputProps) {
   const [hover, setHover] = useState<number | null>(null);
   const shown = hover ?? value ?? 0;
 
   return (
-    <div role="radiogroup" aria-label="내 별점" className="flex" onMouseLeave={() => setHover(null)}>
+    <div role="radiogroup" aria-label="내 별점" className="-ml-2 flex" onMouseLeave={() => setHover(null)}>
       {[1, 2, 3, 4, 5].map((star) => {
         const fill = Math.min(Math.max(shown - (star - 1) * 2, 0), 2) / 2; // 0, 0.5, 1
         return (
-          <span key={star} className="relative grid h-11 w-9 place-items-center">
-            <StarIcon className="size-[26px] text-ink/15" />
+          <span key={star} className="relative grid size-12 place-items-center">
+            <StarIcon className="size-8 text-ink/15" />
             <span aria-hidden className="absolute inset-0 grid place-items-center overflow-hidden">
               <span
-                className="grid h-full w-9 place-items-center overflow-hidden"
+                className="grid h-full w-12 place-items-center overflow-hidden"
                 style={{ clipPath: `inset(0 ${100 - fill * 100}% 0 0)` }}
               >
-                <StarIcon className="size-[26px] text-accent" />
+                <StarIcon className="size-8 text-accent" />
               </span>
             </span>
             {[star * 2 - 1, star * 2].map((score) => (

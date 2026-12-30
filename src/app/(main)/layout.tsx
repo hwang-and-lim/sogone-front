@@ -11,7 +11,7 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
     <AuthProvider>
       <SiteHeader />
       <RequireAuth>
-        <main className="page-container flex-1 pt-8 sm:pt-10">{children}</main>
+        <main className="page-container flex-1 pt-6">{children}</main>
         <SiteFooter />
       </RequireAuth>
     </AuthProvider>

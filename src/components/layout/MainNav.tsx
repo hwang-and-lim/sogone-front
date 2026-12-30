@@ -28,8 +28,8 @@ function CurrentNav() {
 
 function NavLinks({ pathname }: { pathname: string | null }) {
   return (
-    <nav aria-label="주요 메뉴">
-      <ul className="flex items-center gap-4 text-sm sm:gap-6 sm:text-[15px]">
+    <nav aria-label="주요 메뉴" className="order-last -ml-4 w-full sm:order-none sm:ml-0 sm:w-auto">
+      <ul className="flex items-center gap-2 text-[15px]">
         {NAV_ITEMS.map(({ href, label }) => {
           const active = pathname !== null && (href === "/" ? pathname === "/" : pathname.startsWith(href));
           return (
@@ -38,7 +38,9 @@ function NavLinks({ pathname }: { pathname: string | null }) {
                 href={href}
                 prefetch={false}
                 aria-current={active ? "page" : undefined}
-                className={active ? "font-bold text-ink" : "font-medium text-ink-sub hover:text-ink"}
+                className={`flex h-12 min-w-12 items-center justify-center px-4 ${
+                  active ? "font-bold text-ink" : "font-medium text-ink-sub hover:text-ink"
+                }`}
               >
                 {label}
               </Link>

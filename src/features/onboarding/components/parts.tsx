@@ -16,7 +16,7 @@ export function StepHeader({ step, title, description }: { step: number; title: 
 
 /** 아래쪽 버튼 줄: 왼쪽 고른 개수, 오른쪽 다음 */
 export function StepFooter({ children }: { children: ReactNode }) {
-  return <div className="mt-8 flex items-center justify-between gap-4">{children}</div>;
+  return <div className="mt-6 flex items-center justify-between gap-4">{children}</div>;
 }
 
 /** 선택됨 표시 동그라미 */
@@ -34,7 +34,7 @@ export function CheckBadge({ className = "" }: { className?: string }) {
 /** 유리 효과 검색창 */
 export function SearchField({ label, ...props }: InputHTMLAttributes<HTMLInputElement> & { label: string }) {
   return (
-    <label className="glass flex h-12 items-center gap-2.5 rounded-full px-4 focus-within:outline-2 focus-within:outline-accent/50">
+    <label className="glass flex h-12 items-center gap-2 rounded-full px-4 focus-within:outline-2 focus-within:outline-accent/50">
       <SearchIcon className="size-[18px] shrink-0 text-muted" />
       <span className="sr-only">{label}</span>
       <input
