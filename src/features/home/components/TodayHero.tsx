@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Artwork } from "@/components/ui/Artwork";
 import { BookmarkIcon, PauseIcon, PlayIcon, StarIcon } from "@/components/ui/icons";
 import { usePreviewPlayer } from "@/features/player/PreviewPlayerProvider";
+import { reportListen } from "@/lib/api/events";
 import { reportImpression } from "../api";
 import type { RecommendationItem } from "../types";
 
@@ -20,7 +21,10 @@ export function TodayHero({ item, inWishlist, onToggleWishlist }: TodayHeroProps
 
   const handlePreview = () => {
     if (!track.previewUrl) return;
-    if (!playing) reportImpression(item.impressionId, "PREVIEW");
+    if (!playing) {
+      reportImpression(item.impressionId, "PREVIEW");
+      reportListen({ appleId: track.appleId, eventType: "PREVIEW_PLAY", screen: "HOME" });
+    }
     player.toggle(track.appleId, track.previewUrl);
   };
 

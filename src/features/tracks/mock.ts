@@ -101,6 +101,7 @@ const post = (postId: number, title: string, nickname: string, trackCount: numbe
   attachments: Array.from({ length: trackCount }, (_, index) => ({
     position: index + 1,
     kind: "TRACK" as const,
+    album: null,
     track: track(`post-${postId}-${index}`, title, nickname),
     authorScore: null,
     myScore: null,

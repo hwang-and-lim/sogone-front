@@ -1,5 +1,5 @@
 import { apiFetch, USE_MOCK } from "@/lib/api/client";
-import type { Page } from "@/lib/api/types";
+import type { Page, Track } from "@/lib/api/types";
 import { mockPosts, mockReviews, mockSimilar, mockTrackDetail } from "./mock";
 import type { PostCard, RateResponse, ReviewItem, SimilarTrack, TrackDetail } from "./types";
 
@@ -9,7 +9,7 @@ export async function getTrack(appleId: string): Promise<TrackDetail> {
   return normalizeTrack(await apiFetch<RawTrackDetail>(`/api/tracks/${appleId}`));
 }
 
-/** 실제 서버 응답은 문서와 조금 달라요 (artistDisplayName, appleId 없는 artists, 비로그인 때 빠지는 필드) */
+/** 서버 응답. 가수 이름은 artistDisplayName이고, 아티스트 appleId·많이 붙은 태그·들어볼래요 여부는 아직 오지 않아요 */
 type RawTrackDetail = Omit<TrackDetail, "artistName" | "artists" | "topTags" | "inWishlist"> & {
   artistName?: string;
   artistDisplayName?: string;
@@ -62,6 +62,22 @@ export async function rateTrack(appleId: string, score: number): Promise<{ ratin
 export async function deleteRating(appleId: string) {
   if (USE_MOCK) return;
   await apiFetch<void>(`/api/tracks/${appleId}/rating`, { method: "DELETE" });
+}
+
+const WISHLIST_LOOKUP_PAGES = 4;
+
+/**
+ * 이 곡이 내 들어볼래요에 있는지. 곡 상세 응답에 없어서 내 목록(최근 200곡)에서 찾아요.
+ * 곡 상세가 inWishlist를 주기 시작하면 지워도 돼요
+ */
+export async function isInWishlist(appleId: string): Promise<boolean> {
+  if (USE_MOCK) return false;
+  for (let page = 0; page < WISHLIST_LOOKUP_PAGES; page++) {
+    const result = await apiFetch<Page<{ track: Track }>>(`/api/me/wishlist?filter=ALL&page=${page}&size=50`);
+    if (result.content.some((item) => item.track.appleId === appleId)) return true;
+    if (!result.hasNext) return false;
+  }
+  return false;
 }
 
 /** 8-1 들어볼래요 담기·빼기 */

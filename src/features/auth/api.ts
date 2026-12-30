@@ -27,21 +27,22 @@ export async function login(email: string, password: string) {
 }
 
 /**
- * 1-4 소셜 로그인·가입. 카카오(웹)는 인가 코드(code), Google·Apple은 ID 토큰(token)을 보내요.
+ * 1-4 소셜 로그인·가입. 카카오(웹)는 인가 코드(code)와 그때 쓴 콜백 주소(redirectUri), Google·Apple은 ID 토큰(token)을 보내요.
  * 처음이면 가입하고 isNewUser: true가 와요
  */
 export async function socialLogin(
   provider: "kakao" | "google" | "apple",
-  credential: { code?: string; token?: string; nickname?: string | null },
+  credential: { code?: string; redirectUri?: string; token?: string; nickname?: string | null },
 ) {
   if (USE_MOCK) return saveToken({ accessToken: "mock-token", isNewUser: false });
   return saveToken(
     await apiFetch<TokenResponse>(`/api/auth/social/${provider}`, {
       method: "POST",
       body: {
-        token: credential.token ?? null,
-        code: credential.code ?? null,
-        nickname: credential.nickname ?? null,
+        token: credential.token,
+        code: credential.code,
+        redirectUri: credential.redirectUri,
+        nickname: credential.nickname,
         platform: PLATFORM,
       },
     }),
@@ -65,7 +66,7 @@ export async function sendEmailCode(email: string) {
   await apiFetch<null>("/api/auth/email/send-code", { method: "POST", body: { email } });
 }
 
-/** 1-1 인증 코드 확인. 맞으면 5분 안에 가입해야 해요 */
+/** 1-1 인증 코드 확인. 맞으면 10분 안에 가입해야 해요 */
 export async function verifyEmailCode(email: string, code: string) {
   if (USE_MOCK) return;
   await apiFetch<null>("/api/auth/email/verify", { method: "POST", body: { email, code } });

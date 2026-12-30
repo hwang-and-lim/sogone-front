@@ -17,7 +17,7 @@ type EmailSignupFormProps = {
 
 const NICKNAME_MAX = 20;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const PASSWORD_PATTERN = /^(?=.*[A-Za-z])(?=.*\d)(?=.*[^A-Za-z\d]).{8,}$/;
+const PASSWORD_PATTERN = /^(?=.*[A-Za-z])(?=.*\d)(?=.*[^A-Za-z\d]).{8,64}$/;
 
 /** 이메일 인증 진행 단계: 입력 → 코드 보냄 → 인증 완료 */
 type EmailStep = "input" | "sent" | "verified";
@@ -142,8 +142,8 @@ export function EmailSignupForm({ onSuccess, onSwitch }: EmailSignupFormProps) {
         autoComplete="new-password"
         value={password}
         onChange={(e) => setPassword(e.target.value)}
-        hint="8자 이상, 영문·숫자·특수문자 포함"
-        error={password && !passwordValid ? "8자 이상, 영문·숫자·특수문자를 모두 넣어 주세요" : errors.password}
+        hint="8~64자, 영문·숫자·특수문자 포함"
+        error={password && !passwordValid ? "8~64자로 영문·숫자·특수문자를 모두 넣어 주세요" : errors.password}
         trailing={<PasswordToggle shown={showPassword} onToggle={() => setShowPassword((v) => !v)} />}
       />
 

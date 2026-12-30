@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Artwork } from "@/components/ui/Artwork";
 import { HeartIcon } from "@/components/ui/icons";
+import { reportListen, type ListenService } from "@/lib/api/events";
 import type { PostCard, RatingDetail, StreamingLinks, TrackDetail } from "../types";
 import { toFiveStars } from "../rating";
 
@@ -61,27 +62,28 @@ export function TopTags({ tags }: { tags: TrackDetail["topTags"] }) {
   );
 }
 
-const SERVICES: { key: keyof StreamingLinks; label: string; className: string }[] = [
-  { key: "youtubeMusic", label: "유튜브 뮤직", className: "glass shadow-[inset_0_0_0_1.5px_rgb(255_0_0/0.45)]" },
-  { key: "melon", label: "멜론", className: "bg-[#ddf7e4] shadow-[inset_0_0_0_1px_rgb(0_205_60/0.45)]" },
-  { key: "appleMusic", label: "애플 뮤직", className: "bg-[#ffe8eb] shadow-[inset_0_0_0_1px_rgb(250_36_60/0.4)]" },
-  { key: "spotify", label: "스포티파이", className: "bg-[#121212] text-white" },
+const SERVICES: { key: keyof StreamingLinks; service: ListenService; label: string; className: string }[] = [
+  { key: "youtubeMusic", service: "YOUTUBE_MUSIC", label: "유튜브 뮤직", className: "glass shadow-[inset_0_0_0_1.5px_rgb(255_0_0/0.45)]" },
+  { key: "melon", service: "MELON", label: "멜론", className: "bg-[#ddf7e4] shadow-[inset_0_0_0_1px_rgb(0_205_60/0.45)]" },
+  { key: "appleMusic", service: "APPLE_MUSIC", label: "애플 뮤직", className: "bg-[#ffe8eb] shadow-[inset_0_0_0_1px_rgb(250_36_60/0.4)]" },
+  { key: "spotify", service: "SPOTIFY", label: "스포티파이", className: "bg-[#121212] text-white" },
 ];
 
 /** 다른 앱에서 듣기. 서버가 만든 링크를 그대로 써요 */
-export function ListenLinks({ links }: { links: StreamingLinks | null }) {
+export function ListenLinks({ appleId, links }: { appleId: string; links: StreamingLinks | null }) {
   return (
     <section className="glass-card rounded-[20px] p-6">
       <SideHeading>다른 앱에서 듣기</SideHeading>
       {links ? (
         <ul className="mt-2 grid grid-cols-2 gap-2">
-          {SERVICES.map(({ key, label, className }) =>
+          {SERVICES.map(({ key, service, label, className }) =>
             links[key] ? (
               <li key={key}>
                 <a
                   href={links[key]}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => reportListen({ appleId, eventType: "OUTBOUND_CLICK", service, screen: "TRACK" })}
                   className={`flex h-12 items-center justify-center rounded-full text-sm font-bold transition hover:brightness-95 ${className}`}
                 >
                   {label}

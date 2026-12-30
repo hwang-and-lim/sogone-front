@@ -19,7 +19,7 @@ export function isSocialConfigured(provider: SocialProvider) {
   return CLIENT_IDS[provider] !== "";
 }
 
-/** 돌아올 주소. 카카오는 백엔드의 KAKAO_REDIRECT_URI와 똑같아야 해요 */
+/** 돌아올 주소. 카카오는 백엔드의 KAKAO_REDIRECT_URIS에도 등록돼 있어야 해요 */
 export function redirectUri(provider: "kakao" | "google") {
   return `${window.location.origin}/oauth/redirect/${provider}`;
 }
