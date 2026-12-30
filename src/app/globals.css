@@ -59,6 +59,18 @@ body {
   }
 }
 
+/* LP: 주황 라벨, 빛 반사, 홈(groove). 크기에 맞춰 늘어나요 */
+@utility vinyl-disc {
+  border-radius: 999px;
+  background:
+    radial-gradient(circle, #eceee9 0 2.6%, #de4221 2.6% 17%, #0e1112 17% 18.5%, transparent 18.5%),
+    linear-gradient(135deg, rgb(255 255 255 / 0) 30%, rgb(255 255 255 / 0.1) 45%, rgb(255 255 255 / 0) 60%),
+    repeating-radial-gradient(circle, #3a4245 0 0.9%, #15191a 0.9% 1.8%);
+  box-shadow:
+    0 2px 10px rgb(21 25 26 / 0.18),
+    inset 0 0 0 1.5px rgb(255 255 255 / 0.14);
+}
+
 /* 유리 효과: 버튼·검색창·작은 칩 */
 @utility glass {
   background: rgb(255 255 255 / 0.46);

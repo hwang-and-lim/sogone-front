@@ -27,7 +27,7 @@ export function StepHeader({ step, title, description, onBack, backDisabled }: S
         </button>
       )}
       <p className="text-sm font-semibold text-muted">{step} / 3</p>
-      <h1 className="mt-2 text-[28px] font-extrabold leading-tight tracking-tight sm:text-4xl">{title}</h1>
+      <h1 className="mt-2 text-[26px] font-extrabold leading-tight tracking-tight sm:text-4xl">{title}</h1>
       <p className="mt-2 text-[15px] text-muted">{description}</p>
     </header>
   );

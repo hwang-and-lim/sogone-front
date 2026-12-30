@@ -9,7 +9,7 @@ const FOOTER_LINKS = [
 
 export function SiteFooter() {
   return (
-    <footer className="page-container py-6">
+    <footer className="page-container pt-6 pb-28 sm:pb-6">
       <div className="flex flex-col gap-2 border-t border-line pt-2 text-[13px] md:flex-row md:items-center md:justify-between">
         <nav aria-label="서비스 정보">
           <ul className="flex flex-wrap items-center gap-x-6 text-ink-sub">

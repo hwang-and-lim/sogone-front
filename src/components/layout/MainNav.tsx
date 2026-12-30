@@ -28,7 +28,7 @@ function CurrentNav() {
 
 function NavLinks({ pathname }: { pathname: string | null }) {
   return (
-    <nav aria-label="주요 메뉴" className="order-last -ml-4 w-full sm:order-none sm:ml-0 sm:w-auto">
+    <nav aria-label="주요 메뉴" className="hidden sm:block">
       <ul className="flex items-center gap-2 text-[15px]">
         {NAV_ITEMS.map(({ href, label }) => {
           const active = pathname !== null && (href === "/" ? pathname === "/" : pathname.startsWith(href));

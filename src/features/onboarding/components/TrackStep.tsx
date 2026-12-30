@@ -89,8 +89,9 @@ export function TrackStep({ artists, picked, onToggle, onComplete, onBack, submi
                         artworkUrl={track.artworkUrl}
                         alt=""
                         size={100}
-                        sizes="44px"
-                        className="w-11 shrink-0"
+                        sizes="48px"
+                        rounded
+                        className="w-12 shrink-0"
                       />
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-[15px] font-semibold">{track.title}</p>
@@ -135,6 +136,7 @@ export function TrackStep({ artists, picked, onToggle, onComplete, onBack, submi
                     alt=""
                     size={100}
                     sizes="40px"
+                    rounded
                     className="w-10 shrink-0"
                   />
                   <div className="min-w-0 flex-1">

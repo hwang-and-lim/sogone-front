@@ -7,7 +7,7 @@ import { scoreLabel } from "../rating";
 function SectionTitle({ children, more }: { children: React.ReactNode; more?: string }) {
   return (
     <div className="flex items-center justify-between">
-      <h2 className="text-[22px] font-bold">{children}</h2>
+      <h2 className="text-lg font-bold sm:text-[22px]">{children}</h2>
       {more && (
         <Link href={more} prefetch={false} className="-my-2 flex h-12 min-w-12 items-center justify-end text-[13px] text-muted hover:text-ink">
           더보기

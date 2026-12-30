@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
-import { BookmarkIcon, StarIcon } from "@/components/ui/icons";
+import { BookmarkIcon, PencilIcon, StarIcon } from "@/components/ui/icons";
 import { Modal } from "@/components/ui/Modal";
 import { StarRatingInput } from "@/components/ui/StarRatingInput";
 import type { RatingDetail } from "../types";
@@ -28,10 +28,10 @@ export function RatingPanel(props: RatingPanelProps) {
 
   return (
     <section aria-label="평가" className="glass-card rounded-[20px] p-6">
-      <div className="text-center">
+      <div>
         <p className="text-[13px] text-muted">평균 별점</p>
-        <p className="mt-2 inline-flex items-center gap-2 text-[28px] font-extrabold">
-          <StarIcon className="size-[18px] text-accent" />
+        <p className="mt-2 flex items-center gap-2 text-[28px] font-extrabold">
+          <StarIcon className="size-[22px] text-accent" />
           {rating.average == null ? "-" : rating.average.toFixed(1)}
         </p>
         <p className="text-[13px] text-muted">{rating.count.toLocaleString("ko-KR")}명 평가</p>
@@ -67,6 +67,7 @@ export function RatingPanel(props: RatingPanelProps) {
         prefetch={false}
         className="mt-6 flex h-[52px] items-center justify-center gap-2 rounded-full bg-accent text-[15px] font-semibold text-white shadow-[0_6px_18px_rgb(222_66_33/0.25),inset_0_1px_0_rgb(255_255_255/0.35)] hover:brightness-105"
       >
+        <PencilIcon className="size-[18px]" />
         리뷰 남기기
       </Link>
       <Button
