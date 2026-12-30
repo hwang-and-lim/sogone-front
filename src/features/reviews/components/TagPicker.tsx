@@ -1,0 +1,69 @@
+"use client";
+
+import { useCallback, useState } from "react";
+import { PlusIcon } from "@/components/ui/icons";
+import { useAsync } from "@/hooks/useAsync";
+import { getTagSuggestions } from "../api";
+import { MAX_TAGS } from "../tags";
+import { TagInputModal } from "./TagInputModal";
+
+type TagPickerProps = {
+  appleId: string;
+  selected: string[];
+  onChange: (tags: string[]) => void;
+};
+
+/** 추천 태그 칩과 직접 입력. 최대 5개 (디자인: w-13-write-review) */
+export function TagPicker({ appleId, selected, onChange }: TagPickerProps) {
+  const suggestions = useAsync(useCallback(() => getTagSuggestions(appleId), [appleId]));
+  // 직접 넣은 태그는 선택을 풀어도 칩으로 남겨서 다시 고를 수 있게 해요
+  const [added, setAdded] = useState<string[]>([]);
+  const [typing, setTyping] = useState(false);
+
+  const suggested = suggestions.status === "success" ? suggestions.data.map((tag) => tag.name) : [];
+  const names = [...new Set([...suggested, ...added])];
+  const full = selected.length >= MAX_TAGS;
+
+  const toggle = (name: string) =>
+    onChange(selected.includes(name) ? selected.filter((tag) => tag !== name) : [...selected, name]);
+
+  const add = (name: string) => {
+    setAdded((prev) => [...prev, name]);
+    if (!selected.includes(name)) onChange([...selected, name]);
+    setTyping(false);
+  };
+
+  return (
+    <>
+      <div role="group" aria-labelledby="review-tags" className="flex flex-wrap gap-2">
+        {names.map((name) => {
+          const active = selected.includes(name);
+          return (
+            <button
+              key={name}
+              type="button"
+              aria-pressed={active}
+              disabled={full && !active}
+              onClick={() => toggle(name)}
+              className={`h-12 rounded-full px-4 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 ${
+                active ? "bg-ink text-white" : "glass text-ink hover:bg-white/70"
+              }`}
+            >
+              #{name}
+            </button>
+          );
+        })}
+        <button
+          type="button"
+          disabled={full}
+          onClick={() => setTyping(true)}
+          className="inline-flex h-12 items-center gap-2 rounded-full border border-dashed border-ink/40 px-4 text-sm font-semibold text-ink-sub hover:text-ink disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          <PlusIcon className="size-4" />
+          직접 입력
+        </button>
+      </div>
+      <TagInputModal open={typing} onClose={() => setTyping(false)} onAdd={add} />
+    </>
+  );
+}

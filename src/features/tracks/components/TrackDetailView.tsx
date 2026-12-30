@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useAsync } from "@/hooks/useAsync";
 import { ApiError } from "@/lib/api/client";
 import { deleteRating, getSimilarTracks, getTopReviews, getTrack, getTrackPosts, isInWishlist, rateTrack, setWishlist } from "../api";
-import { applyMyScore } from "../rating";
+import { applyMyScore, myRatingKey } from "../rating";
 import type { TrackDetail } from "../types";
 import { PreviewCard } from "./PreviewCard";
 import { RatingPanel } from "./RatingPanel";
@@ -21,8 +21,8 @@ export function TrackDetailView({ appleId }: { appleId: string }) {
 
   if (detail.status === "loading") return <TrackDetailSkeleton />;
   if (detail.status === "error") return <TrackError error={detail.error} />;
-  // 다른 곡으로 옮겨 가면 평가 상태를 새로 시작해요
-  return <TrackContent key={appleId} initial={detail.data} />;
+  // 다른 곡으로 옮겨 가거나 리뷰를 쓰고 돌아오면 평가 상태를 새로 시작해요
+  return <TrackContent key={myRatingKey(appleId, detail.data.myRating)} initial={detail.data} />;
 }
 
 function TrackContent({ initial }: { initial: TrackDetail }) {
@@ -97,6 +97,7 @@ function TrackContent({ initial }: { initial: TrackDetail }) {
           appleId={appleId}
           rating={rating}
           myScore={myScore}
+          hasReview={myScore !== null && Boolean(initial.myRating?.review)}
           inWishlist={inWishlist}
           busy={busy}
           error={error}

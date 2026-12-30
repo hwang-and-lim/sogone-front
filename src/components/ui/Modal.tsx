@@ -10,14 +10,17 @@ type ModalProps = {
   children: ReactNode;
 };
 
-/** 브라우저 기본 dialog로 만든 모달. Esc로 닫히고 포커스가 모달 안에 머물러요 */
+/** 브라우저 기본 dialog로 만든 모달. Esc로 닫히고 포커스가 모달 안에 머물러요. data-autofocus가 있는 칸에 먼저 포커스를 줘요 */
 export function Modal({ open, title, onClose, children }: ModalProps) {
   const ref = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
     const dialog = ref.current;
     if (!dialog) return;
-    if (open && !dialog.open) dialog.showModal();
+    if (open && !dialog.open) {
+      dialog.showModal();
+      dialog.querySelector<HTMLElement>("[data-autofocus]")?.focus();
+    }
     if (!open && dialog.open) dialog.close();
   }, [open]);
 

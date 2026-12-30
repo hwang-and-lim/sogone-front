@@ -13,6 +13,7 @@ type RatingPanelProps = {
   appleId: string;
   rating: RatingDetail;
   myScore: number | null;
+  hasReview: boolean;
   inWishlist: boolean;
   busy: boolean;
   error: string | null;
@@ -23,7 +24,7 @@ type RatingPanelProps = {
 
 /** 평균 별점, 내 별점, 리뷰·들어볼래요 버튼 (디자인: 사이드바 첫 카드) */
 export function RatingPanel(props: RatingPanelProps) {
-  const { appleId, rating, myScore, inWishlist, busy, error, onRate, onDeleteRating, onToggleWishlist } = props;
+  const { appleId, rating, myScore, hasReview, inWishlist, busy, error, onRate, onDeleteRating, onToggleWishlist } = props;
   const [confirming, setConfirming] = useState(false);
 
   return (
@@ -68,7 +69,7 @@ export function RatingPanel(props: RatingPanelProps) {
         className="mt-6 flex h-[52px] items-center justify-center gap-2 rounded-full bg-accent text-[15px] font-semibold text-white shadow-[0_6px_18px_rgb(222_66_33/0.25),inset_0_1px_0_rgb(255_255_255/0.35)] hover:brightness-105"
       >
         <PencilIcon className="size-[18px]" />
-        리뷰 남기기
+        {hasReview ? "리뷰 고치기" : "리뷰 남기기"}
       </Link>
       <Button
         variant="glass"
