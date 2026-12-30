@@ -33,7 +33,7 @@ export function PreviewCard({ appleId, previewUrl }: { appleId: string; previewU
         aria-label={playing ? "미리듣기 멈추기" : "미리듣기 재생"}
         className="grid size-[52px] shrink-0 place-items-center rounded-full bg-accent text-white shadow-[0_6px_18px_rgb(222_66_33/0.25)] transition hover:brightness-105 disabled:opacity-40"
       >
-        {playing ? <PauseIcon className="size-5" /> : <PlayIcon className="translate-x-0.5 size-5" />}
+        {playing ? <PauseIcon className="size-5" /> : <PlayIcon className="size-5" />}
       </button>
       <div className="min-w-0 flex-1">
         <div className="flex items-baseline justify-between gap-2">
