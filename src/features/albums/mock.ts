@@ -10,6 +10,7 @@ export function mockAlbumDetail(appleId: string): AlbumDetail {
     appleId,
     title: "바깥",
     artistDisplayName: "온정원",
+    artists: [{ appleId: "159260351", name: "온정원" }],
     releaseDate: "2024-11-06",
     copyright: "℗ 2024 온정원",
     trackCount: 10,

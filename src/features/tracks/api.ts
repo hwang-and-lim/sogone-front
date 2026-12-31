@@ -10,14 +10,14 @@ export async function getTrack(appleId: string): Promise<TrackDetail> {
   return normalizeTrack(await apiFetch<RawTrackDetail>(`/api/tracks/${appleId}`));
 }
 
-/** 서버 응답. 가수 이름은 artistDisplayName이고, 아티스트 appleId·많이 붙은 태그·들어볼래요 여부는 아직 오지 않아요 */
+/** 서버 응답. 가수 이름은 artistDisplayName이고, 많이 붙은 태그·들어볼래요 여부는 아직 오지 않아요 */
 type RawTrackDetail = Omit<TrackDetail, "artistName" | "artists" | "topTags" | "inWishlist" | "myRating"> & {
   myRating: Omit<MyRating, "tags"> | null;
   /** 이 곡에 내가 단 태그 */
   myTags?: TagSummary[];
   artistName?: string;
   artistDisplayName?: string;
-  artists?: { appleId?: string; name: string; role?: string }[];
+  artists?: TrackDetail["artists"];
   topTags?: TrackDetail["topTags"];
   inWishlist?: boolean;
 };
@@ -26,8 +26,7 @@ function normalizeTrack({ artistName, artistDisplayName, artists, topTags, inWis
   return {
     ...rest,
     artistName: artistName ?? artistDisplayName ?? "",
-    // appleId가 없으면 아티스트 화면으로 보낼 수 없어서 링크 없이 이름만 보여 줘요
-    artists: (artists ?? []).flatMap((a) => (a.appleId ? [{ appleId: a.appleId, name: a.name, role: a.role ?? "MAIN" }] : [])),
+    artists: artists ?? [],
     myRating: myRating && { ...myRating, tags: (myTags ?? []).map((tag) => tag.name) },
     topTags: topTags ?? [],
     inWishlist: inWishlist ?? false,

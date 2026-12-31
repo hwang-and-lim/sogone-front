@@ -1,3 +1,4 @@
+import type { ArtistRef } from "@/features/artists/components/ArtistLinks";
 import type { MyRating, RatingDetail, StreamingLinks } from "@/features/tracks/types";
 import type { RatingSummary } from "@/lib/api/types";
 
@@ -19,6 +20,7 @@ export type AlbumDetail = {
   appleId: string;
   title: string;
   artistDisplayName: string;
+  artists: ArtistRef[];
   releaseDate: string | null;
   copyright: string | null;
   /** 전체 곡 수. 지역 제한 등으로 tracks보다 많을 수 있어요 */
