@@ -8,6 +8,7 @@ import { TextField } from "@/components/ui/TextField";
 import { ApiError } from "@/lib/api/client";
 import { checkNickname, sendEmailCode, signup, verifyEmailCode } from "../api";
 import { authErrorMessage } from "../errors";
+import { PASSWORD_ERROR, PASSWORD_HINT, PASSWORD_PATTERN } from "../password";
 import { PasswordToggle } from "./PasswordToggle";
 import { SwitchLink } from "./EmailAuthModal";
 
@@ -18,7 +19,6 @@ type EmailSignupFormProps = {
 
 const NICKNAME_MAX = 20;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const PASSWORD_PATTERN = /^(?=.*[A-Za-z])(?=.*\d)(?=.*[^A-Za-z\d]).{8,64}$/;
 
 /** 이메일 인증 진행 단계: 입력 → 코드 보냄 → 인증 완료 */
 type EmailStep = "input" | "sent" | "verified";
@@ -143,8 +143,8 @@ export function EmailSignupForm({ onSuccess, onSwitch }: EmailSignupFormProps) {
         autoComplete="new-password"
         value={password}
         onChange={(e) => setPassword(e.target.value)}
-        hint="8~64자, 영문·숫자·특수문자 포함"
-        error={password && !passwordValid ? "8~64자로 영문·숫자·특수문자를 모두 넣어 주세요" : errors.password}
+        hint={PASSWORD_HINT}
+        error={password && !passwordValid ? PASSWORD_ERROR : errors.password}
         trailing={<PasswordToggle shown={showPassword} onToggle={() => setShowPassword((v) => !v)} />}
       />
 

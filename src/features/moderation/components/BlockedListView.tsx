@@ -12,8 +12,8 @@ export function BlockedListView() {
   return (
     <section className="glass-card mx-auto flex w-full max-w-[640px] flex-col gap-4 rounded-[20px] p-4 sm:p-6">
       <div className="flex flex-col gap-2">
-        <Link href="/me" prefetch={false} className="flex h-12 items-center self-start text-sm text-ink-sub hover:text-ink">
-          ← 마이
+        <Link href="/me/settings" prefetch={false} className="flex h-12 items-center self-start text-sm text-ink-sub hover:text-ink">
+          ← 설정
         </Link>
         <h1 className="text-2xl font-extrabold">차단 목록</h1>
         <p className="text-sm text-muted">차단한 사람의 글·댓글·리뷰는 보이지 않고, 알림도 오지 않아요. 상대에게는 차단 사실을 알리지 않아요.</p>
