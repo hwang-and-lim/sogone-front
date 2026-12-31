@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { StarIcon } from "@/components/ui/icons";
 import { LikeButton } from "@/components/ui/LikeButton";
+import { MoreMenu } from "@/features/moderation/components/MoreMenu";
+import { useHiddenBy } from "@/features/moderation/hidden";
 import { scoreLabel } from "@/features/tracks/rating";
 import type { ReviewItem } from "@/features/tracks/types";
 import { setReviewLike, type RatingTarget } from "../api";
@@ -12,6 +14,9 @@ type ReviewRowProps = { target: RatingTarget; review: ReviewItem; showDate?: boo
 
 /** 리뷰 한 개 (상세 화면 미리보기와 전체 목록에서 같이 써요) */
 export function ReviewRow({ target, review, showDate = false }: ReviewRowProps) {
+  const type = target === "tracks" ? "TRACK_REVIEW" : "ALBUM_REVIEW";
+  const hiddenBy = useHiddenBy();
+  if (hiddenBy(type, review.ratingId, review.user.userId)) return null;
   return (
     <li className="py-4 last:pb-0">
       <div className="flex items-center gap-2">
@@ -35,6 +40,7 @@ export function ReviewRow({ target, review, showDate = false }: ReviewRowProps) 
           <span className="sr-only">별점</span>
           {scoreLabel(review.score)}
         </span>
+        <MoreMenu target={{ type, id: review.ratingId, user: review.user, preview: review.review }} />
       </div>
       {review.review && (
         <p className="mt-2 text-base leading-relaxed break-words whitespace-pre-line">{review.review}</p>

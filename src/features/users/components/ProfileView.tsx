@@ -8,8 +8,10 @@ import { DetailError } from "@/components/ui/DetailError";
 import { StarIcon } from "@/components/ui/icons";
 import { CoverSkeletons, SkeletonBox, SkeletonGroup } from "@/components/ui/Skeleton";
 import { LoadError } from "@/features/explore/components/PagedList";
+import { MoreMenu } from "@/features/moderation/components/MoreMenu";
+import { UnblockButton } from "@/features/moderation/components/UnblockButton";
 import { useAsync } from "@/hooks/useAsync";
-import { getFavoriteTracks, getUserProfile, getUserRatings, unblockUser } from "../api";
+import { getFavoriteTracks, getUserProfile, getUserRatings } from "../api";
 import type { UserProfile, UserRef } from "../types";
 import { LogoutButton } from "./LogoutButton";
 import { FollowButton, ProfileSection, RatedCover, UserAvatar } from "./parts";
@@ -50,7 +52,14 @@ export function ProfileView({ user }: { user: UserRef }) {
           {stats.hitRate !== null && <HitRate value={stats.hitRate} isMe={isMe} />}
         </>
       )}
-      {isMe && <LogoutButton />}
+      {isMe && (
+        <div className="flex flex-wrap items-center justify-center gap-2">
+          <Link href="/me/blocks" prefetch={false} className="glass inline-flex h-[52px] items-center rounded-full px-6 text-[15px] font-semibold hover:bg-white/70">
+            차단 목록
+          </Link>
+          <LogoutButton />
+        </div>
+      )}
     </div>
   );
 }
@@ -79,9 +88,15 @@ function ProfileHeader({ profile, ratingsHref, onChanged }: ProfileHeaderProps) 
             프로필 편집
           </Button>
         )}
-        {!isMe && isBlocked && <UnblockButton userId={userId} onDone={onChanged} />}
-        {!isMe && !isBlocked && (
-          <FollowButton userId={userId} nickname={nickname} following={profile.isFollowing} onChange={setFollowing} />
+        {!isMe && (
+          <div className="flex items-center gap-4">
+            {isBlocked ? (
+              <UnblockButton userId={userId} nickname={nickname} onDone={onChanged} />
+            ) : (
+              <FollowButton userId={userId} nickname={nickname} following={profile.isFollowing} onChange={setFollowing} />
+            )}
+            <MoreMenu target={{ type: "USER", id: userId, user: { userId, nickname } }} isBlocked={isBlocked} onBlocked={onChanged} />
+          </div>
         )}
       </div>
 
@@ -117,37 +132,6 @@ function Stat({ href, label, value }: { href?: string; label: string; value: num
         <span className={className}>{content}</span>
       )}
     </li>
-  );
-}
-
-function UnblockButton({ userId, onDone }: { userId: number; onDone: () => void }) {
-  const [busy, setBusy] = useState(false);
-  const [failed, setFailed] = useState(false);
-
-  const unblock = async () => {
-    setBusy(true);
-    setFailed(false);
-    try {
-      await unblockUser(userId);
-      onDone();
-    } catch {
-      setFailed(true);
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  return (
-    <div className="flex flex-col items-end gap-2">
-      <Button variant="glass" onClick={unblock} loading={busy} className="font-semibold">
-        차단 해제
-      </Button>
-      {failed && (
-        <p role="alert" className="text-[13px] font-semibold text-accent-strong">
-          해제하지 못했어요. 다시 눌러 주세요.
-        </p>
-      )}
-    </div>
   );
 }
 

@@ -158,3 +158,12 @@ export function ExternalIcon(props: IconProps) {
     </svg>
   );
 }
+
+/** 가로 점 세 개 */
+export function MoreIcon(props: IconProps) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M5 12h.01M12 12h.01M19 12h.01" strokeWidth={3} />
+    </svg>
+  );
+}

@@ -95,7 +95,7 @@ const comments = new Map<number, CommentItem[]>([
     201,
     [
       comment(person(43, "하루끝"), "이 곡 추천해요. 새벽 도로에서 듣기 좋아요.", 2, 12, [track("mock-c1", "새벽 고속도로", "네온사인 클럽")]),
-      { ...comment(person(44, "감자칩"), "저도 궁금해요!", 1, 1), replies: [comment(person(40, "코튼캔디"), "같이 기다려 봐요.", 0.5, 0)] },
+      { ...comment(person(41, "감자칩"), "저도 궁금해요!", 1, 1), replies: [comment(person(40, "코튼캔디"), "같이 기다려 봐요.", 0.5, 0)] },
     ],
   ],
 ]);
