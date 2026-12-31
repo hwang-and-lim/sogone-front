@@ -14,7 +14,6 @@ import { UnblockButton } from "@/features/moderation/components/UnblockButton";
 import { useAsync } from "@/hooks/useAsync";
 import { getFavoriteTracks, getUserProfile, getUserRatings } from "../api";
 import type { UserProfile, UserRef } from "../types";
-import { LogoutButton } from "./LogoutButton";
 import { FollowButton, ProfileSection, RatedCover } from "./parts";
 import { ProfileEditModal } from "./ProfileEditModal";
 import { TasteSection } from "./TasteSection";
@@ -54,12 +53,13 @@ export function ProfileView({ user }: { user: UserRef }) {
         </>
       )}
       {isMe && (
-        <div className="flex flex-wrap items-center justify-center gap-2">
-          <Link href="/me/blocks" prefetch={false} className="glass inline-flex h-[52px] items-center rounded-full px-6 text-[15px] font-semibold hover:bg-white/70">
-            차단 목록
-          </Link>
-          <LogoutButton />
-        </div>
+        <Link
+          href="/me/settings"
+          prefetch={false}
+          className="glass inline-flex h-[52px] items-center self-center rounded-full px-6 text-[15px] font-semibold hover:bg-white/70"
+        >
+          설정
+        </Link>
       )}
     </div>
   );
