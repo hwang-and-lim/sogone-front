@@ -11,10 +11,22 @@ export async function getUserProfile(user: UserRef): Promise<UserProfile> {
   return apiFetch<UserProfile>(`/api/users/${userId}`);
 }
 
-/** 2-2 프로필 수정. 닉네임이 이미 있으면 409 DUPLICATE_NICKNAME */
-export async function updateProfile(input: { nickname?: string; bio: string }) {
+/** 2-2 프로필 수정. 닉네임이 이미 있으면 409 DUPLICATE_NICKNAME. profileImageUrl이 ""이면 사진을 지워요 */
+export async function updateProfile(input: { nickname?: string; bio: string; profileImageUrl?: "" }) {
   if (USE_MOCK) mockUpdateProfile(input);
   else await apiFetch<unknown>("/api/me", { method: "PATCH", body: input });
+  notifyMeChanged();
+}
+
+/** 2-7 프로필 사진 올리기. 바로 내 프로필에 적용돼요 (1시간에 10번까지) */
+export async function uploadProfileImage(file: File) {
+  if (USE_MOCK) {
+    mockUpdateProfile({ profileImageUrl: URL.createObjectURL(file) });
+  } else {
+    const body = new FormData();
+    body.set("file", file);
+    await apiFetch<unknown>("/api/me/profile-image", { method: "POST", body });
+  }
   notifyMeChanged();
 }
 

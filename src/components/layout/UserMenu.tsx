@@ -3,11 +3,12 @@
 import Link from "next/link";
 import { useEffect } from "react";
 import { BellIcon } from "@/components/ui/icons";
+import { UserAvatar } from "@/components/ui/UserAvatar";
 import { getMe, onMeChanged } from "@/features/me/api";
 import { useAsync } from "@/hooks/useAsync";
 import { useAuthReady } from "./AuthGuard";
 
-type Me = { nickname: string; unreadNotificationCount: number } | null;
+type Me = { nickname: string; profileImageUrl: string | null; unreadNotificationCount: number } | null;
 
 /** 알림·프로필 버튼. 내 정보는 로그인 확인이 끝난 뒤에 불러와요 */
 export function UserMenu() {
@@ -49,9 +50,7 @@ function UserMenuView({ me, loading = false }: { me: Me; loading?: boolean }) {
         aria-label="내 프로필"
         className="hidden size-12 items-center justify-end sm:flex"
       >
-        <span className={`glass grid size-10 place-items-center rounded-full text-sm font-bold text-ink ${loading ? "animate-pulse" : ""}`}>
-          {me?.nickname.slice(0, 1) ?? ""}
-        </span>
+        <UserAvatar user={me ?? { nickname: "" }} className={`size-10 text-sm text-ink ${loading ? "animate-pulse" : ""}`} />
       </Link>
     </div>
   );

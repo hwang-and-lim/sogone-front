@@ -1,5 +1,5 @@
 import { mockUnreadCount } from "@/features/notifications/mock";
-import { mockMyNickname } from "@/features/users/mock";
+import { mockMySummary } from "@/features/users/mock";
 import { apiFetch, USE_MOCK } from "@/lib/api/client";
 
 // API 문서 2-1 GET /api/me 중 화면에 쓰는 필드만
@@ -13,7 +13,7 @@ export type Me = {
 
 export async function getMe(): Promise<Me> {
   if (USE_MOCK) {
-    return { userId: 1, nickname: mockMyNickname(), profileImageUrl: null, unreadNotificationCount: mockUnreadCount() };
+    return { userId: 1, ...mockMySummary(), unreadNotificationCount: mockUnreadCount() };
   }
   return apiFetch<Me>("/api/me");
 }

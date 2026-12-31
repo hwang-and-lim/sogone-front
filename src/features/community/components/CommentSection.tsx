@@ -5,11 +5,11 @@ import { useEffect, useId, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { PlusIcon } from "@/components/ui/icons";
 import { LikeButton } from "@/components/ui/LikeButton";
+import { UserAvatar } from "@/components/ui/UserAvatar";
 import { RowsSkeleton } from "@/features/explore/components/items";
 import { LoadError } from "@/features/explore/components/PagedList";
 import { MoreMenu } from "@/features/moderation/components/MoreMenu";
 import { showReported, useHiddenBy } from "@/features/moderation/hidden";
-import { UserAvatar } from "@/features/users/components/parts";
 import { timeAgo } from "@/lib/date";
 import { type CommentSort, createComment, deleteComment, getComments, setCommentLike } from "../api";
 import { communityErrorMessage } from "../errors";
@@ -201,7 +201,7 @@ function CommentRow({ item, isAuthor, onDelete, onReply, replying = false }: Com
   const nickname = item.user?.nickname ?? "알 수 없는 사용자";
   return (
     <div className="flex gap-2">
-      <UserAvatar nickname={nickname} className="size-8 text-[13px]" />
+      <UserAvatar user={item.user ?? { nickname }} className="size-8 text-[13px]" />
       <div className="min-w-0 flex-1">
         <div className="flex min-h-8 flex-wrap items-center gap-x-2">
           {item.user ? (

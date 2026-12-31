@@ -4,9 +4,9 @@ import Link from "next/link";
 import { ChatIcon } from "@/components/ui/icons";
 import { LikeButton } from "@/components/ui/LikeButton";
 import { SkeletonBox, SkeletonGroup } from "@/components/ui/Skeleton";
+import { UserAvatar } from "@/components/ui/UserAvatar";
 import { MoreMenu } from "@/features/moderation/components/MoreMenu";
 import { useHiddenBy } from "@/features/moderation/hidden";
-import { UserAvatar } from "@/features/users/components/parts";
 import { timeAgo } from "@/lib/date";
 import { setPostLike } from "../api";
 import { communityErrorMessage } from "../errors";
@@ -26,7 +26,7 @@ export function PostItem({ post }: { post: CommunityPost }) {
   return (
     <li className="flex flex-col gap-2 py-6">
       <div className="flex min-w-0 items-center gap-2">
-        <UserAvatar nickname={post.user.nickname} className="size-8 text-[13px]" />
+        <UserAvatar user={post.user} className="size-8 text-[13px]" />
         <Link href={`/users/${post.user.userId}`} prefetch={false} className="min-w-0 truncate text-[15px] font-semibold hover:underline">
           {post.user.nickname}
         </Link>

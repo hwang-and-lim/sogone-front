@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { useCallback } from "react";
+import { UserAvatar } from "@/components/ui/UserAvatar";
 import { PagedList } from "@/features/explore/components/PagedList";
 import { getMe } from "@/features/me/api";
 import { useAsync } from "@/hooks/useAsync";
 import { ApiError } from "@/lib/api/client";
 import { getFollowUsers } from "../api";
 import type { FollowKind, FollowUser, UserRef } from "../types";
-import { FollowButton, UserAvatar } from "./parts";
+import { FollowButton } from "./parts";
 
 const TABS: { kind: FollowKind; label: string; empty: string }[] = [
   { kind: "followers", label: "팔로워", empty: "아직 팔로워가 없어요." },
@@ -44,7 +45,7 @@ export function FollowListView({ user, kind }: { user: UserRef; kind: FollowKind
         renderItem={(item) => (
           <li key={item.userId} className="flex items-center gap-4 py-2">
             <Link href={`/users/${item.userId}`} prefetch={false} className="group flex min-w-0 flex-1 items-center gap-4">
-              <UserAvatar nickname={item.nickname} className="size-14 text-lg" />
+              <UserAvatar user={item} className="size-14 text-lg" />
               <span className="truncate text-[15px] font-medium group-hover:underline">{item.nickname}</span>
             </Link>
             {/* 나에게는 팔로우 버튼이 없어요. 내가 누구인지 확인한 뒤에 보여 줘요 */}
