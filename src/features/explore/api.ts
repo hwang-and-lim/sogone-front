@@ -1,5 +1,5 @@
 import { apiFetch, USE_MOCK } from "@/lib/api/client";
-import type { GenreSummary, Page } from "@/lib/api/types";
+import type { GenreSummary, Page, TagSummary } from "@/lib/api/types";
 import {
   mockFavoriteGenres,
   mockGenreDetail,
@@ -7,6 +7,7 @@ import {
   mockNewReleases,
   mockSearch,
   mockSearchAll,
+  mockTagTracks,
   mockWeeklyChart,
 } from "./mock";
 import type {
@@ -18,6 +19,7 @@ import type {
   SearchAll,
   SearchItems,
   SearchPage,
+  TagTrack,
   WeeklyChart,
 } from "./types";
 
@@ -82,6 +84,18 @@ export async function getGenre(slug: string): Promise<GenreDetail> {
 export async function getGenreTracks(slug: string, sort: GenreTrackSort, page: number): Promise<Page<GenreTrack>> {
   if (USE_MOCK) return mockGenreTracks(slug, page);
   return apiFetch<Page<GenreTrack>>(`/api/genres/${encodeURIComponent(slug)}/tracks?sort=${sort}&page=${page}&size=20`);
+}
+
+/** 태그 이름. 없거나 운영자가 숨긴 태그면 404 TAG_NOT_FOUND */
+export async function getTag(tagId: string): Promise<TagSummary> {
+  if (USE_MOCK) return { id: Number(tagId), name: "새벽감성" };
+  return apiFetch<TagSummary>(`/api/tags/${encodeURIComponent(tagId)}`);
+}
+
+/** 7-3 태그의 곡. 이 태그를 단 사람이 많은 순 */
+export async function getTagTracks(tagId: string, page: number): Promise<Page<TagTrack>> {
+  if (USE_MOCK) return mockTagTracks(page);
+  return apiFetch<Page<TagTrack>>(`/api/tags/${encodeURIComponent(tagId)}/tracks?page=${page}&size=20`);
 }
 
 /** 즐겨찾는 장르가 하나뿐이면 뺄 수 없어요 (8-2: 1개 이상 보내야 해요) */
