@@ -1,14 +1,12 @@
 import Image from "next/image";
-import { artworkSrc, fallbackGradient } from "@/lib/artwork";
+import { ARTWORK_QUALITY, artworkSrc, fallbackGradient } from "@/lib/artwork";
 
 type ArtworkProps = {
   /** 그라데이션 색을 정하는 값 (보통 appleId) */
   seed: string;
   artworkUrl: string | null;
   alt: string;
-  /** 요청할 이미지 크기(px) */
-  size: number;
-  /** next/image sizes 속성 */
+  /** 화면에 보이는 너비 (next/image sizes 속성) */
   sizes: string;
   /** 오른쪽 뒤로 LP가 살짝 보이게 */
   vinyl?: boolean;
@@ -23,14 +21,13 @@ export function Artwork({
   seed,
   artworkUrl,
   alt,
-  size,
   sizes,
   vinyl = false,
   priority = false,
   rounded = false,
   className = "",
 }: ArtworkProps) {
-  const src = artworkSrc(artworkUrl, size);
+  const src = artworkSrc(artworkUrl);
 
   return (
     <div className={`relative aspect-square ${vinyl ? "mr-[13.8%]" : ""} ${className}`}>
@@ -48,7 +45,15 @@ export function Artwork({
         style={src ? undefined : { background: fallbackGradient(seed) }}
       >
         {src && (
-          <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className="object-cover" />
+          <Image
+            src={src}
+            alt={alt}
+            fill
+            sizes={sizes}
+            quality={ARTWORK_QUALITY}
+            priority={priority}
+            className="object-cover"
+          />
         )}
       </div>
     </div>

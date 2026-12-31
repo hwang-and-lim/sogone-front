@@ -29,7 +29,6 @@ export function ForYouSection({ section }: { section: RecommendationSection }) {
                   seed={item.track.appleId}
                   artworkUrl={item.track.artworkUrl}
                   alt=""
-                  size={160}
                   sizes="56px"
                   vinyl
                   // 좁은 화면에서는 표지만 보여요

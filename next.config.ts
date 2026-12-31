@@ -13,6 +13,8 @@ const nextConfig: NextConfig = {
   images: {
     // Apple Music 앨범아트 (artworkUrl)
     remotePatterns: [{ protocol: "https", hostname: "*.mzstatic.com" }],
+    // 85는 앨범 표지(ARTWORK_QUALITY), 75는 기본값이면서 배포 전에 열어 둔 화면이 쓰는 값
+    qualities: [75, 85],
   },
   turbopack: {
     rules: {

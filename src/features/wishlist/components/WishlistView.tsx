@@ -112,7 +112,7 @@ function WishlistRow({ item, inWishlist, onChange }: WishlistRowProps) {
           className={`group flex min-w-0 flex-1 items-center gap-4 py-2 transition ${inWishlist ? "" : "opacity-50"}`}
         >
           <div className="w-16 shrink-0">
-            <Artwork seed={track.appleId} artworkUrl={track.artworkUrl} alt="" size={160} sizes="56px" vinyl />
+            <Artwork seed={track.appleId} artworkUrl={track.artworkUrl} alt="" sizes="56px" vinyl />
           </div>
           <span className="min-w-0 flex-1">
             <span className="block truncate text-[15px] font-medium group-hover:underline">{track.title}</span>

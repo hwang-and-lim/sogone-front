@@ -49,7 +49,7 @@ export function RatedCover({ rating }: { rating: UserRating }) {
   return (
     <li className="min-w-0">
       <Link href={item.href} prefetch={false} className="group block">
-        <Artwork seed={item.appleId} artworkUrl={item.artworkUrl} alt="" size={400} sizes="(min-width: 640px) 140px, 45vw" vinyl />
+        <Artwork seed={item.appleId} artworkUrl={item.artworkUrl} alt="" sizes="(min-width: 640px) 140px, 45vw" vinyl />
         <p className="mt-2 truncate text-sm font-medium group-hover:underline">{item.title}</p>
         <ScoreBadge score={rating.score} />
       </Link>

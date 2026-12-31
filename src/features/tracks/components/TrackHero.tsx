@@ -14,7 +14,6 @@ export function TrackHero({ track }: { track: TrackDetail }) {
           seed={track.album.appleId}
           artworkUrl={track.album.artworkUrl}
           alt={`${track.album.title} 앨범아트`}
-          size={300}
           sizes="120px"
           vinyl
           priority

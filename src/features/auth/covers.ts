@@ -31,7 +31,7 @@ async function fetchCovers() {
   if (!response.ok) throw new Error(`GET /api/genres ${response.status}`);
 
   const { data }: GenreArtworks = await response.json();
-  const covers = [...new Set(data.flatMap(({ artworkUrl }) => artworkSrc(artworkUrl ?? null, 300) ?? []))];
+  const covers = [...new Set(data.flatMap(({ artworkUrl }) => artworkSrc(artworkUrl ?? null) ?? []))];
   while (covers.length > COVER_COUNT) covers.splice(Math.floor(Math.random() * covers.length), 1);
   return covers;
 }
