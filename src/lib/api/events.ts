@@ -3,7 +3,7 @@ import { apiFetch, USE_MOCK } from "./client";
 // API 문서 8-3 듣기 기록. 취향 계산에 쓰는 신호예요
 
 export type ListenService = "YOUTUBE_MUSIC" | "MELON" | "APPLE_MUSIC" | "SPOTIFY";
-type ListenScreen = "TRACK" | "ALBUM" | "HOME" | "ONBOARDING" | "COMMUNITY" | "WISHLIST";
+export type ListenScreen = "TRACK" | "ALBUM" | "HOME" | "ONBOARDING" | "COMMUNITY" | "WISHLIST";
 
 type ListenEvent = { appleId: string; screen: ListenScreen } & (
   | { eventType: "PREVIEW_PLAY" }

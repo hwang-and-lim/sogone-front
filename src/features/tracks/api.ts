@@ -1,3 +1,4 @@
+import { mockSetWishlist } from "@/features/wishlist/mock";
 import { apiFetch, USE_MOCK } from "@/lib/api/client";
 import type { Page, TagSummary, Track } from "@/lib/api/types";
 import { mockPosts, mockSimilar, mockTrackDetail } from "./mock";
@@ -62,8 +63,9 @@ export async function isInWishlist(appleId: string): Promise<boolean> {
   return false;
 }
 
-/** 8-1 들어볼래요 담기·빼기 */
-export async function setWishlist(appleId: string, inWishlist: boolean) {
-  if (USE_MOCK) return;
-  await apiFetch<void>(`/api/me/wishlist/${appleId}`, { method: inWishlist ? "PUT" : "DELETE" });
+/** 8-1 들어볼래요 담기·빼기. 커뮤니티 글에서 담으면 그 글도 함께 남겨요 */
+export async function setWishlist(appleId: string, inWishlist: boolean, postId?: number) {
+  if (USE_MOCK) return mockSetWishlist(appleId, inWishlist);
+  const body = inWishlist && postId !== undefined ? { source: "COMMUNITY", postId } : undefined;
+  await apiFetch<void>(`/api/me/wishlist/${appleId}`, { method: inWishlist ? "PUT" : "DELETE", body });
 }
