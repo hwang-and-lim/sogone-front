@@ -5,8 +5,8 @@ import { useRouter } from "next/navigation";
 import { useCallback, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { DetailError } from "@/components/ui/DetailError";
-import { ExternalIcon } from "@/components/ui/icons";
 import { LikeButton } from "@/components/ui/LikeButton";
+import { ShareButton } from "@/components/ui/ShareButton";
 import { SkeletonBox, SkeletonGroup } from "@/components/ui/Skeleton";
 import { UserAvatar } from "@/components/ui/UserAvatar";
 import { MoreMenu } from "@/features/moderation/components/MoreMenu";
@@ -161,38 +161,6 @@ function AuthorFollow({ userId, nickname }: { userId: number; nickname: string }
   const profile = useAsync(useCallback(() => getUserProfile(String(userId)), [userId]));
   if (!profile.data || profile.data.isMe) return null;
   return <FollowButton userId={userId} nickname={nickname} following={profile.data.isFollowing} />;
-}
-
-function ShareButton({ title }: { title: string }) {
-  const [message, setMessage] = useState("");
-
-  const share = async () => {
-    const url = window.location.href.split("#")[0];
-    try {
-      if (navigator.share) {
-        await navigator.share({ title, url });
-      } else {
-        await navigator.clipboard.writeText(url);
-        setMessage("링크를 복사했어요");
-      }
-    } catch (cause) {
-      // 공유 창을 그냥 닫은 것은 오류가 아니에요
-      if (cause instanceof DOMException && cause.name === "AbortError") return;
-      setMessage("공유하지 못했어요. 주소창의 링크를 복사해 주세요");
-    }
-  };
-
-  return (
-    <div className="flex items-center gap-2">
-      <button type="button" onClick={share} className="inline-flex h-12 min-w-12 items-center gap-2 text-[13px] text-muted hover:text-ink">
-        <ExternalIcon className="size-4" />
-        공유
-      </button>
-      <p role="status" className="text-[13px] text-ink-sub">
-        {message}
-      </p>
-    </div>
-  );
 }
 
 export function PostSkeleton() {

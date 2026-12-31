@@ -46,6 +46,10 @@ type MusicPickerModalProps = {
   max: number;
   /** 댓글에는 곡만 붙일 수 있어요 */
   tracksOnly?: boolean;
+  /** 고른 개수 앞에 붙는 말 */
+  countLabel?: string;
+  /** 고르는 대로 저장할 때, 저장하지 못한 이유 */
+  error?: string | null;
 };
 
 /** 글과 댓글에 붙일 곡 고르기 (디자인: dw-02-add-tracks) */
@@ -60,7 +64,7 @@ export function MusicPickerModal({ open, onClose, ...props }: MusicPickerModalPr
 
 type MusicPickerProps = Omit<MusicPickerModalProps, "open" | "onClose"> & { onDone: () => void };
 
-function MusicPicker({ picked, onChange, max, tracksOnly = false, onDone }: MusicPickerProps) {
+function MusicPicker({ picked, onChange, max, tracksOnly = false, countLabel = "추가할 곡", error, onDone }: MusicPickerProps) {
   const [kind, setKind] = useState<Kind>("TRACK");
   const [text, setText] = useState("");
   const typed = useDebouncedValue(text.trim());
@@ -120,9 +124,14 @@ function MusicPicker({ picked, onChange, max, tracksOnly = false, onDone }: Musi
         </div>
       </div>
 
+      {error && (
+        <p role="alert" className="text-sm font-semibold text-accent-strong">
+          {error}
+        </p>
+      )}
       <div className="flex items-center justify-between gap-4">
         <p aria-live="polite" className="text-[13px] text-muted">
-          추가할 곡 {picked.length} / {max}
+          {countLabel} {picked.length} / {max}
         </p>
         <Button onClick={onDone}>완료</Button>
       </div>

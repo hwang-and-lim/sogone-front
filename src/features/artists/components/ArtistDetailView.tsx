@@ -180,7 +180,7 @@ function Discography({ artist }: { artist: ArtistDetail }) {
   };
 
   return (
-    <Section id="discography" title="디스코그래피" onMore={!all && hasMore ? () => setAll(true) : undefined}>
+    <Section id="discography" title="앨범" onMore={!all && hasMore ? () => setAll(true) : undefined}>
       <ul className="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3">
         {(all ? albums : albums.slice(0, ALBUMS_SHOWN)).map((album) => (
           <li key={album.appleId} className="min-w-0">

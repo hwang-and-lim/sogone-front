@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { Switch } from "@/components/ui/Switch";
 import { type PushSettings, updatePushSettings } from "../api";
 import { SettingsSection } from "./SettingsSection";
-import { Switch } from "./Switch";
 
 export function PushSection({ initial }: { initial: PushSettings }) {
   const [settings, setSettings] = useState(initial);
