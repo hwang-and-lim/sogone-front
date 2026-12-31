@@ -4,10 +4,22 @@ import Link from "next/link";
 import { BellIcon } from "@/components/ui/icons";
 import { getMe } from "@/features/me/api";
 import { useAsync } from "@/hooks/useAsync";
+import { useAuthReady } from "./AuthGuard";
 
+type Me = { nickname: string; unreadNotificationCount: number } | null;
+
+/** 알림·프로필 버튼. 내 정보는 로그인 확인이 끝난 뒤에 불러와요 */
 export function UserMenu() {
+  return useAuthReady() ? <UserMenuWithMe /> : <UserMenuView me={null} />;
+}
+
+function UserMenuWithMe() {
   const me = useAsync(getMe);
-  const unread = me.data?.unreadNotificationCount ?? 0;
+  return <UserMenuView me={me.data} />;
+}
+
+function UserMenuView({ me }: { me: Me }) {
+  const unread = me?.unreadNotificationCount ?? 0;
 
   return (
     <div className="ml-auto flex shrink-0 items-center gap-3 sm:gap-5 md:ml-0">
@@ -28,7 +40,7 @@ export function UserMenu() {
         aria-label="내 프로필"
         className="grid size-9 place-items-center glass rounded-full text-sm font-bold text-ink"
       >
-        {me.data?.nickname.slice(0, 1) ?? ""}
+        {me?.nickname.slice(0, 1) ?? ""}
       </Link>
     </div>
   );
