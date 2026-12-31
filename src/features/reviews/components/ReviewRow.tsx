@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import { HeartIcon, StarIcon } from "@/components/ui/icons";
+import { StarIcon } from "@/components/ui/icons";
+import { LikeButton } from "@/components/ui/LikeButton";
 import { scoreLabel } from "@/features/tracks/rating";
 import type { ReviewItem } from "@/features/tracks/types";
 import { setReviewLike, type RatingTarget } from "../api";
@@ -48,55 +48,12 @@ export function ReviewRow({ target, review, showDate = false }: ReviewRowProps) 
           ))}
         </ul>
       )}
-      {/* 서버에서 새 값이 오면 눌러 둔 상태 대신 그 값을 보여 줘요 */}
-      <LikeButton key={`${review.likedByMe}:${review.likeCount}`} target={target} review={review} />
+      <LikeButton
+        liked={review.likedByMe}
+        count={review.likeCount}
+        onToggle={(liked) => setReviewLike(target, review.ratingId, liked)}
+        errorMessage={likeErrorMessage}
+      />
     </li>
-  );
-}
-
-function LikeButton({ target, review }: { target: RatingTarget; review: ReviewItem }) {
-  const [like, setLike] = useState({ liked: review.likedByMe, count: review.likeCount });
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  // 화면을 먼저 바꾸고, 실패하면 되돌려요
-  const toggle = async () => {
-    const before = like;
-    const liked = !before.liked;
-    setBusy(true);
-    setError(null);
-    setLike({ liked, count: Math.max(0, before.count + (liked ? 1 : -1)) });
-    try {
-      const result = await setReviewLike(target, review.ratingId, liked);
-      setLike({ liked: result.liked, count: result.likeCount });
-    } catch (cause) {
-      setLike(before);
-      setError(likeErrorMessage(cause));
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  return (
-    <div className="flex items-center gap-2">
-      <button
-        type="button"
-        onClick={toggle}
-        disabled={busy}
-        aria-pressed={like.liked}
-        aria-label={`좋아요 ${like.count}개`}
-        className={`inline-flex h-12 min-w-12 items-center gap-2 text-[13px] ${
-          like.liked ? "font-semibold text-accent-strong" : "text-muted hover:text-ink"
-        }`}
-      >
-        <HeartIcon filled={like.liked} className="size-4" />
-        {like.count.toLocaleString("ko-KR")}
-      </button>
-      {error && (
-        <p role="alert" className="text-[13px] font-semibold text-accent-strong">
-          {error}
-        </p>
-      )}
-    </div>
   );
 }

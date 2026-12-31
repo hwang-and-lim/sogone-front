@@ -9,13 +9,16 @@ import { MAX_TAGS } from "../tags";
 import { TagInputModal } from "./TagInputModal";
 
 type TagPickerProps = {
-  appleId: string;
+  /** 추천 태그의 기준이 되는 곡. 없으면 null */
+  appleId: string | null;
+  /** 제목 요소의 id */
+  labelledBy: string;
   selected: string[];
   onChange: (tags: string[]) => void;
 };
 
 /** 추천 태그 칩과 직접 입력. 최대 5개 (디자인: w-13-write-review) */
-export function TagPicker({ appleId, selected, onChange }: TagPickerProps) {
+export function TagPicker({ appleId, labelledBy, selected, onChange }: TagPickerProps) {
   const suggestions = useAsync(useCallback(() => getTagSuggestions(appleId), [appleId]));
   // 직접 넣은 태그는 선택을 풀어도 칩으로 남겨서 다시 고를 수 있게 해요
   // 전에 단 태그는 추천에 없을 수 있어서 맨 앞에 보여 줘요
@@ -24,7 +27,7 @@ export function TagPicker({ appleId, selected, onChange }: TagPickerProps) {
   const [typing, setTyping] = useState(false);
 
   const suggested = suggestions.status === "success" ? suggestions.data.map((tag) => tag.name) : [];
-  const names = [...new Set([...initial, ...suggested, ...added])];
+  const names = [...new Set([...initial, ...suggested, ...added, ...selected])];
   const full = selected.length >= MAX_TAGS;
 
   const toggle = (name: string) =>
@@ -38,7 +41,7 @@ export function TagPicker({ appleId, selected, onChange }: TagPickerProps) {
 
   return (
     <>
-      <div role="group" aria-labelledby="review-tags" className="flex flex-wrap gap-2">
+      <div role="group" aria-labelledby={labelledBy} className="flex flex-wrap gap-2">
         {suggestions.status === "loading" && (
           <SkeletonGroup label="추천 태그를 불러오는 중" className="flex flex-wrap gap-2">
             {["w-24", "w-20", "w-28", "w-20", "w-24"].map((width, index) => (
