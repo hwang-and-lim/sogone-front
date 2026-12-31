@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/Button";
 import { DetailError } from "@/components/ui/DetailError";
 import { BookmarkIcon, StarIcon } from "@/components/ui/icons";
 import { CoverSkeletons, SkeletonBox, SkeletonGroup } from "@/components/ui/Skeleton";
+import { UserAvatar } from "@/components/ui/UserAvatar";
 import { LoadError } from "@/features/explore/components/PagedList";
 import { MoreMenu } from "@/features/moderation/components/MoreMenu";
 import { UnblockButton } from "@/features/moderation/components/UnblockButton";
@@ -14,7 +15,7 @@ import { useAsync } from "@/hooks/useAsync";
 import { getFavoriteTracks, getUserProfile, getUserRatings } from "../api";
 import type { UserProfile, UserRef } from "../types";
 import { LogoutButton } from "./LogoutButton";
-import { FollowButton, ProfileSection, RatedCover, UserAvatar } from "./parts";
+import { FollowButton, ProfileSection, RatedCover } from "./parts";
 import { ProfileEditModal } from "./ProfileEditModal";
 import { TasteSection } from "./TasteSection";
 
@@ -77,7 +78,7 @@ function ProfileHeader({ profile, ratingsHref, onChanged }: ProfileHeaderProps) 
     <header className="flex flex-col gap-6">
       <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
         <div className="flex min-w-0 flex-1 basis-60 items-center gap-4">
-          <UserAvatar nickname={nickname} className="size-16 text-[22px] sm:size-[88px] sm:text-[30px]" />
+          <UserAvatar user={profile} className="size-16 text-[22px] sm:size-[88px] sm:text-[30px]" />
           <div className="min-w-0">
             <h1 className="text-[22px] leading-tight font-extrabold tracking-tight break-words sm:text-[32px]">{nickname}</h1>
             {bio && <p className="mt-2 text-[15px] break-words whitespace-pre-line text-muted">{bio}</p>}
@@ -124,7 +125,7 @@ function ProfileHeader({ profile, ratingsHref, onChanged }: ProfileHeaderProps) 
       )}
 
       {isMe && (
-        <ProfileEditModal open={editing} nickname={nickname} bio={bio ?? ""} onClose={() => setEditing(false)} onSaved={onChanged} />
+        <ProfileEditModal open={editing} profile={profile} onClose={() => setEditing(false)} onSaved={onChanged} />
       )}
     </header>
   );

@@ -3,7 +3,7 @@ import { ApiError } from "@/lib/api/client";
 import type { Page, UserSummary } from "@/lib/api/types";
 import type { FavoriteTrack, FollowUser, RatingsQuery, TasteReport, UserProfile, UserRating, UserRatingsPage, UserRef } from "./types";
 
-const me = { nickname: "민지", bio: "새벽에 듣는 인디" };
+const me = { nickname: "민지", bio: "새벽에 듣는 인디", profileImageUrl: "" };
 const following = new Set<number>([3]);
 const blocked = new Map<number, string>([[9, "2026-11-20T09:00:00Z"]]);
 
@@ -19,7 +19,7 @@ export function mockProfile(user: UserRef): UserProfile {
     userId,
     nickname: isMe ? me.nickname : nameOf(userId),
     bio: isMe ? me.bio || null : "하루에 한 곡씩 들어요",
-    profileImageUrl: null,
+    profileImageUrl: isMe ? me.profileImageUrl || null : null,
     stats: { ratingCount: 142, reviewCount: 38, followerCount: 56 + Number(following.has(userId)), followingCount: 41, hitRate: isMe ? 4.2 : null },
     isFollowing: following.has(userId),
     isBlocked: blocked.has(userId),
@@ -27,12 +27,12 @@ export function mockProfile(user: UserRef): UserProfile {
   };
 }
 
-export function mockUpdateProfile(input: { nickname?: string; bio: string }) {
+export function mockUpdateProfile(input: Partial<typeof me>) {
   if (input.nickname === "새벽산책") throw new ApiError(409, "DUPLICATE_NICKNAME", "이미 존재하는 닉네임입니다.", null);
   Object.assign(me, input);
 }
 
-export const mockMyNickname = () => me.nickname;
+export const mockMySummary = () => ({ nickname: me.nickname, profileImageUrl: me.profileImageUrl || null });
 
 export function mockSetFollow(userId: number, follow: boolean) {
   if (follow) following.add(userId);

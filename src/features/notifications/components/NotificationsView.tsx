@@ -4,9 +4,9 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { BellIcon } from "@/components/ui/icons";
+import { UserAvatar } from "@/components/ui/UserAvatar";
 import { PagedList } from "@/features/explore/components/PagedList";
 import { getMe, notifyMeChanged, onMeChanged } from "@/features/me/api";
-import { UserAvatar } from "@/features/users/components/parts";
 import { useAsync } from "@/hooks/useAsync";
 import { timeAgo } from "@/lib/date";
 import { getNotifications, markAllRead, markRead } from "../api";
@@ -105,7 +105,7 @@ function NotificationRow({ item, read, onOpen }: RowProps) {
   const content = (
     <>
       {item.actor ? (
-        <UserAvatar nickname={item.actor.nickname} className="size-11 text-base" />
+        <UserAvatar user={item.actor} className="size-11 text-base" />
       ) : (
         <span aria-hidden className="glass grid size-11 shrink-0 place-items-center rounded-full">
           <BellIcon className="size-5" />

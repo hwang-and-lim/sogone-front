@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { StarIcon } from "@/components/ui/icons";
 import { LikeButton } from "@/components/ui/LikeButton";
+import { UserAvatar } from "@/components/ui/UserAvatar";
 import { MoreMenu } from "@/features/moderation/components/MoreMenu";
 import { useHiddenBy } from "@/features/moderation/hidden";
 import { scoreLabel } from "@/features/tracks/rating";
@@ -20,9 +21,7 @@ export function ReviewRow({ target, review, showDate = false }: ReviewRowProps) 
   return (
     <li className="py-4 last:pb-0">
       <div className="flex items-center gap-2">
-        <span aria-hidden className="glass grid size-8 shrink-0 place-items-center rounded-full text-[13px] font-bold">
-          {review.user.nickname.slice(0, 1)}
-        </span>
+        <UserAvatar user={review.user} className="size-8 text-[13px]" />
         <Link
           href={`/users/${review.user.userId}`}
           prefetch={false}

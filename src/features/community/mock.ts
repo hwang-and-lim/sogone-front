@@ -2,7 +2,7 @@ import { mockHome } from "@/features/home/mock";
 import type { PostAttachment } from "@/features/home/types";
 import { mockGenres } from "@/features/onboarding/mock";
 import { mockPosts } from "@/features/tracks/mock";
-import { mockMyNickname } from "@/features/users/mock";
+import { mockMySummary } from "@/features/users/mock";
 import { ApiError } from "@/lib/api/client";
 import type { Page, Track } from "@/lib/api/types";
 import type { CommentInput, CommentSort } from "./api";
@@ -24,7 +24,7 @@ const track = (appleId: string, title: string, artistName: string): Track => ({
 });
 const ago = (hours: number) => new Date(Date.now() - hours * 3_600_000).toISOString();
 const person = (userId: number, nickname: string) => ({ userId, nickname, profileImageUrl: null });
-const me = () => person(1, mockMyNickname());
+const me = () => ({ userId: 1, ...mockMySummary() });
 
 const comment = (user: CommentItem["user"], body: string, hours: number, likeCount: number, tracks: Track[] = []): CommentItem => ({
   commentId: nextId++,
@@ -150,7 +150,7 @@ export async function mockCreatePost(type: PostType, input: PostInput) {
   await wait();
   const now = new Date().toISOString();
   const post: PostDetail = {
-    ...seedPost(nextId++, type, 0, "", "", [1, mockMyNickname()], 0, 0),
+    ...seedPost(nextId++, type, 0, "", "", [1, mockMySummary().nickname], 0, 0),
     ...applyInput(input),
     genre: mockGenres.find((genre) => genre.id === input.genreId) ?? mockGenres[0],
     genreAuto: input.genreId === null,

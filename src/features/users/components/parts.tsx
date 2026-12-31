@@ -10,15 +10,6 @@ import { ApiError } from "@/lib/api/client";
 import { setUserFollow } from "../api";
 import type { UserRating } from "../types";
 
-/** 프로필 이미지 올리기가 아직 없어서 닉네임 첫 글자를 보여 줘요 */
-export function UserAvatar({ nickname, className }: { nickname: string; className: string }) {
-  return (
-    <span aria-hidden className={`glass grid shrink-0 place-items-center rounded-full font-bold ${className}`}>
-      {nickname.slice(0, 1)}
-    </span>
-  );
-}
-
 /** 평가한 곡·앨범이 이어지는 주소와 표지 정보 */
 export function ratedItem(rating: UserRating) {
   const item = rating.track ?? rating.album;

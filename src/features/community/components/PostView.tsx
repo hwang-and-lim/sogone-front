@@ -8,10 +8,11 @@ import { DetailError } from "@/components/ui/DetailError";
 import { ExternalIcon } from "@/components/ui/icons";
 import { LikeButton } from "@/components/ui/LikeButton";
 import { SkeletonBox, SkeletonGroup } from "@/components/ui/Skeleton";
+import { UserAvatar } from "@/components/ui/UserAvatar";
 import { MoreMenu } from "@/features/moderation/components/MoreMenu";
 import { showReported, useHiddenBy } from "@/features/moderation/hidden";
 import { getUserProfile } from "@/features/users/api";
-import { FollowButton, UserAvatar } from "@/features/users/components/parts";
+import { FollowButton } from "@/features/users/components/parts";
 import { useAsync } from "@/hooks/useAsync";
 import { timeAgo } from "@/lib/date";
 import { deletePost, getPost, setPostLike } from "../api";
@@ -74,7 +75,7 @@ function Post({ post }: { post: PostDetail }) {
         <header className="flex flex-col gap-4">
           <div className="flex items-start justify-between gap-4">
             <Link href={`/users/${user.userId}`} prefetch={false} className="group flex min-w-0 items-center gap-2">
-              <UserAvatar nickname={user.nickname} className="size-12 text-[15px]" />
+              <UserAvatar user={user} className="size-12 text-[15px]" />
               <span className="min-w-0">
                 <span className="block truncate text-[15px] font-semibold group-hover:underline">{user.nickname}</span>
                 <span className="block text-[13px] text-muted">

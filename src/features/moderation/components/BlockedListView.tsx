@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { UserAvatar } from "@/components/ui/UserAvatar";
 import { PagedList } from "@/features/explore/components/PagedList";
-import { UserAvatar } from "@/features/users/components/parts";
 import { type BlockedUser, getBlockedUsers } from "../api";
 import { UnblockButton } from "./UnblockButton";
 
@@ -35,7 +35,7 @@ function BlockedRow({ user }: { user: BlockedUser }) {
   return (
     <li className="flex items-center gap-4 py-4">
       <Link href={`/users/${user.userId}`} prefetch={false} className="group flex min-w-0 flex-1 items-center gap-4">
-        <UserAvatar nickname={user.nickname} className="size-12 text-base" />
+        <UserAvatar user={user} className="size-12 text-base" />
         <span className="min-w-0">
           <span className="block truncate text-[15px] font-semibold group-hover:underline">{user.nickname}</span>
           <span className="block text-[13px] text-muted">

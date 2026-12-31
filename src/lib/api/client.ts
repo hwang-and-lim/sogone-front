@@ -34,6 +34,7 @@ export class ApiError extends Error {
 }
 
 type ApiFetchOptions = Omit<RequestInit, "body"> & {
+  /** FormData는 그대로, 나머지는 JSON으로 보내요 */
   body?: unknown;
 };
 
@@ -101,17 +102,19 @@ function parseEnvelope(text: string) {
 async function request<T>(path: string, options: ApiFetchOptions): Promise<T> {
   const { body, headers, ...rest } = options;
   const token = getAccessToken();
+  const isForm = body instanceof FormData;
 
   const response = await fetch(`${API_BASE_URL}${path}`, {
     // refresh token 쿠키를 주고받아요
     credentials: "include",
     ...rest,
     headers: {
-      ...(body !== undefined && { "Content-Type": "application/json" }),
+      // 파일의 Content-Type은 구분값(boundary)이 필요해서 브라우저가 넣어요
+      ...(body !== undefined && !isForm && { "Content-Type": "application/json" }),
       ...(token && { Authorization: `Bearer ${token}` }),
       ...headers,
     },
-    body: body !== undefined ? JSON.stringify(body) : undefined,
+    body: isForm ? body : body !== undefined ? JSON.stringify(body) : undefined,
   });
 
   const text = await response.text();

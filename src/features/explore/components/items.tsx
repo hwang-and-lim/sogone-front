@@ -4,6 +4,7 @@ import { ArtistAvatar } from "@/components/ui/ArtistAvatar";
 import { Artwork } from "@/components/ui/Artwork";
 import { RatingBadge } from "@/components/ui/RatingBadge";
 import { SkeletonBox, SkeletonGroup } from "@/components/ui/Skeleton";
+import { UserAvatar } from "@/components/ui/UserAvatar";
 import type { RatingSummary, Track, UserSummary } from "@/lib/api/types";
 import type { ArtistItem } from "../types";
 
@@ -76,9 +77,7 @@ export function ArtistRow({ artist }: { artist: ArtistItem }) {
 export function UserRow({ user }: { user: UserSummary }) {
   return (
     <PersonRow href={`/users/${user.userId}`} name={user.nickname}>
-      <span aria-hidden className="glass grid size-14 shrink-0 place-items-center rounded-full text-lg font-bold">
-        {user.nickname.slice(0, 1)}
-      </span>
+      <UserAvatar user={user} className="size-14 text-lg" />
     </PersonRow>
   );
 }
