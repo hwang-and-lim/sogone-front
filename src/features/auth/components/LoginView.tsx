@@ -4,16 +4,13 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { MailIcon } from "@/components/ui/icons";
 import { USE_MOCK } from "@/lib/api/client";
-import { fallbackGradient } from "@/lib/artwork";
 import { socialLogin } from "../api";
 import { authErrorMessage } from "../errors";
 import { isSocialConfigured, signInWithApple, startGoogleLogin, startKakaoLogin, type SocialProvider } from "../social";
+import { CoverArt } from "./CoverArt";
 import { EmailAuthModal, type EmailAuthMode } from "./EmailAuthModal";
 
 const PROVIDER_NAMES: Record<SocialProvider, string> = { kakao: "카카오", google: "Google", apple: "Apple" };
-
-// 표지에 쓸 색 (실제 앨범아트 대신 그라데이션)
-const SEEDS = ["sogone-a", "sogone-b", "sogone-c", "sogone-d"];
 
 /** 로그인 첫 화면 (디자인: w-01-login) */
 export function LoginView() {
@@ -126,23 +123,6 @@ function SocialButton({
       {/* 아이콘 시작점을 버튼끼리 맞추려고 가장 긴 문구 너비로 고정해요 */}
       <span className="flex w-[148px] items-center gap-2">{children}</span>
     </button>
-  );
-}
-
-/** 기울어진 앨범 두 장과 뒤로 보이는 LP */
-function CoverArt() {
-  return (
-    <div aria-hidden className="relative h-[150px] w-[220px]">
-      <div className="absolute left-[70px] top-[6px] size-[136px] rounded-full bg-[radial-gradient(circle,#e9e7df_0_6%,#3a3a3a_7%_15%,#1c1c1c_16%_100%)] shadow-lg" />
-      <div
-        className="absolute left-[8px] top-[18px] size-[118px] -rotate-[8deg] shadow-[0_12px_28px_rgb(21_25_26/0.22)]"
-        style={{ background: fallbackGradient(SEEDS[0]) }}
-      />
-      <div
-        className="absolute left-[54px] top-[10px] size-[124px] rotate-[6deg] shadow-[0_14px_32px_rgb(21_25_26/0.25)]"
-        style={{ background: fallbackGradient(SEEDS[1]) }}
-      />
-    </div>
   );
 }
 
