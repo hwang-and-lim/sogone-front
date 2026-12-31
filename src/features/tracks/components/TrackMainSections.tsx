@@ -19,7 +19,7 @@ function SectionTitle({ children, more }: { children: React.ReactNode; more?: st
 /** 인기 리뷰 미리보기 */
 export function ReviewPreview({ appleId, reviews, total }: { appleId: string; reviews: ReviewItem[]; total: number }) {
   return (
-    <section className="glass-card rounded-[20px] p-6">
+    <section>
       <SectionTitle more={total > reviews.length ? `/tracks/${appleId}/reviews` : undefined}>
         리뷰 {total.toLocaleString("ko-KR")}
       </SectionTitle>
@@ -40,7 +40,7 @@ export function ReviewPreview({ appleId, reviews, total }: { appleId: string; re
 export function SimilarTracks({ items }: { items: SimilarTrack[] }) {
   if (items.length === 0) return null;
   return (
-    <section className="glass-card rounded-[20px] p-6">
+    <section>
       <SectionTitle>비슷한 곡</SectionTitle>
       <ul className="mt-2 grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-4">
         {items.map(({ track }) => (
