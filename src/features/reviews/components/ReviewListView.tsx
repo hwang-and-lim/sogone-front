@@ -10,6 +10,7 @@ import type { ReviewItem } from "@/features/tracks/types";
 import { useAsync } from "@/hooks/useAsync";
 import type { Page } from "@/lib/api/types";
 import { getReviews, type ReviewSort } from "../api";
+import { ReviewModal } from "./ReviewModal";
 import { ReviewRow } from "./ReviewRow";
 
 const SORTS: { value: ReviewSort; label: string }[] = [
@@ -22,6 +23,9 @@ export function ReviewListView({ appleId }: { appleId: string }) {
   const [sort, setSort] = useState<ReviewSort>("POPULAR");
   const track = useAsync(useCallback(() => getTrack(appleId), [appleId]));
   const detail = track.status === "success" ? track.data : null;
+  const [writing, setWriting] = useState(false);
+  // 리뷰를 저장하면 목록을 처음부터 다시 불러와요
+  const [version, setVersion] = useState(0);
 
   return (
     <section className="glass-card flex flex-col gap-6 rounded-[20px] p-6">
@@ -44,14 +48,10 @@ export function ReviewListView({ appleId }: { appleId: string }) {
             <span className="block truncate text-sm text-ink-sub">{detail?.artistName}</span>
           </span>
         </Link>
-        <Link
-          href={`/tracks/${appleId}/review`}
-          prefetch={false}
-          className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-accent px-6 text-[15px] font-semibold text-white hover:brightness-105"
-        >
+        <Button onClick={() => setWriting(true)} disabled={!detail} className="font-semibold">
           <PencilIcon className="size-[18px]" />
           {detail?.myRating?.review ? "리뷰 고치기" : "리뷰 남기기"}
-        </Link>
+        </Button>
       </div>
 
       <div className="flex flex-col gap-2">
@@ -70,8 +70,21 @@ export function ReviewListView({ appleId }: { appleId: string }) {
             </button>
           ))}
         </div>
-        <ReviewPages key={sort} appleId={appleId} sort={sort} />
+        <ReviewPages key={`${sort}:${version}`} appleId={appleId} sort={sort} />
       </div>
+
+      {detail && (
+        <ReviewModal
+          open={writing}
+          track={detail}
+          myRating={detail.myRating}
+          onClose={() => setWriting(false)}
+          onSaved={() => {
+            track.reload();
+            setVersion((prev) => prev + 1);
+          }}
+        />
+      )}
     </section>
   );
 }

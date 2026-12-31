@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { BookmarkIcon, PencilIcon, StarIcon } from "@/components/ui/icons";
@@ -10,7 +9,6 @@ import type { RatingDetail } from "../types";
 import { scoreLabel } from "../rating";
 
 type RatingPanelProps = {
-  appleId: string;
   rating: RatingDetail;
   myScore: number | null;
   hasReview: boolean;
@@ -20,11 +18,12 @@ type RatingPanelProps = {
   onRate: (score: number) => void;
   onDeleteRating: () => void;
   onToggleWishlist: () => void;
+  onWriteReview: () => void;
 };
 
 /** 평균 별점, 내 별점, 리뷰·들어볼래요 버튼 (디자인: 사이드바 첫 카드) */
 export function RatingPanel(props: RatingPanelProps) {
-  const { appleId, rating, myScore, hasReview, inWishlist, busy, error, onRate, onDeleteRating, onToggleWishlist } = props;
+  const { rating, myScore, hasReview, inWishlist, busy, error, onRate, onDeleteRating, onToggleWishlist, onWriteReview } = props;
   const [confirming, setConfirming] = useState(false);
 
   return (
@@ -63,14 +62,10 @@ export function RatingPanel(props: RatingPanelProps) {
         </p>
       )}
 
-      <Link
-        href={`/tracks/${appleId}/review`}
-        prefetch={false}
-        className="mt-6 flex h-[52px] items-center justify-center gap-2 rounded-full bg-accent text-[15px] font-semibold text-white shadow-[0_6px_18px_rgb(222_66_33/0.25),inset_0_1px_0_rgb(255_255_255/0.35)] hover:brightness-105"
-      >
+      <Button onClick={onWriteReview} disabled={busy} className="mt-6 w-full font-semibold">
         <PencilIcon className="size-[18px]" />
         {hasReview ? "리뷰 고치기" : "리뷰 남기기"}
-      </Link>
+      </Button>
       <Button
         variant="glass"
         onClick={onToggleWishlist}

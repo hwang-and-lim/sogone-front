@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { ReviewModal } from "@/features/reviews/components/ReviewModal";
 import { useAsync } from "@/hooks/useAsync";
 import { ApiError } from "@/lib/api/client";
 import { deleteRating, getSimilarTracks, getTopReviews, getTrack, getTrackPosts, isInWishlist, rateTrack, setWishlist } from "../api";
-import { applyMyScore, myRatingKey } from "../rating";
-import type { TrackDetail } from "../types";
+import { myRatingKey, withMyRating } from "../rating";
+import type { MyRating, TrackDetail } from "../types";
 import { PreviewCard } from "./PreviewCard";
 import { RatingPanel } from "./RatingPanel";
 import { ReviewPreview, SimilarTracks } from "./TrackMainSections";
@@ -21,14 +22,15 @@ export function TrackDetailView({ appleId }: { appleId: string }) {
 
   if (detail.status === "loading") return <TrackDetailSkeleton />;
   if (detail.status === "error") return <TrackError error={detail.error} />;
-  // 다른 곡으로 옮겨 가거나 리뷰를 쓰고 돌아오면 평가 상태를 새로 시작해요
+  // 다른 곡으로 옮겨 가거나, 다른 화면에서 평가를 바꾸고 돌아오면 평가 상태를 새로 시작해요
   return <TrackContent key={myRatingKey(appleId, detail.data.myRating)} initial={detail.data} />;
 }
 
 function TrackContent({ initial }: { initial: TrackDetail }) {
   const { appleId } = initial;
   const [rating, setRating] = useState(initial.rating);
-  const [myScore, setMyScore] = useState<number | null>(initial.myRating?.score ?? null);
+  const [myRating, setMyRating] = useState<MyRating | null>(initial.myRating);
+  const [writing, setWriting] = useState(false);
   const [inWishlist, setInWishlist] = useState(initial.inWishlist);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -53,22 +55,34 @@ function TrackContent({ initial }: { initial: TrackDetail }) {
 
   // 화면을 먼저 바꾸고, 실패하면 되돌려요
   const changeScore = async (next: number | null) => {
-    const before = myScore;
+    const before = myRating;
     const beforeRating = rating;
     setBusy(true);
     setError(null);
-    setMyScore(next);
-    setRating(applyMyScore(rating, before, next));
+    // 별점을 지우면 리뷰도 함께 지워져요
+    setMyRating(next === null ? null : { id: 0, review: null, isPublic: true, ...before, score: next });
+    setRating(withMyRating(rating, before, next, next !== null && Boolean(before?.review)));
     try {
-      if (next === null) await deleteRating(appleId);
-      else await rateTrack(appleId, next);
+      if (next === null) {
+        await deleteRating(appleId);
+        if (before?.review) reviews.reload();
+      } else {
+        const { ratingId } = await rateTrack(appleId, next);
+        setMyRating((prev) => prev && { ...prev, id: ratingId });
+      }
     } catch {
-      setMyScore(before);
+      setMyRating(before);
       setRating(beforeRating);
       setError(next === null ? "별점을 지우지 못했어요." : "별점을 저장하지 못했어요. 다시 눌러 주세요.");
     } finally {
       setBusy(false);
     }
+  };
+
+  const applyReview = (saved: MyRating) => {
+    setRating(withMyRating(rating, myRating, saved.score, Boolean(saved.review)));
+    setMyRating(saved);
+    reviews.reload();
   };
 
   const toggleWishlist = async () => {
@@ -84,7 +98,7 @@ function TrackContent({ initial }: { initial: TrackDetail }) {
 
   return (
     <div className="grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_340px] md:grid-rows-[auto_auto_1fr]">
-      <div className="glass-card flex flex-col gap-6 rounded-[20px] p-6 md:col-start-1">
+      <div className="flex flex-col gap-4 md:col-start-1 md:pt-6 md:pr-6">
         <TrackHero track={initial} />
         {!initial.available && (
           <p className="text-[13px] text-muted">Apple Music에서 내려간 곡이에요. 남긴 평가는 그대로 볼 수 있어요.</p>
@@ -94,16 +108,16 @@ function TrackContent({ initial }: { initial: TrackDetail }) {
 
       <aside className="flex flex-col gap-6 md:col-start-2 md:row-span-3 md:row-start-1">
         <RatingPanel
-          appleId={appleId}
           rating={rating}
-          myScore={myScore}
-          hasReview={myScore !== null && Boolean(initial.myRating?.review)}
+          myScore={myRating?.score ?? null}
+          hasReview={Boolean(myRating?.review)}
           inWishlist={inWishlist}
           busy={busy}
           error={error}
           onRate={(score) => changeScore(score)}
           onDeleteRating={() => changeScore(null)}
           onToggleWishlist={toggleWishlist}
+          onWriteReview={() => setWriting(true)}
         />
         <RatingDistribution rating={rating} />
         <TopTags tags={initial.topTags} />
@@ -111,7 +125,7 @@ function TrackContent({ initial }: { initial: TrackDetail }) {
         {posts.status === "success" && <RelatedPosts posts={posts.data} />}
       </aside>
 
-      <div className="md:col-start-1">
+      <div className="pt-6 md:col-start-1 md:pr-6">
         <ReviewPreview
           appleId={appleId}
           reviews={reviews.status === "success" ? reviews.data : []}
@@ -119,7 +133,19 @@ function TrackContent({ initial }: { initial: TrackDetail }) {
         />
       </div>
 
-      <div className="md:col-start-1">{similar.status === "success" && <SimilarTracks items={similar.data} />}</div>
+      {similar.status === "success" && similar.data.length > 0 && (
+        <div className="pt-6 md:col-start-1 md:pr-6">
+          <SimilarTracks items={similar.data} />
+        </div>
+      )}
+
+      <ReviewModal
+        open={writing}
+        track={initial}
+        myRating={myRating}
+        onClose={() => setWriting(false)}
+        onSaved={applyReview}
+      />
     </div>
   );
 }

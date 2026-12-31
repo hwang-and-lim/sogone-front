@@ -12,6 +12,13 @@ export function applyMyScore(rating: RatingDetail, before: number | null, after:
   return { ...rating, histogram, count, average };
 }
 
+/** 내 별점과 리뷰를 함께 바꿨을 때. 리뷰 수는 나만 보기 리뷰도 세요 (서버와 같은 방식) */
+export function withMyRating(rating: RatingDetail, before: MyRating | null, score: number | null, hasReview: boolean): RatingDetail {
+  const diff = Number(hasReview) - Number(Boolean(before?.review));
+  const next = applyMyScore(rating, before?.score ?? null, score);
+  return { ...next, reviewCount: Math.max(0, next.reviewCount + diff) };
+}
+
 /** 1~10점 분포를 1~5점 다섯 칸으로 묶어요 (0.5점은 1점 칸) */
 export function toFiveStars(histogram: number[]) {
   return [1, 2, 3, 4, 5].map((star) => histogram[star * 2 - 2] + histogram[star * 2 - 1]);
@@ -24,7 +31,7 @@ export function scoreLabel(score: number) {
 
 /**
  * 저장된 내 평가가 바뀌면 달라지는 React key.
- * Next.js가 이전 화면의 상태를 남겨 두기 때문에, 리뷰를 쓰고 돌아왔을 때 새 내용으로 다시 그리려고 써요
+ * Next.js가 이전 화면의 상태를 남겨 두기 때문에, 다른 화면에서 평가를 바꾸고 돌아왔을 때 새 내용으로 다시 그리려고 써요
  */
 export function myRatingKey(appleId: string, rating: MyRating | null) {
   return JSON.stringify([appleId, rating?.score, rating?.review, rating?.isPublic]);

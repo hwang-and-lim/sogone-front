@@ -1,16 +1,13 @@
 "use client";
 
-import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useCallback, useState } from "react";
+import { useState } from "react";
 import { Artwork } from "@/components/ui/Artwork";
 import { Button } from "@/components/ui/Button";
+import { Modal } from "@/components/ui/Modal";
 import { StarRatingInput } from "@/components/ui/StarRatingInput";
-import { getTrack, rateTrack } from "@/features/tracks/api";
-import { TrackDetailSkeleton } from "@/features/tracks/components/TrackDetailSkeleton";
+import { rateTrack } from "@/features/tracks/api";
 import { myRatingKey, scoreLabel } from "@/features/tracks/rating";
-import type { TrackDetail } from "@/features/tracks/types";
-import { useAsync } from "@/hooks/useAsync";
+import type { MyRating, TrackDetail } from "@/features/tracks/types";
 import { deleteReview, saveReview, saveTags } from "../api";
 import { reviewErrorMessage } from "../errors";
 import { MAX_TAGS } from "../tags";
@@ -18,32 +15,49 @@ import { TagPicker } from "./TagPicker";
 
 const MAX_REVIEW_LENGTH = 1000;
 
-/** 리뷰 쓰기·고치기 (디자인: w-13-write-review) */
-export function ReviewFormView({ appleId }: { appleId: string }) {
-  const detail = useAsync(useCallback(() => getTrack(appleId), [appleId]));
+type ReviewModalProps = {
+  open: boolean;
+  track: Pick<TrackDetail, "appleId" | "title" | "artistName" | "album">;
+  myRating: MyRating | null;
+  onClose: () => void;
+  /** 저장한 뒤의 내 평가를 넘겨줘요 */
+  onSaved: (rating: MyRating) => void;
+};
 
-  if (detail.status === "loading") return <TrackDetailSkeleton />;
-  if (detail.status === "error") {
-    return (
-      <section className="flex min-h-80 flex-col items-center justify-center gap-6 text-center">
-        <p className="text-xl font-bold">곡 정보를 불러오지 못했어요</p>
-        <Link
-          href={`/tracks/${appleId}`}
-          replace
-          className="inline-flex h-12 items-center rounded-full bg-accent px-6 font-bold text-white"
-        >
-          곡으로 돌아가기
-        </Link>
-      </section>
-    );
-  }
-  // 저장된 평가가 바뀌면 입력칸을 새 내용으로 다시 채워요
-  return <ReviewForm key={myRatingKey(appleId, detail.data.myRating)} track={detail.data} />;
+/** 리뷰 쓰기·고치기 모달 (디자인: w-13-write-review) */
+export function ReviewModal({ open, track, myRating, onClose, onSaved }: ReviewModalProps) {
+  // 처음 열 때 만들고, 닫아도 그대로 둬서 쓰던 내용이 사라지지 않아요. "취소"를 누르면 새로 시작해요
+  const [opened, setOpened] = useState(open);
+  const [draft, setDraft] = useState(0);
+  if (open && !opened) setOpened(true);
+
+  return (
+    <Modal open={open} title={myRating?.review ? "리뷰 고치기" : "리뷰 쓰기"} onClose={onClose} wide>
+      {opened && (
+        <ReviewForm
+          // 저장된 평가가 바뀌면 입력칸을 새 내용으로 다시 채워요
+          key={`${draft}:${myRatingKey(track.appleId, myRating)}`}
+          track={track}
+          myRating={myRating}
+          onCancel={() => {
+            setDraft((prev) => prev + 1);
+            onClose();
+          }}
+          onSaved={(rating) => {
+            setDraft((prev) => prev + 1);
+            onSaved(rating);
+            onClose();
+          }}
+        />
+      )}
+    </Modal>
+  );
 }
 
-function ReviewForm({ track }: { track: TrackDetail }) {
-  const { appleId, myRating } = track;
-  const router = useRouter();
+type ReviewFormProps = Pick<ReviewModalProps, "track" | "myRating" | "onSaved"> & { onCancel: () => void };
+
+function ReviewForm({ track, myRating, onSaved, onCancel }: ReviewFormProps) {
+  const { appleId } = track;
   const [score, setScore] = useState<number | null>(myRating?.score ?? null);
   const [review, setReview] = useState(myRating?.review ?? "");
   const [isPrivate, setIsPrivate] = useState(myRating ? !myRating.isPublic : false);
@@ -55,37 +69,28 @@ function ReviewForm({ track }: { track: TrackDetail }) {
   const hadReview = Boolean(myRating?.review);
   const canSave = score !== null && (text !== "" || tags.length > 0 || hadReview);
 
-  const close = () => {
-    const trackPath = `/tracks/${appleId}`;
-    if (cameFrom(trackPath)) router.back();
-    else router.replace(trackPath);
-  };
-
   const save = async () => {
     if (score === null) return;
     setSaving(true);
     setError(null);
     try {
       // 리뷰와 태그는 별점이 있어야 저장돼요. 중간에 실패하면 다시 눌러도 같은 결과가 돼요
-      if (score !== myRating?.score) await rateTrack(appleId, score);
+      let ratingId = myRating?.id;
+      if (ratingId === undefined || score !== myRating?.score) ratingId = (await rateTrack(appleId, score)).ratingId;
       if (text) await saveReview(appleId, text, !isPrivate);
       else if (hadReview) await deleteReview(appleId);
       // 태그 저장은 전체를 바꾸는 API라, 새로 고르지 않았으면 전에 단 태그를 그대로 둬요
       if (tags.length > 0) await saveTags(appleId, tags);
-      setTags([]);
-      close();
+      onSaved({ id: ratingId, score, review: text || null, isPublic: text ? !isPrivate : true });
     } catch (cause) {
       setError(reviewErrorMessage(cause));
-    } finally {
       setSaving(false);
     }
   };
 
   return (
-    // 안에 태그 입력 form이 있어서(form은 겹칠 수 없어요) 여기는 section으로 두고 버튼으로 저장해요
-    <section className="glass-card flex flex-col gap-6 rounded-[20px] p-6">
-      <h1 className="text-2xl font-extrabold sm:text-[32px]">{hadReview ? "리뷰 고치기" : "리뷰 쓰기"}</h1>
-
+    // 안에 태그 입력 form이 있어서(form은 겹칠 수 없어요) form 없이 버튼으로 저장해요
+    <>
       <div className="flex items-center gap-4">
         <div className="w-[72px] shrink-0">
           <Artwork seed={track.album.appleId} artworkUrl={track.album.artworkUrl} alt="" size={144} sizes="72px" vinyl />
@@ -118,7 +123,7 @@ function ReviewForm({ track }: { track: TrackDetail }) {
           value={review}
           onChange={(event) => setReview(event.target.value)}
           maxLength={MAX_REVIEW_LENGTH}
-          rows={6}
+          rows={4}
           placeholder="이 곡을 어떻게 들었나요?"
           aria-describedby="review-hint"
           className="glass w-full resize-y rounded-[14px] p-4 text-base leading-relaxed outline-none placeholder:text-muted focus:outline-2 focus:outline-accent/50"
@@ -169,23 +174,13 @@ function ReviewForm({ track }: { track: TrackDetail }) {
       )}
 
       <div className="flex justify-end gap-2">
-        <Button variant="glass" onClick={close} disabled={saving}>
+        <Button variant="glass" onClick={onCancel} disabled={saving}>
           취소
         </Button>
         <Button onClick={save} disabled={!canSave || saving}>
           {saving ? "저장하는 중" : hadReview ? "저장하기" : "등록하기"}
         </Button>
       </div>
-    </section>
+    </>
   );
-}
-
-type NavigationHistory = { currentEntry: { index: number } | null; entries: () => { url: string | null }[] };
-
-/** 바로 앞 화면이 path인지. 맞으면 뒤로 가서 방문 기록이 겹치지 않게 해요 (Navigation API가 없으면 false) */
-function cameFrom(path: string) {
-  const navigation = (window as unknown as { navigation?: NavigationHistory }).navigation;
-  const index = navigation?.currentEntry?.index ?? 0;
-  const previous = index > 0 ? navigation?.entries()[index - 1]?.url : null;
-  return previous ? new URL(previous).pathname === path : false;
 }

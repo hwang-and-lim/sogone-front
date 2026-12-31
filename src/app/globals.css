@@ -17,6 +17,13 @@
 
 :root {
   color-scheme: light;
+  /* 모달이 스크롤을 막을 때 스크롤바 자리가 사라져 화면이 밀리지 않게 해요 */
+  scrollbar-gutter: stable;
+}
+
+/* 모달이 떠 있는 동안 뒤 페이지는 스크롤되지 않아요 */
+html:has(dialog[open]) {
+  overflow: hidden;
 }
 
 body {
