@@ -16,7 +16,7 @@ export function BlockedListView() {
           ← 마이
         </Link>
         <h1 className="text-2xl font-extrabold">차단 목록</h1>
-        <p className="text-sm text-muted">차단한 사람의 글·댓글·리뷰는 보이지 않아요. 상대에게는 차단 사실을 알리지 않아요.</p>
+        <p className="text-sm text-muted">차단한 사람의 글·댓글·리뷰는 보이지 않고, 알림도 오지 않아요. 상대에게는 차단 사실을 알리지 않아요.</p>
       </div>
       <PagedList<BlockedUser>
         fetchPage={getBlockedUsers}

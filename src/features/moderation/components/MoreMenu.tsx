@@ -17,7 +17,7 @@ const REASONS: { value: ReportReason; label: string }[] = [
   { value: "ETC", label: "기타" },
 ];
 const MAX_DETAIL = 500;
-const BLOCK_HINT = "이 사람의 글·댓글·리뷰가 보이지 않고, 서로의 팔로우가 끊겨요. 상대에게는 알리지 않아요.";
+const BLOCK_HINT = "이 사람의 글·댓글·리뷰가 보이지 않고, 알림도 오지 않아요. 서로의 팔로우가 끊기고, 상대에게는 알리지 않아요.";
 
 type Step = "menu" | "report" | "reported" | "block" | "blocked";
 
