@@ -1,3 +1,4 @@
+import { clearRecentSearches } from "@/features/explore/recent";
 import { apiFetch, USE_MOCK } from "@/lib/api/client";
 import { rememberMockSession } from "@/lib/auth/session";
 import { setAccessToken } from "@/lib/auth/token";
@@ -85,4 +86,6 @@ export async function logout() {
   }
   setAccessToken(null);
   rememberMockSession(false);
+  // 같은 브라우저를 쓰는 다른 사람에게 보이지 않게
+  clearRecentSearches();
 }

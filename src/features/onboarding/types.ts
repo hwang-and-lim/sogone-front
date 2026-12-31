@@ -4,7 +4,7 @@ import type { GenreSummary, Track } from "@/lib/api/types";
 
 export type Genre = GenreSummary & {
   children: Genre[];
-  /** 장르 카드에 보여 줄 앨범 표지({w}x{h} 템플릿). 백엔드에 추가되기 전이라 없을 수 있어요 */
+  /** 장르 카드에 보여 줄 앨범 표지({w}x{h} 템플릿). 표지가 없는 장르는 null */
   artworkUrl?: string | null;
 };
 

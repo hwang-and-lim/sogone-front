@@ -3,13 +3,14 @@
 import { useCallback, useState } from "react";
 import { Artwork } from "@/components/ui/Artwork";
 import { Button } from "@/components/ui/Button";
+import { SearchField } from "@/components/ui/SearchField";
 import { CheckIcon, CloseIcon, PlusIcon } from "@/components/ui/icons";
 import { useAsync } from "@/hooks/useAsync";
 import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 import type { Track } from "@/lib/api/types";
 import { getOnboardingTracks, searchTracks } from "../api";
 import type { Artist, FavoriteSource, PickedTrack } from "../types";
-import { SearchField, StepHeader } from "./parts";
+import { StepHeader } from "./parts";
 
 export const MIN_TRACKS = 3;
 export const MAX_TRACKS = 10;

@@ -1,12 +1,14 @@
 "use client";
 
 import { useCallback, useState } from "react";
+import { ArtistAvatar } from "@/components/ui/ArtistAvatar";
 import { Button } from "@/components/ui/Button";
+import { SearchField } from "@/components/ui/SearchField";
 import { useAsync } from "@/hooks/useAsync";
 import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 import { getOnboardingArtists, searchArtists } from "../api";
 import type { Artist, Genre } from "../types";
-import { ArtistAvatar, CheckBadge, SearchField, StepFooter, StepHeader } from "./parts";
+import { CheckBadge, StepFooter, StepHeader } from "./parts";
 
 type ArtistStepProps = {
   genres: Genre[];
