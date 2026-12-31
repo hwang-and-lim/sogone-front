@@ -17,7 +17,7 @@ export function RatingDistribution({ rating }: { rating: RatingDetail }) {
   const strong = [...stars].sort((a, b) => b - a).slice(0, 2);
 
   return (
-    <section className="glass-card rounded-[20px] p-6">
+    <section>
       <SideHeading>별점 분포</SideHeading>
       <ul className="mt-2 flex flex-col gap-2">
         {[5, 4, 3, 2, 1].map((star) => {
@@ -44,7 +44,7 @@ export function RatingDistribution({ rating }: { rating: RatingDetail }) {
 export function TopTags({ tags }: { tags: TrackDetail["topTags"] }) {
   if (tags.length === 0) return null;
   return (
-    <section className="glass-card rounded-[20px] p-6">
+    <section>
       <SideHeading>많이 붙은 태그</SideHeading>
       <ul className="mt-2 flex flex-wrap gap-2">
         {tags.map((tag) => (
@@ -73,7 +73,7 @@ const SERVICES: { key: keyof StreamingLinks; service: ListenService; label: stri
 /** 다른 앱에서 듣기. 서버가 만든 링크를 그대로 써요 */
 export function ListenLinks({ appleId, links }: { appleId: string; links: StreamingLinks | null }) {
   return (
-    <section className="glass-card rounded-[20px] p-6">
+    <section>
       <SideHeading>다른 앱에서 듣기</SideHeading>
       {links ? (
         <ul className="mt-2 grid grid-cols-2 gap-2">
@@ -85,11 +85,11 @@ export function ListenLinks({ appleId, links }: { appleId: string; links: Stream
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => reportListen({ appleId, eventType: "OUTBOUND_CLICK", service, screen: "TRACK" })}
-                  className={`flex h-12 items-center gap-2 whitespace-nowrap rounded-full px-4 text-sm md:px-2 font-bold transition hover:brightness-95 ${className}`}
+                  className={`tap-target flex h-11 items-center gap-2 rounded-full px-2 text-sm font-bold whitespace-nowrap transition hover:scale-[1.02] min-[360px]:px-4 ${className}`}
                 >
                   <Image src={icon} alt="" width={22} height={22} unoptimized className="size-[22px] shrink-0" />
                   <span className="min-w-0 flex-1 truncate">{label}</span>
-                  <ExternalIcon className="size-3 shrink-0 opacity-70" />
+                  <ExternalIcon strokeWidth={2.8} className="size-3 shrink-0 opacity-70" />
                 </a>
               </li>
             ) : null,
@@ -106,7 +106,7 @@ export function ListenLinks({ appleId, links }: { appleId: string; links: Stream
 export function RelatedPosts({ posts }: { posts: PostCard[] }) {
   if (posts.length === 0) return null;
   return (
-    <section className="glass-card rounded-[20px] p-6">
+    <section>
       <SideHeading>이 곡이 추천된 글</SideHeading>
       <ul>
         {posts.map((post) => {

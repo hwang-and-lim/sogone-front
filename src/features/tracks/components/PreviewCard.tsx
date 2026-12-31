@@ -11,7 +11,7 @@ function clock(seconds: number) {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 }
 
-/** 30초 미리듣기 줄. 곡 정보 카드 안에 들어가요 */
+/** 30초 미리듣기 카드 */
 export function PreviewCard({ appleId, previewUrl }: { appleId: string; previewUrl: string | null }) {
   const player = usePreviewPlayer();
   const playing = player.playingId === appleId;
@@ -25,7 +25,7 @@ export function PreviewCard({ appleId, previewUrl }: { appleId: string; previewU
   };
 
   return (
-    <section aria-label="미리듣기" className="flex items-center gap-4">
+    <section aria-label="미리듣기" className="glass flex items-center gap-4 rounded-[22px] p-4">
       <button
         type="button"
         disabled={!previewUrl}

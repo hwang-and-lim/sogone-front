@@ -1,0 +1,164 @@
+"use client";
+
+import Link from "next/link";
+import { useCallback, useState } from "react";
+import { Artwork } from "@/components/ui/Artwork";
+import { Button } from "@/components/ui/Button";
+import { PencilIcon } from "@/components/ui/icons";
+import { getTrack } from "@/features/tracks/api";
+import type { ReviewItem } from "@/features/tracks/types";
+import { useAsync } from "@/hooks/useAsync";
+import type { Page } from "@/lib/api/types";
+import { getReviews, type ReviewSort } from "../api";
+import { ReviewModal } from "./ReviewModal";
+import { ReviewRow } from "./ReviewRow";
+
+const SORTS: { value: ReviewSort; label: string }[] = [
+  { value: "POPULAR", label: "인기순" },
+  { value: "LATEST", label: "최신순" },
+];
+
+/** 곡의 리뷰 전체 목록 */
+export function ReviewListView({ appleId }: { appleId: string }) {
+  const [sort, setSort] = useState<ReviewSort>("POPULAR");
+  const track = useAsync(useCallback(() => getTrack(appleId), [appleId]));
+  const detail = track.status === "success" ? track.data : null;
+  const [writing, setWriting] = useState(false);
+  // 리뷰를 저장하면 목록을 처음부터 다시 불러와요
+  const [version, setVersion] = useState(0);
+
+  return (
+    <section className="glass-card flex flex-col gap-6 rounded-[20px] p-6">
+      <h1 className="text-2xl font-extrabold sm:text-[32px]">리뷰</h1>
+
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-6">
+        <Link href={`/tracks/${appleId}`} className="group flex min-w-0 flex-1 basis-60 items-center gap-4">
+          <div className="w-[72px] shrink-0">
+            <Artwork
+              seed={detail?.album.appleId ?? appleId}
+              artworkUrl={detail?.album.artworkUrl ?? null}
+              alt=""
+              size={144}
+              sizes="72px"
+              vinyl
+            />
+          </div>
+          <span className="min-w-0">
+            <span className="block truncate text-lg font-bold group-hover:underline">{detail?.title ?? "곡으로 돌아가기"}</span>
+            <span className="block truncate text-sm text-ink-sub">{detail?.artistName}</span>
+          </span>
+        </Link>
+        <Button onClick={() => setWriting(true)} disabled={!detail} className="font-semibold">
+          <PencilIcon className="size-[18px]" />
+          {detail?.myRating?.review ? "리뷰 고치기" : "리뷰 남기기"}
+        </Button>
+      </div>
+
+      <div className="flex flex-col gap-2">
+        <div role="group" aria-label="정렬" className="flex gap-2">
+          {SORTS.map(({ value, label }) => (
+            <button
+              key={value}
+              type="button"
+              aria-pressed={sort === value}
+              onClick={() => setSort(value)}
+              className={`h-12 rounded-full px-4 text-sm font-semibold transition ${
+                sort === value ? "bg-ink text-white" : "glass text-ink hover:bg-white/70"
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+        <ReviewPages key={`${sort}:${version}`} appleId={appleId} sort={sort} />
+      </div>
+
+      {detail && (
+        <ReviewModal
+          open={writing}
+          track={detail}
+          myRating={detail.myRating}
+          onClose={() => setWriting(false)}
+          onSaved={() => {
+            track.reload();
+            setVersion((prev) => prev + 1);
+          }}
+        />
+      )}
+    </section>
+  );
+}
+
+/** 첫 페이지를 불러오고, "더 보기"를 누를 때마다 다음 페이지를 붙여요 */
+function ReviewPages({ appleId, sort }: { appleId: string; sort: ReviewSort }) {
+  const first = useAsync(useCallback(() => getReviews(appleId, sort, 0), [appleId, sort]));
+  const [more, setMore] = useState<Page<ReviewItem>[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [failed, setFailed] = useState(false);
+
+  if (first.status === "loading") return <ReviewRowsSkeleton />;
+  if (first.status === "error") {
+    return <p className="py-4 text-[15px] text-ink-sub">리뷰를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.</p>;
+  }
+
+  const pages = [first.data, ...more];
+  const last = pages[pages.length - 1];
+  // 불러오는 사이 순서가 바뀌면 같은 리뷰가 두 페이지에 올 수 있어서 한 번만 보여 줘요
+  const reviews = [...new Map(pages.flatMap((page) => page.content).map((review) => [review.ratingId, review])).values()];
+
+  const loadMore = async () => {
+    setLoading(true);
+    setFailed(false);
+    try {
+      const next = await getReviews(appleId, sort, last.page + 1);
+      setMore((prev) => [...prev, next]);
+    } catch {
+      setFailed(true);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  if (reviews.length === 0) {
+    return <p className="py-4 text-[15px] text-ink-sub">아직 리뷰가 없어요. 첫 리뷰를 남겨 보세요.</p>;
+  }
+
+  return (
+    <>
+      <p className="pt-2 text-[13px] text-muted">전체 {first.data.totalElements.toLocaleString("ko-KR")}개</p>
+      <ul className="divide-y divide-line">
+        {reviews.map((review) => (
+          <ReviewRow key={review.ratingId} review={review} showDate />
+        ))}
+      </ul>
+      {failed && (
+        <p role="alert" className="text-center text-sm font-semibold text-accent-strong">
+          다음 리뷰를 불러오지 못했어요. 다시 눌러 주세요.
+        </p>
+      )}
+      {last.hasNext && (
+        <Button variant="glass" onClick={loadMore} disabled={loading} className="mt-2 self-center">
+          {loading ? "불러오는 중" : "더 보기"}
+        </Button>
+      )}
+    </>
+  );
+}
+
+function ReviewRowsSkeleton() {
+  return (
+    <div role="status" aria-label="리뷰를 불러오는 중" className="flex animate-pulse flex-col gap-4 pt-4">
+      {[0, 1, 2].map((row) => (
+        <div key={row} className="h-24 rounded-[14px] bg-ink/10" />
+      ))}
+    </div>
+  );
+}
+
+export function ReviewListSkeleton() {
+  return (
+    <div className="glass-card rounded-[20px] p-6">
+      <ReviewRowsSkeleton />
+    </div>
+  );
+}
