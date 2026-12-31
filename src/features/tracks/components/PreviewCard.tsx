@@ -1,6 +1,7 @@
 "use client";
 
 import { PauseIcon, PlayIcon } from "@/components/ui/icons";
+import { reportListen } from "@/lib/api/events";
 import { usePreviewPlayer } from "@/features/player/PreviewPlayerProvider";
 
 const PREVIEW_SECONDS = 30;
@@ -17,16 +18,22 @@ export function PreviewCard({ appleId, previewUrl }: { appleId: string; previewU
   const total = playing && player.duration > 0 ? player.duration : PREVIEW_SECONDS;
   const current = playing ? player.currentTime : 0;
 
+  const handleToggle = () => {
+    if (!previewUrl) return;
+    if (!playing) reportListen({ appleId, eventType: "PREVIEW_PLAY", screen: "TRACK" });
+    player.toggle(appleId, previewUrl);
+  };
+
   return (
     <section aria-label="미리듣기" className="flex items-center gap-4">
       <button
         type="button"
         disabled={!previewUrl}
-        onClick={() => previewUrl && player.toggle(appleId, previewUrl)}
+        onClick={handleToggle}
         aria-label={playing ? "미리듣기 멈추기" : "미리듣기 재생"}
         className="grid size-[52px] shrink-0 place-items-center rounded-full bg-accent text-white shadow-[0_6px_18px_rgb(222_66_33/0.25)] transition hover:brightness-105 disabled:opacity-40"
       >
-        {playing ? <PauseIcon className="size-5" /> : <PlayIcon className="translate-x-0.5 size-5" />}
+        {playing ? <PauseIcon className="size-5" /> : <PlayIcon className="size-5" />}
       </button>
       <div className="min-w-0 flex-1">
         <div className="flex items-baseline justify-between gap-2">

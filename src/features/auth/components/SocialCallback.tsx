@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { socialLogin } from "../api";
 import { authErrorMessage } from "../errors";
-import { consumeState } from "../social";
+import { consumeState, redirectUri } from "../social";
 
 const NAMES = { kakao: "카카오", google: "Google" } as const;
 type RedirectProvider = keyof typeof NAMES;
@@ -77,7 +77,7 @@ async function readCallback(provider: string) {
   if (provider === "kakao") {
     const code = params.get("code");
     if (!code) throw new CallbackError(`${name} 로그인 결과를 받지 못했어요.`);
-    return { provider: "kakao" as const, code };
+    return { provider: "kakao" as const, code, redirectUri: redirectUri("kakao") };
   }
   const token = params.get("id_token");
   if (!token) throw new CallbackError(`${name} 로그인 결과를 받지 못했어요.`);

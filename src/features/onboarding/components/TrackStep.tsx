@@ -19,12 +19,13 @@ type TrackStepProps = {
   picked: PickedTrack[];
   onToggle: (track: Track, source: FavoriteSource) => void;
   onComplete: () => void;
+  onBack: () => void;
   submitting: boolean;
   error: string | null;
 };
 
 /** 3/3 좋아하는 곡 담기 (디자인: w-04-first-rating) */
-export function TrackStep({ artists, picked, onToggle, onComplete, submitting, error }: TrackStepProps) {
+export function TrackStep({ artists, picked, onToggle, onComplete, onBack, submitting, error }: TrackStepProps) {
   const [query, setQuery] = useState("");
   const q = useDebouncedValue(query.trim());
   const searching = q.length >= 2;
@@ -42,7 +43,13 @@ export function TrackStep({ artists, picked, onToggle, onComplete, submitting, e
 
   return (
     <section>
-      <StepHeader step={3} title="좋아하는 곡을 담아 주세요" description="3곡 이상 담으면 첫 추천을 보여드려요" />
+      <StepHeader
+        step={3}
+        title="좋아하는 곡을 담아 주세요"
+        description="3곡 이상 담으면 첫 추천을 보여드려요"
+        onBack={onBack}
+        backDisabled={submitting}
+      />
 
       <div className="mt-6 grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_260px]">
         <div>
@@ -82,8 +89,9 @@ export function TrackStep({ artists, picked, onToggle, onComplete, submitting, e
                         artworkUrl={track.artworkUrl}
                         alt=""
                         size={100}
-                        sizes="44px"
-                        className="w-11 shrink-0"
+                        sizes="48px"
+                        rounded
+                        className="w-12 shrink-0"
                       />
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-[15px] font-semibold">{track.title}</p>
@@ -128,6 +136,7 @@ export function TrackStep({ artists, picked, onToggle, onComplete, submitting, e
                     alt=""
                     size={100}
                     sizes="40px"
+                    rounded
                     className="w-10 shrink-0"
                   />
                   <div className="min-w-0 flex-1">

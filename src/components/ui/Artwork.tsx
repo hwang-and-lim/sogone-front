@@ -13,6 +13,8 @@ type ArtworkProps = {
   /** 오른쪽 뒤로 LP가 살짝 보이게 */
   vinyl?: boolean;
   priority?: boolean;
+  /** 모서리를 6px 둥글게 (작은 목록 표지) */
+  rounded?: boolean;
   className?: string;
 };
 
@@ -25,20 +27,24 @@ export function Artwork({
   sizes,
   vinyl = false,
   priority = false,
+  rounded = false,
   className = "",
 }: ArtworkProps) {
   const src = artworkSrc(artworkUrl, size);
 
   return (
-    <div className={`relative aspect-square ${vinyl ? "mr-[16%]" : ""} ${className}`}>
+    <div className={`relative aspect-square ${vinyl ? "mr-[13.8%]" : ""} ${className}`}>
       {vinyl && (
         <div
           aria-hidden
-          className="absolute inset-y-[2%] left-[20%] aspect-square rounded-full bg-[radial-gradient(circle,#3a3a3a_0_14%,#1c1c1c_15%_100%)] shadow-md"
+          data-vinyl
+          className="vinyl-disc absolute inset-y-[3%] left-[22%] aspect-square"
         />
       )}
       <div
-        className="relative size-full overflow-hidden rounded-[2px] bg-artwork shadow-[1px_2px_0_rgb(0_0_0/0.12)]"
+        className={`relative size-full overflow-hidden bg-artwork ${
+          rounded ? "rounded-md" : "rounded-[2px] shadow-[1px_2px_0_rgb(0_0_0/0.12)]"
+        }`}
         style={src ? undefined : { background: fallbackGradient(seed) }}
       >
         {src && (

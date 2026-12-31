@@ -1,6 +1,7 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
+import { createContext, Suspense, useCallback, useContext, useEffect, useRef, useState } from "react";
 
 type PreviewPlayer = {
   /** 지금 재생 중인 곡의 appleId */
@@ -14,7 +15,7 @@ type PreviewPlayer = {
 
 const PreviewPlayerContext = createContext<PreviewPlayer | null>(null);
 
-/** 미리듣기는 한 번에 한 곡만 재생해요 */
+/** 미리듣기는 한 번에 한 곡만 재생하고, 다른 페이지로 가면 멈춰요 */
 export function PreviewPlayerProvider({ children }: { children: React.ReactNode }) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [playingId, setPlayingId] = useState<string | null>(null);
@@ -58,7 +59,27 @@ export function PreviewPlayerProvider({ children }: { children: React.ReactNode 
     [playingId],
   );
 
-  return <PreviewPlayerContext value={{ playingId, toggle, ...time }}>{children}</PreviewPlayerContext>;
+  const stop = useCallback(() => {
+    audioRef.current?.pause();
+    setPlayingId(null);
+  }, []);
+
+  return (
+    <PreviewPlayerContext value={{ playingId, toggle, ...time }}>
+      {/* 주소를 읽는 부분만 Suspense로 감싸서, 나머지 화면은 서버에서 바로 그려요 */}
+      <Suspense>
+        <StopOnNavigate onNavigate={stop} />
+      </Suspense>
+      {children}
+    </PreviewPlayerContext>
+  );
+}
+
+/** 주소가 바뀌면 onNavigate를 불러요. 링크로 이동할 때도, 브라우저의 뒤로·앞으로 가기에도 동작해요 */
+function StopOnNavigate({ onNavigate }: { onNavigate: () => void }) {
+  const pathname = usePathname();
+  useEffect(() => onNavigate, [pathname, onNavigate]);
+  return null;
 }
 
 export function usePreviewPlayer() {

@@ -38,7 +38,7 @@ function UserMenuView({ me }: { me: Me }) {
         href="/me"
         prefetch={false}
         aria-label="내 프로필"
-        className="flex size-12 items-center justify-end"
+        className="hidden size-12 items-center justify-end sm:flex"
       >
         <span className="grid size-10 place-items-center glass rounded-full text-sm font-bold text-ink">
           {me?.nickname.slice(0, 1) ?? ""}

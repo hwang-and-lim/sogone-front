@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useAsync } from "@/hooks/useAsync";
 import { ApiError } from "@/lib/api/client";
-import { deleteRating, getSimilarTracks, getTopReviews, getTrack, getTrackPosts, rateTrack, setWishlist } from "../api";
+import { deleteRating, getSimilarTracks, getTopReviews, getTrack, getTrackPosts, isInWishlist, rateTrack, setWishlist } from "../api";
 import { applyMyScore } from "../rating";
 import type { TrackDetail } from "../types";
 import { PreviewCard } from "./PreviewCard";
@@ -37,6 +37,20 @@ function TrackContent({ initial }: { initial: TrackDetail }) {
   const similar = useAsync(useCallback(() => getSimilarTracks(appleId), [appleId]));
   const posts = useAsync(useCallback(() => getTrackPosts(appleId), [appleId]));
 
+  // 목록을 찾는 동안 사용자가 먼저 누르면, 늦게 온 결과로 덮어쓰지 않아요
+  const wishlistTouched = useRef(false);
+  useEffect(() => {
+    let ignore = false;
+    isInWishlist(appleId)
+      .then((saved) => {
+        if (saved && !ignore && !wishlistTouched.current) setInWishlist(true);
+      })
+      .catch(() => {});
+    return () => {
+      ignore = true;
+    };
+  }, [appleId]);
+
   // 화면을 먼저 바꾸고, 실패하면 되돌려요
   const changeScore = async (next: number | null) => {
     const before = myScore;
@@ -58,6 +72,7 @@ function TrackContent({ initial }: { initial: TrackDetail }) {
   };
 
   const toggleWishlist = async () => {
+    wishlistTouched.current = true;
     const next = !inWishlist;
     setInWishlist(next);
     try {
@@ -91,7 +106,7 @@ function TrackContent({ initial }: { initial: TrackDetail }) {
         />
         <RatingDistribution rating={rating} />
         <TopTags tags={initial.topTags} />
-        <ListenLinks links={initial.available ? initial.links : null} />
+        <ListenLinks appleId={appleId} links={initial.available ? initial.links : null} />
         {posts.status === "success" && <RelatedPosts posts={posts.data} />}
       </aside>
 

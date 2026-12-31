@@ -25,6 +25,7 @@ function attach(tracks: Track[]): PostAttachment[] {
   return tracks.map((t, index) => ({
     position: index + 1,
     kind: "TRACK",
+    album: null,
     track: t,
     authorScore: 10,
     myScore: null,

@@ -9,7 +9,7 @@ type SectionHeaderProps = {
 export function SectionHeader({ id, title, moreHref }: SectionHeaderProps) {
   return (
     <div className="mb-2 flex items-center justify-between gap-4">
-      <h2 id={id} className="text-[17px] font-bold tracking-tight text-ink sm:text-lg">
+      <h2 id={id} className="text-lg font-bold tracking-tight text-ink sm:text-[22px]">
         {title}
       </h2>
       {moreHref && (

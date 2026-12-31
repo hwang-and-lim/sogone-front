@@ -1,4 +1,5 @@
 import { AuthProvider, RequireAuth } from "@/components/layout/AuthGuard";
+import { MobileTabBar } from "@/components/layout/MobileTabBar";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 
@@ -13,6 +14,7 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
       <RequireAuth>
         <main className="page-container flex-1 pt-6">{children}</main>
         <SiteFooter />
+        <MobileTabBar />
       </RequireAuth>
     </AuthProvider>
   );

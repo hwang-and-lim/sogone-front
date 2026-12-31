@@ -9,7 +9,7 @@ export function TrackHero({ track }: { track: TrackDetail }) {
 
   return (
     <header className="flex items-center gap-4">
-      <div className="w-[110px] shrink-0 sm:w-[120px]">
+      <div className="w-[84px] shrink-0 sm:w-[110px]">
         <Artwork
           seed={track.album.appleId}
           artworkUrl={track.album.artworkUrl}
@@ -21,8 +21,8 @@ export function TrackHero({ track }: { track: TrackDetail }) {
         />
       </div>
       <div className="min-w-0">
-        <h1 className="text-[28px] font-extrabold leading-tight tracking-tight sm:text-4xl">{track.title}</h1>
-        <p className="mt-2 text-[17px] font-medium text-ink-sub">
+        <h1 className="text-[22px] font-bold leading-tight tracking-tight sm:text-4xl sm:font-extrabold">{track.title}</h1>
+        <p className="mt-2 text-[15px] font-medium sm:text-[17px] text-ink-sub">
           {mainArtist ? (
             <Link href={`/artists/${mainArtist.appleId}`} prefetch={false} className="hover:underline">
               {track.artistName}

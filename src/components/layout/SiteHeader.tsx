@@ -7,8 +7,8 @@ import { UserMenu } from "./UserMenu";
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-30 glass-bar">
-      <div className="page-container flex flex-wrap items-center gap-x-4 sm:h-16 sm:flex-nowrap">
-        <Link href="/" aria-label="소곤 홈" className="flex h-16 shrink-0 items-center">
+      <div className="page-container flex h-16 items-center gap-x-4 sm:h-18">
+        <Link href="/" aria-label="소곤 홈" className="flex h-12 shrink-0 items-center">
           <Logo />
         </Link>
 
