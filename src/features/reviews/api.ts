@@ -1,6 +1,7 @@
 import { apiFetch, USE_MOCK } from "@/lib/api/client";
-import type { TagSummary } from "@/lib/api/types";
-import { mockSaveReview, mockTagChips } from "./mock";
+import type { ReviewItem } from "@/features/tracks/types";
+import type { Page, TagSummary } from "@/lib/api/types";
+import { mockReviewLike, mockReviewPage, mockSaveReview, mockTagChips } from "./mock";
 
 /** 7장 태그 칩. category는 공식 태그의 분류, 자유 태그면 null */
 export type TagChip = TagSummary & { category: "MOOD" | "SITUATION" | "SEASON" | null };
@@ -33,4 +34,18 @@ export async function getTagSuggestions(appleId: string): Promise<TagChip[]> {
 export async function searchTags(q: string): Promise<TagChip[]> {
   if (USE_MOCK) return mockTagChips.filter((tag) => tag.name.startsWith(q));
   return apiFetch<TagChip[]>(`/api/tags/autocomplete?q=${encodeURIComponent(q)}`);
+}
+
+export type ReviewSort = "POPULAR" | "LATEST";
+
+/** 6-3 리뷰 목록. 공개 리뷰만 와요 */
+export async function getReviews(appleId: string, sort: ReviewSort, page: number, size = 20): Promise<Page<ReviewItem>> {
+  if (USE_MOCK) return mockReviewPage(sort, page, size);
+  return apiFetch<Page<ReviewItem>>(`/api/tracks/${appleId}/reviews?sort=${sort}&page=${page}&size=${size}`);
+}
+
+/** 6-4 리뷰 좋아요·취소. 여러 번 불러도 결과는 같아요 */
+export async function setReviewLike(ratingId: number, liked: boolean): Promise<{ likeCount: number; liked: boolean }> {
+  if (USE_MOCK) return mockReviewLike(ratingId, liked);
+  return apiFetch(`/api/track-ratings/${ratingId}/like`, { method: liked ? "PUT" : "DELETE" });
 }

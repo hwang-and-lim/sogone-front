@@ -14,3 +14,10 @@ export function reviewErrorMessage(error: unknown) {
   const known = error instanceof ApiError ? MESSAGES[error.code] : undefined;
   return known ?? "저장하지 못했어요. 잠시 후 다시 시도해 주세요.";
 }
+
+export function likeErrorMessage(error: unknown) {
+  const code = error instanceof ApiError ? error.code : "";
+  if (code === "USER_RESTRICTED") return "이용이 제한되어 지금은 누를 수 없어요.";
+  if (code === "REVIEW_NOT_FOUND") return "지워진 리뷰예요.";
+  return "반영하지 못했어요. 다시 눌러 주세요.";
+}

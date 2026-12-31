@@ -1,8 +1,7 @@
 import Link from "next/link";
 import { Artwork } from "@/components/ui/Artwork";
-import { HeartIcon, StarIcon } from "@/components/ui/icons";
+import { ReviewRow } from "@/features/reviews/components/ReviewRow";
 import type { ReviewItem, SimilarTrack } from "../types";
-import { scoreLabel } from "../rating";
 
 function SectionTitle({ children, more }: { children: React.ReactNode; more?: string }) {
   return (
@@ -29,30 +28,7 @@ export function ReviewPreview({ appleId, reviews, total }: { appleId: string; re
       ) : (
         <ul className="mt-2 divide-y divide-line">
           {reviews.map((review) => (
-            <li key={review.ratingId} className="py-4 last:pb-0">
-              <div className="flex items-center gap-2">
-                <span
-                  aria-hidden
-                  className="glass grid size-8 shrink-0 place-items-center rounded-full text-[13px] font-bold"
-                >
-                  {review.user.nickname.slice(0, 1)}
-                </span>
-                <Link href={`/users/${review.user.userId}`} prefetch={false} className="text-[15px] font-semibold hover:underline">
-                  {review.user.nickname}
-                </Link>
-                <span className="ml-auto inline-flex items-center gap-2 text-sm font-semibold">
-                  <StarIcon className="size-3 text-accent" />
-                  <span className="sr-only">별점</span>
-                  {scoreLabel(review.score)}
-                </span>
-              </div>
-              <p className="mt-2 text-base leading-relaxed">{review.review}</p>
-              <p className="mt-2 inline-flex items-center gap-2 text-[13px] text-muted">
-                <HeartIcon className="size-3.5" />
-                <span className="sr-only">좋아요</span>
-                {review.likeCount}
-              </p>
-            </li>
+            <ReviewRow key={review.ratingId} review={review} />
           ))}
         </ul>
       )}
