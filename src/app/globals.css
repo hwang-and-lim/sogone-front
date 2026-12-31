@@ -26,16 +26,36 @@ body {
   word-break: keep-all;
 }
 
+/*
+ * 여백 규칙: 8(2)·16(4)·24(6)px만 써요.
+ * 같은 묶음 안은 8, 목록·격자 간격은 16, 묶음 사이와 카드 안쪽은 24
+ */
+
+/* 보이는 크기는 그대로 두고 누르는 영역만 최소 48px로 넓혀요 */
+@utility tap-target {
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 48px);
+    height: max(100%, 48px);
+    transform: translate(-50%, -50%);
+  }
+}
+
 /* 페이지 공통 폭: 콘텐츠는 최대 1000px, 양옆 여백은 그 바깥에 */
 @utility page-container {
-  --page-px: 1.25rem;
+  --page-px: 1rem;
   width: 100%;
   max-width: calc(1000px + var(--page-px) * 2);
   margin-inline: auto;
   padding-inline: var(--page-px);
 
   @variant sm {
-    --page-px: 2rem;
+    --page-px: 1.5rem;
   }
 }
 

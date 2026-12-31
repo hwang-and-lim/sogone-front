@@ -22,25 +22,27 @@ function UserMenuView({ me }: { me: Me }) {
   const unread = me?.unreadNotificationCount ?? 0;
 
   return (
-    <div className="ml-auto flex shrink-0 items-center gap-3 sm:gap-5 md:ml-0">
+    <div className="ml-auto flex shrink-0 items-center gap-2 md:ml-0">
       <Link
         href="/notifications"
         prefetch={false}
         aria-label={unread > 0 ? `알림, 안 읽은 알림 ${unread}개` : "알림"}
-        className="relative grid size-9 place-items-center rounded-full text-ink hover:bg-ink/5"
+        className="relative grid size-12 place-items-center rounded-full text-ink hover:bg-ink/5"
       >
         <BellIcon className="size-5" />
         {unread > 0 && (
-          <span aria-hidden className="absolute right-1.5 top-1.5 size-2 rounded-full bg-accent ring-2 ring-white" />
+          <span aria-hidden className="absolute right-3 top-3 size-2 rounded-full bg-accent ring-2 ring-white" />
         )}
       </Link>
       <Link
         href="/me"
         prefetch={false}
         aria-label="내 프로필"
-        className="grid size-9 place-items-center glass rounded-full text-sm font-bold text-ink"
+        className="flex size-12 items-center justify-end"
       >
-        {me?.nickname.slice(0, 1) ?? ""}
+        <span className="grid size-10 place-items-center glass rounded-full text-sm font-bold text-ink">
+          {me?.nickname.slice(0, 1) ?? ""}
+        </span>
       </Link>
     </div>
   );

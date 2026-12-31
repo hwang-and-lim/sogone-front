@@ -20,7 +20,7 @@ export function GenreStep({ genres, selected, onToggle, onNext }: GenreStepProps
     <section>
       <StepHeader step={1} title="좋아하는 장르를 3개 이상 골라 주세요" description="고른 장르로 첫 평가할 곡을 준비해요" />
 
-      <ul className="mt-8 grid grid-cols-2 gap-2 sm:grid-cols-4">
+      <ul className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-4">
         {genres.map((genre) => {
           const on = selected.includes(genre.id);
           return (
@@ -33,7 +33,7 @@ export function GenreStep({ genres, selected, onToggle, onNext }: GenreStepProps
                   on ? "ring-2 ring-accent ring-inset" : "ring-1 ring-line ring-inset"
                 }`}
               >
-                <span className="absolute left-[18px] top-[18px] text-base font-bold">{genre.name}</span>
+                <span className="absolute left-4 top-4 text-base font-bold">{genre.name}</span>
                 {on && <CheckBadge className="absolute left-4 top-[50px] size-6" />}
                 <span
                   aria-hidden
@@ -50,7 +50,7 @@ export function GenreStep({ genres, selected, onToggle, onNext }: GenreStepProps
         <p className="text-[13px] text-muted" aria-live="polite">
           {selected.length}개 골랐어요
         </p>
-        <Button onClick={onNext} disabled={selected.length < MIN_GENRES} className="px-6">
+        <Button onClick={onNext} disabled={selected.length < MIN_GENRES}>
           다음
         </Button>
       </StepFooter>

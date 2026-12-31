@@ -18,12 +18,12 @@ export function TextField({ label, hint, counter, error, trailing, className = "
   const message = error ?? hint;
 
   return (
-    <div className={`flex flex-col gap-1.5 ${className}`}>
+    <div className={`flex flex-col gap-2 ${className}`}>
       <label htmlFor={id} className="text-[13px] font-bold text-ink">
         {label}
       </label>
       <div
-        className={`glass flex h-12 items-center gap-2.5 rounded-[14px] px-4 focus-within:outline-2 focus-within:outline-accent/50 ${
+        className={`glass flex h-12 items-center gap-2 rounded-[14px] px-4 focus-within:outline-2 focus-within:outline-accent/50 ${
           error ? "outline-2 outline-accent-strong/60" : ""
         }`}
       >

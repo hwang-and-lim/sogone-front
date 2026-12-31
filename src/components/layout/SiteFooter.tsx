@@ -9,14 +9,14 @@ const FOOTER_LINKS = [
 
 export function SiteFooter() {
   return (
-    <footer className="page-container pb-10 pt-14">
-      <div className="flex flex-col gap-4 border-t border-line pt-7 text-[13px] md:flex-row md:items-center md:justify-between">
+    <footer className="page-container py-6">
+      <div className="flex flex-col gap-2 border-t border-line pt-2 text-[13px] md:flex-row md:items-center md:justify-between">
         <nav aria-label="서비스 정보">
-          <ul className="flex flex-wrap items-center gap-x-8 gap-y-2 text-ink-sub">
+          <ul className="flex flex-wrap items-center gap-x-6 text-ink-sub">
             <li className="font-bold text-ink">소곤</li>
             {FOOTER_LINKS.map(({ href, label }) => (
               <li key={href}>
-                <Link href={href} prefetch={false} className="hover:text-ink">
+                <Link href={href} prefetch={false} className="flex h-12 min-w-12 items-center hover:text-ink">
                   {label}
                 </Link>
               </li>

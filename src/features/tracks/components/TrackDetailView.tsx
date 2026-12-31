@@ -68,19 +68,16 @@ function TrackContent({ initial }: { initial: TrackDetail }) {
   };
 
   return (
-    <div className="grid items-start gap-x-14 gap-y-8 pb-16 md:grid-cols-[minmax(0,1fr)_340px] md:grid-rows-[auto_auto_auto_1fr]">
-      <div className="md:col-start-1">
+    <div className="grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_340px] md:grid-rows-[auto_auto_1fr]">
+      <div className="glass-card flex flex-col gap-6 rounded-[20px] p-6 md:col-start-1">
         <TrackHero track={initial} />
         {!initial.available && (
-          <p className="mt-3 text-[13px] text-muted">Apple Music에서 내려간 곡이에요. 남긴 평가는 그대로 볼 수 있어요.</p>
+          <p className="text-[13px] text-muted">Apple Music에서 내려간 곡이에요. 남긴 평가는 그대로 볼 수 있어요.</p>
         )}
-      </div>
-
-      <div className="md:col-start-1">
         <PreviewCard appleId={appleId} previewUrl={initial.available ? initial.previewUrl : null} />
       </div>
 
-      <aside className="flex flex-col gap-9 md:col-start-2 md:row-span-4 md:row-start-1">
+      <aside className="flex flex-col gap-6 md:col-start-2 md:row-span-3 md:row-start-1">
         <RatingPanel
           appleId={appleId}
           rating={rating}
@@ -114,7 +111,7 @@ function TrackContent({ initial }: { initial: TrackDetail }) {
 function TrackError({ error }: { error: unknown }) {
   const notFound = error instanceof ApiError && error.code === "TRACK_NOT_FOUND";
   return (
-    <section className="py-24 text-center">
+    <section className="flex min-h-80 flex-col items-center justify-center text-center">
       <p className="text-xl font-bold">{notFound ? "곡을 찾을 수 없어요" : "곡 정보를 불러오지 못했어요"}</p>
       <p className="mt-2 text-ink-sub">
         {notFound ? "주소가 맞는지 확인해 주세요." : "잠시 후 다시 시도해 주세요."}

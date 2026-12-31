@@ -30,7 +30,7 @@ export function SwitchLink({ question, action, onClick }: { question: string; ac
   return (
     <p className="text-center text-sm text-ink-sub">
       {question}{" "}
-      <button type="button" onClick={onClick} className="font-bold text-accent-strong hover:underline">
+      <button type="button" onClick={onClick} className="tap-target font-bold text-accent-strong hover:underline">
         {action}
       </button>
     </p>

@@ -95,7 +95,7 @@ export function EmailSignupForm({ onSuccess, onSwitch }: EmailSignupFormProps) {
   const allRequired = terms.service && terms.privacy && terms.marketing;
 
   return (
-    <form onSubmit={submit} className="flex flex-col gap-4" noValidate>
+    <form onSubmit={submit} className="flex flex-col gap-6" noValidate>
       <TextField
         label="이메일"
         type="email"
@@ -158,7 +158,7 @@ export function EmailSignupForm({ onSuccess, onSwitch }: EmailSignupFormProps) {
         error={errors.nickname}
       />
 
-      <fieldset className="glass-card flex flex-col gap-3 rounded-2xl p-4">
+      <fieldset className="glass-card flex flex-col rounded-2xl px-4 py-2">
         <legend className="sr-only">약관 동의</legend>
         <Checkbox
           checked={allRequired}
@@ -209,7 +209,7 @@ function InlineAction({
       type="button"
       disabled={disabled}
       onClick={onClick}
-      className="-mr-1.5 h-8 shrink-0 rounded-full bg-ink px-3 text-xs font-bold text-white transition hover:bg-ink/85 disabled:bg-ink/25"
+      className="tap-target -mr-2 h-8 shrink-0 rounded-full bg-ink px-4 text-xs font-bold text-white transition hover:bg-ink/85 disabled:bg-ink/25"
     >
       {children}
     </button>

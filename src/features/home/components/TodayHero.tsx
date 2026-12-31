@@ -27,7 +27,7 @@ export function TodayHero({ item, inWishlist, onToggleWishlist }: TodayHeroProps
   return (
     <section
       aria-labelledby="today-title"
-      className="grid items-center gap-8 md:grid-cols-[minmax(0,340px)_1fr] md:gap-10"
+      className="grid items-center gap-6 md:grid-cols-[minmax(0,340px)_1fr]"
     >
       <Link
         href={`/tracks/${track.appleId}`}
@@ -60,30 +60,30 @@ export function TodayHero({ item, inWishlist, onToggleWishlist }: TodayHeroProps
             {track.title}
           </Link>
         </h1>
-        <p className="mt-1.5 text-[15px] text-ink-sub sm:text-base">{track.artistName}</p>
+        <p className="mt-2 text-[15px] text-ink-sub sm:text-base">{track.artistName}</p>
 
         {rating?.average != null && (
-          <p className="mt-5 flex items-center gap-2">
+          <p className="mt-6 flex items-center gap-2">
             <StarIcon className="size-[18px] text-accent" />
             <span className="text-lg font-bold text-accent-strong">
               <span className="sr-only">평균 별점 </span>
               {rating.average.toFixed(1)}
             </span>
-            <span className="ml-1 text-[13px] text-ink-sub">
+            <span className="text-[13px] text-ink-sub">
               평균 별점 · {rating.count.toLocaleString("ko-KR")}명 평가
             </span>
           </p>
         )}
 
-        <p className="mt-3 text-sm text-ink sm:text-[15px]">{reason}</p>
+        <p className="mt-2 text-sm text-ink sm:text-[15px]">{reason}</p>
 
-        <div className="mt-6 flex flex-wrap gap-3">
+        <div className="mt-6 flex flex-wrap gap-2">
           <button
             type="button"
             onClick={handlePreview}
             disabled={!track.previewUrl}
             title={track.previewUrl ? undefined : "미리듣기를 제공하지 않는 곡이에요"}
-            className="inline-flex h-11 items-center gap-2 rounded-full bg-accent px-5 text-[15px] font-semibold text-white shadow-[0_6px_18px_rgb(222_66_33/0.25),inset_0_1px_0_rgb(255_255_255/0.35)] transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex h-12 items-center gap-2 rounded-full bg-accent px-6 text-[15px] font-semibold text-white shadow-[0_6px_18px_rgb(222_66_33/0.25),inset_0_1px_0_rgb(255_255_255/0.35)] transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {playing ? <PauseIcon className="size-4" /> : <PlayIcon className="size-4" />}
             {playing ? "일시정지" : "미리듣기"}
@@ -92,7 +92,7 @@ export function TodayHero({ item, inWishlist, onToggleWishlist }: TodayHeroProps
             type="button"
             onClick={onToggleWishlist}
             aria-pressed={inWishlist}
-            className="inline-flex h-11 items-center gap-2 glass rounded-full px-5 text-[15px] font-semibold text-ink transition hover:bg-white/70 aria-pressed:text-accent-strong"
+            className="inline-flex h-12 items-center gap-2 glass rounded-full px-6 text-[15px] font-semibold text-ink transition hover:bg-white/70 aria-pressed:text-accent-strong"
           >
             <BookmarkIcon filled={inWishlist} className="size-4" />
             들어볼래요
