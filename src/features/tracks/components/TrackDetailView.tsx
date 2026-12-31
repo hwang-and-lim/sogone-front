@@ -104,19 +104,19 @@ function TrackContent({ initial }: { initial: TrackDetail }) {
         <RatingDistribution rating={rating} />
         <TopTags tags={initial.topTags} />
         <ListenLinks trackId={appleId} links={initial.available ? initial.links : null} />
-        {posts.status === "success" && <RelatedPosts posts={posts.data} />}
+        {posts.status !== "error" && <RelatedPosts posts={posts.data} />}
       </aside>
 
       <div className="pt-6 md:col-start-1 md:pr-6">
         <ReviewPreview
           target="tracks"
           appleId={appleId}
-          reviews={reviews.status === "success" ? reviews.data : []}
+          reviews={reviews}
           total={rating.reviewCount}
         />
       </div>
 
-      {similar.status === "success" && similar.data.length > 0 && (
+      {similar.status !== "error" && similar.data?.length !== 0 && (
         <div className="pt-6 md:col-start-1 md:pr-6">
           <SimilarTracks items={similar.data} />
         </div>

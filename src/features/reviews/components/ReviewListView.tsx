@@ -6,12 +6,14 @@ import { Artwork } from "@/components/ui/Artwork";
 import { Button } from "@/components/ui/Button";
 import { PencilIcon } from "@/components/ui/icons";
 import type { ReviewItem } from "@/features/tracks/types";
+import { SkeletonBox, SkeletonGroup } from "@/components/ui/Skeleton";
 import { useAsync } from "@/hooks/useAsync";
 import type { Page } from "@/lib/api/types";
 import { getReviews, type RatingTarget, type ReviewSort } from "../api";
 import { getReviewSubject } from "../subject";
 import { ReviewModal } from "./ReviewModal";
 import { ReviewRow } from "./ReviewRow";
+import { ReviewRowsSkeleton } from "./ReviewRowsSkeleton";
 
 const SORTS: { value: ReviewSort; label: string }[] = [
   { value: "POPULAR", label: "인기순" },
@@ -33,22 +35,32 @@ export function ReviewListView({ target, appleId }: { target: RatingTarget; appl
       <h1 className="text-2xl font-extrabold sm:text-[32px]">리뷰</h1>
 
       <div className="flex flex-wrap items-center gap-x-4 gap-y-6">
-        <Link href={`/${target}/${appleId}`} className="group flex min-w-0 flex-1 basis-60 items-center gap-4">
-          <div className="w-[72px] shrink-0">
-            <Artwork
-              seed={subject?.cover.seed ?? appleId}
-              artworkUrl={subject?.cover.artworkUrl ?? null}
-              alt=""
-              size={144}
-              sizes="72px"
-              vinyl
-            />
-          </div>
-          <span className="min-w-0">
-            <span className="block truncate text-lg font-bold group-hover:underline">{subject?.title ?? (target === "albums" ? "앨범으로 돌아가기" : "곡으로 돌아가기")}</span>
-            <span className="block truncate text-sm text-ink-sub">{subject?.artistName}</span>
-          </span>
-        </Link>
+        {detail.status === "loading" ? (
+          <SkeletonGroup label="정보를 불러오는 중" className="flex min-w-0 flex-1 basis-60 items-center gap-4">
+            <SkeletonBox className="size-[62px] shrink-0 rounded-[2px]" />
+            <div className="flex flex-col gap-2">
+              <SkeletonBox className="h-5 w-32 rounded" />
+              <SkeletonBox className="h-4 w-20 rounded" />
+            </div>
+          </SkeletonGroup>
+        ) : (
+          <Link href={`/${target}/${appleId}`} className="group flex min-w-0 flex-1 basis-60 items-center gap-4">
+            <div className="w-[72px] shrink-0">
+              <Artwork
+                seed={subject?.cover.seed ?? appleId}
+                artworkUrl={subject?.cover.artworkUrl ?? null}
+                alt=""
+                size={144}
+                sizes="72px"
+                vinyl
+              />
+            </div>
+            <span className="min-w-0">
+              <span className="block truncate text-lg font-bold group-hover:underline">{subject?.title ?? (target === "albums" ? "앨범으로 돌아가기" : "곡으로 돌아가기")}</span>
+              <span className="block truncate text-sm text-ink-sub">{subject?.artistName}</span>
+            </span>
+          </Link>
+        )}
         <Button onClick={() => setWriting(true)} disabled={!subject} className="font-semibold">
           <PencilIcon className="size-[18px]" />
           {myRating?.review ? "리뷰 고치기" : "리뷰 남기기"}
@@ -138,21 +150,11 @@ function ReviewPages({ target, appleId, sort }: { target: RatingTarget; appleId:
         </p>
       )}
       {last.hasNext && (
-        <Button variant="glass" onClick={loadMore} disabled={loading} className="mt-2 self-center">
+        <Button variant="glass" onClick={loadMore} loading={loading} className="mt-2 self-center">
           {loading ? "불러오는 중" : "더 보기"}
         </Button>
       )}
     </>
-  );
-}
-
-function ReviewRowsSkeleton() {
-  return (
-    <div role="status" aria-label="리뷰를 불러오는 중" className="flex animate-pulse flex-col gap-4 pt-4">
-      {[0, 1, 2].map((row) => (
-        <div key={row} className="h-24 rounded-[14px] bg-ink/10" />
-      ))}
-    </div>
   );
 }
 

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { GenreCover } from "@/components/ui/GenreCover";
 import { SearchField } from "@/components/ui/SearchField";
+import { CoverSkeletons } from "@/components/ui/Skeleton";
 import { SectionHeader } from "@/features/home/components/SectionHeader";
 import { getGenres } from "@/features/onboarding/api";
 import { useAsync } from "@/hooks/useAsync";
@@ -152,7 +153,7 @@ function WeeklyChartSection() {
 /** 조건에 맞는 앨범이 없으면 섹션을 숨겨요 */
 function NewReleaseSection() {
   const releases = useAsync(getNewReleases);
-  if (!releases.data || releases.data.items.length === 0) return null;
+  if (releases.status === "error" || releases.data?.items.length === 0) return null;
 
   return (
     <section aria-labelledby="explore-releases">
@@ -162,9 +163,17 @@ function NewReleaseSection() {
         </h2>
         <p className="text-[13px] text-muted">최근 90일 발매, 평가 5개 이상</p>
       </div>
+      {releases.status === "loading" && (
+        <CoverSkeletons
+          label="신보를 불러오는 중"
+          count={6}
+          className="flex gap-4 overflow-hidden lg:grid lg:grid-cols-6"
+          itemClassName="w-[150px] shrink-0 lg:w-auto"
+        />
+      )}
       {/* relative: 별점의 sr-only 글자가 가로 스크롤 밖으로 나가 화면이 넓어지지 않게 */}
       <ul className="relative -mx-4 flex snap-x scroll-px-4 gap-4 overflow-x-auto px-4 pb-2 sm:-mx-6 sm:scroll-px-6 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-6 lg:gap-y-6 lg:overflow-visible lg:px-0">
-        {releases.data.items.map(({ album, rating }) => (
+        {releases.data?.items.map(({ album, rating }) => (
           <li key={album.appleId} className="w-[150px] shrink-0 snap-start lg:w-auto">
             <CoverCard
               href={`/albums/${album.appleId}`}

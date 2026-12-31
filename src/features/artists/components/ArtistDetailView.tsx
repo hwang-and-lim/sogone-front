@@ -201,7 +201,7 @@ function Discography({ artist }: { artist: ArtistDetail }) {
         </p>
       )}
       {all && more.cursor && (
-        <Button variant="glass" onClick={loadMore} disabled={loading} className="mt-2 self-center">
+        <Button variant="glass" onClick={loadMore} loading={loading} className="mt-2 self-center">
           {loading ? "불러오는 중" : "더 보기"}
         </Button>
       )}

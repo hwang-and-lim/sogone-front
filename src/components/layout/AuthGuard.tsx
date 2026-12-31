@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { Spinner } from "@/components/ui/Spinner";
 import { restoreSession } from "@/lib/auth/session";
 
 const AuthReadyContext = createContext(false);
@@ -39,7 +40,7 @@ export function RequireAuth({ children }: { children: ReactNode }) {
   if (!useAuthReady()) {
     return (
       <div role="status" aria-label="로그인 확인 중" className="grid flex-1 place-items-center">
-        <span className="size-6 animate-spin rounded-full border-2 border-ink/15 border-t-accent" />
+        <Spinner />
       </div>
     );
   }

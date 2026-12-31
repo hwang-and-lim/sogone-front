@@ -5,6 +5,7 @@ import Link from "next/link";
 import { type ReactNode, useCallback, useEffect, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { SearchField } from "@/components/ui/SearchField";
+import { CoverSkeletons } from "@/components/ui/Skeleton";
 import { SectionHeader } from "@/features/home/components/SectionHeader";
 import { useAsync } from "@/hooks/useAsync";
 import { searchAll, searchByType, searchLatestAlbums } from "../api";
@@ -159,7 +160,7 @@ function AlbumResults({ q }: { q: string }) {
   const result = useAsync(useCallback(() => searchLatestAlbums(q), [q]));
   const [count, setCount] = useState(ALBUM_STEP);
 
-  if (result.status === "loading") return <RowsSkeleton label="검색하는 중" />;
+  if (result.status === "loading") return <CoverSkeletons label="검색하는 중" count={12} className={COVER_GRID} />;
   if (result.status === "error") return <LoadError message={searchErrorMessage(result.error)} onRetry={result.reload} />;
 
   const { albums, partial } = result.data;

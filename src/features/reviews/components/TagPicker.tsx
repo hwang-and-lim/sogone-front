@@ -2,6 +2,7 @@
 
 import { useCallback, useState } from "react";
 import { PlusIcon } from "@/components/ui/icons";
+import { SkeletonBox, SkeletonGroup } from "@/components/ui/Skeleton";
 import { useAsync } from "@/hooks/useAsync";
 import { getTagSuggestions } from "../api";
 import { MAX_TAGS } from "../tags";
@@ -36,6 +37,13 @@ export function TagPicker({ appleId, selected, onChange }: TagPickerProps) {
   return (
     <>
       <div role="group" aria-labelledby="review-tags" className="flex flex-wrap gap-2">
+        {suggestions.status === "loading" && (
+          <SkeletonGroup label="추천 태그를 불러오는 중" className="flex flex-wrap gap-2">
+            {["w-24", "w-20", "w-28", "w-20", "w-24"].map((width, index) => (
+              <SkeletonBox key={index} className={`h-12 rounded-full ${width}`} />
+            ))}
+          </SkeletonGroup>
+        )}
         {names.map((name) => {
           const active = selected.includes(name);
           return (

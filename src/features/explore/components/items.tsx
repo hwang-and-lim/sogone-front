@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { ArtistAvatar } from "@/components/ui/ArtistAvatar";
 import { Artwork } from "@/components/ui/Artwork";
 import { RatingBadge } from "@/components/ui/RatingBadge";
+import { SkeletonBox, SkeletonGroup } from "@/components/ui/Skeleton";
 import type { RatingSummary, Track, UserSummary } from "@/lib/api/types";
 import type { ArtistItem } from "../types";
 
@@ -98,10 +99,16 @@ export const COVER_GRID = "grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-4 lg:gr
 /** 목록을 불러오는 동안 보이는 자리 */
 export function RowsSkeleton({ label, rows = 5 }: { label: string; rows?: number }) {
   return (
-    <div role="status" aria-label={label} className="flex animate-pulse flex-col gap-4 py-2">
+    <SkeletonGroup label={label} className="flex flex-col">
       {Array.from({ length: rows }, (_, row) => (
-        <div key={row} className="h-14 rounded-[14px] bg-ink/10" />
+        <div key={row} className="flex items-center gap-4 py-2">
+          <SkeletonBox className="size-12 shrink-0 rounded-[2px] sm:size-14" />
+          <div className="flex min-w-0 flex-1 flex-col gap-2">
+            <SkeletonBox className="h-4 w-2/5 rounded" />
+            <SkeletonBox className="h-3 w-1/4 rounded" />
+          </div>
+        </div>
       ))}
-    </div>
+    </SkeletonGroup>
   );
 }

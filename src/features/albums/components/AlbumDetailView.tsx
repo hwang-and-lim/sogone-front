@@ -114,7 +114,7 @@ function AlbumContent({ album }: { album: AlbumDetail }) {
         <ReviewPreview
           target="albums"
           appleId={appleId}
-          reviews={reviews.status === "success" ? reviews.data : []}
+          reviews={reviews}
           total={rating.reviewCount}
         />
       </div>

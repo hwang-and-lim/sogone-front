@@ -5,6 +5,7 @@ import { Artwork } from "@/components/ui/Artwork";
 import { Button } from "@/components/ui/Button";
 import { SearchField } from "@/components/ui/SearchField";
 import { CheckIcon, CloseIcon, PlusIcon } from "@/components/ui/icons";
+import { RowsSkeleton } from "@/features/explore/components/items";
 import { useAsync } from "@/hooks/useAsync";
 import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 import type { Track } from "@/lib/api/types";
@@ -70,7 +71,7 @@ export function TrackStep({ artists, picked, onToggle, onComplete, onBack, submi
           </p>
 
           <div className="mt-2">
-            {list.status === "loading" && <p className="py-6 text-center text-sm text-muted">불러오는 중…</p>}
+            {list.status === "loading" && <RowsSkeleton label="곡을 불러오는 중" />}
             {list.status === "error" && (
               <p className="py-6 text-center text-sm text-accent-strong">곡을 불러오지 못했어요.</p>
             )}
@@ -167,7 +168,7 @@ export function TrackStep({ artists, picked, onToggle, onComplete, onBack, submi
               {remaining}곡 더 담으면 시작할 수 있어요
             </p>
           ) : (
-            <Button onClick={onComplete} disabled={submitting} className="mt-6 w-full">
+            <Button onClick={onComplete} loading={submitting} className="mt-6 w-full">
               {submitting ? "저장하는 중…" : "소곤 시작하기"}
             </Button>
           )}

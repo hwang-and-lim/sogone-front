@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { socialLogin } from "../api";
 import { authErrorMessage } from "../errors";
 import { consumeState, redirectUri } from "../social";
+import { LoginProgress } from "./LoginProgress";
 
 const NAMES = { kakao: "카카오", google: "Google" } as const;
 type RedirectProvider = keyof typeof NAMES;
@@ -48,12 +49,7 @@ export function SocialCallback({ provider }: { provider: string }) {
     );
   }
 
-  return (
-    <div role="status" aria-label="로그인하는 중" className="flex min-h-80 flex-col items-center justify-center gap-4">
-      <span className="size-6 animate-spin rounded-full border-2 border-ink/15 border-t-accent" />
-      <p className="text-sm text-ink-sub">로그인하는 중이에요</p>
-    </div>
-  );
+  return <LoginProgress />;
 }
 
 /** 주소에서 결과를 꺼내고, 토큰이 주소창·기록에 남지 않게 지워요 */

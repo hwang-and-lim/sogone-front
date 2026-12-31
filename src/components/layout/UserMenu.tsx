@@ -10,15 +10,15 @@ type Me = { nickname: string; unreadNotificationCount: number } | null;
 
 /** 알림·프로필 버튼. 내 정보는 로그인 확인이 끝난 뒤에 불러와요 */
 export function UserMenu() {
-  return useAuthReady() ? <UserMenuWithMe /> : <UserMenuView me={null} />;
+  return useAuthReady() ? <UserMenuWithMe /> : <UserMenuView me={null} loading />;
 }
 
 function UserMenuWithMe() {
   const me = useAsync(getMe);
-  return <UserMenuView me={me.data} />;
+  return <UserMenuView me={me.data} loading={me.status === "loading"} />;
 }
 
-function UserMenuView({ me }: { me: Me }) {
+function UserMenuView({ me, loading = false }: { me: Me; loading?: boolean }) {
   const unread = me?.unreadNotificationCount ?? 0;
 
   return (
@@ -40,7 +40,7 @@ function UserMenuView({ me }: { me: Me }) {
         aria-label="내 프로필"
         className="hidden size-12 items-center justify-end sm:flex"
       >
-        <span className="grid size-10 place-items-center glass rounded-full text-sm font-bold text-ink">
+        <span className={`glass grid size-10 place-items-center rounded-full text-sm font-bold text-ink ${loading ? "animate-pulse" : ""}`}>
           {me?.nickname.slice(0, 1) ?? ""}
         </span>
       </Link>

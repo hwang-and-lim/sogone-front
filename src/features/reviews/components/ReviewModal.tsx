@@ -181,7 +181,7 @@ function ReviewForm({ subject, myRating, onSaved, onCancel }: ReviewFormProps) {
         <Button variant="glass" onClick={onCancel} disabled={saving}>
           취소
         </Button>
-        <Button onClick={save} disabled={!canSave || saving}>
+        <Button onClick={save} disabled={!canSave} loading={saving}>
           {saving ? "저장하는 중" : hadReview ? "저장하기" : "등록하기"}
         </Button>
       </div>

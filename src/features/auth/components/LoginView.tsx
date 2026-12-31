@@ -1,8 +1,9 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { MailIcon } from "@/components/ui/icons";
+import { Spinner } from "@/components/ui/Spinner";
 import { USE_MOCK } from "@/lib/api/client";
 import { socialLogin } from "../api";
 import { authErrorMessage } from "../errors";
@@ -17,6 +18,13 @@ export function LoginView({ cover }: { cover: React.ReactNode }) {
   const [notice, setNotice] = useState<string | null>(null);
   const [pending, setPending] = useState<SocialProvider | null>(null);
   const router = useRouter();
+
+  // 카카오·Google 화면에서 뒤로 가기로 돌아오면 브라우저가 이 화면을 그대로 되살려서, 로딩 표시를 풀어 줘요
+  useEffect(() => {
+    const reset = (event: PageTransitionEvent) => event.persisted && setPending(null);
+    window.addEventListener("pageshow", reset);
+    return () => window.removeEventListener("pageshow", reset);
+  }, []);
 
   const done = ({ isNewUser }: { isNewUser: boolean }) => router.replace(isNewUser ? "/onboarding" : "/");
 
@@ -54,20 +62,16 @@ export function LoginView({ cover }: { cover: React.ReactNode }) {
       <p className="mt-2 text-base text-ink-sub">들어본 곡에 별점을 남기면 다음에 들을 곡을 골라 드려요</p>
 
       <div className="mt-6 flex w-full flex-col gap-2">
-        <SocialButton onClick={() => startSocial("kakao")} disabled={pending !== null} className="bg-[#fee500] text-[#191919]">
-          <KakaoIcon />
+        <SocialButton onClick={() => startSocial("kakao")} disabled={pending !== null} loading={pending === "kakao"} icon={<KakaoIcon />} className="bg-[#fee500] text-[#191919]">
           카카오로 시작하기
         </SocialButton>
-        <SocialButton onClick={() => startSocial("google")} disabled={pending !== null} className="bg-white text-ink shadow-[inset_0_0_0_1px_var(--color-line)]">
-          <GoogleIcon />
+        <SocialButton onClick={() => startSocial("google")} disabled={pending !== null} loading={pending === "google"} icon={<GoogleIcon />} className="bg-white text-ink shadow-[inset_0_0_0_1px_var(--color-line)]">
           Google로 시작하기
         </SocialButton>
-        <SocialButton onClick={() => startSocial("apple")} disabled={pending !== null} className="bg-black text-[#f8f8f3]">
-          <AppleIcon />
+        <SocialButton onClick={() => startSocial("apple")} disabled={pending !== null} loading={pending === "apple"} icon={<AppleIcon />} className="bg-black text-[#f8f8f3]">
           Apple로 시작하기
         </SocialButton>
-        <SocialButton onClick={() => setMode("signup")} className="glass text-ink">
-          <MailIcon className="size-5" />
+        <SocialButton onClick={() => setMode("signup")} icon={<MailIcon className="size-5" />} className="glass text-ink">
           이메일로 시작하기
         </SocialButton>
       </div>
@@ -106,8 +110,13 @@ function SocialButton({
   children,
   onClick,
   disabled,
+  loading = false,
+  icon,
 }: {
   className: string;
+  icon: React.ReactNode;
+  /** 아이콘 자리에 로딩 표시를 보여 줘요 */
+  loading?: boolean;
   children: React.ReactNode;
   onClick: () => void;
   disabled?: boolean;
@@ -117,10 +126,14 @@ function SocialButton({
       type="button"
       onClick={onClick}
       disabled={disabled}
+      aria-busy={loading || undefined}
       className={`flex h-[52px] w-full items-center justify-center rounded-md px-6 text-[15px] font-bold transition hover:brightness-[1.03] disabled:cursor-wait disabled:opacity-60 ${className}`}
     >
       {/* 아이콘 시작점을 버튼끼리 맞추려고 가장 긴 문구 너비로 고정해요 */}
-      <span className="flex w-[148px] items-center gap-2">{children}</span>
+      <span className="flex w-[148px] items-center gap-2">
+        {loading ? <Spinner className="size-5" /> : icon}
+        {children}
+      </span>
     </button>
   );
 }

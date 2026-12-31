@@ -2,13 +2,17 @@
 
 import { Button } from "@/components/ui/Button";
 import { GenreCover } from "@/components/ui/GenreCover";
+import { SkeletonBox, SkeletonGroup } from "@/components/ui/Skeleton";
 import type { Genre } from "../types";
 import { CheckBadge, StepFooter, StepHeader } from "./parts";
 
 export const MIN_GENRES = 3;
 
+const GENRE_GRID = "mt-6 grid grid-cols-2 gap-2 sm:grid-cols-4";
+
 type GenreStepProps = {
-  genres: Genre[];
+  /** null이면 불러오는 중이에요 */
+  genres: Genre[] | null;
   selected: number[];
   onToggle: (id: number) => void;
   onNext: () => void;
@@ -20,8 +24,15 @@ export function GenreStep({ genres, selected, onToggle, onNext }: GenreStepProps
     <section>
       <StepHeader step={1} title="좋아하는 장르를 3개 이상 골라 주세요" description="고른 장르로 첫 평가할 곡을 준비해요" />
 
-      <ul className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-4">
-        {genres.map((genre) => {
+      {!genres && (
+        <SkeletonGroup label="장르를 불러오는 중" className={GENRE_GRID}>
+          {Array.from({ length: 12 }, (_, index) => (
+            <SkeletonBox key={index} className="h-[88px] rounded-[14px]" />
+          ))}
+        </SkeletonGroup>
+      )}
+      <ul className={genres ? GENRE_GRID : "hidden"}>
+        {genres?.map((genre) => {
           const on = selected.includes(genre.id);
           return (
             <li key={genre.id}>

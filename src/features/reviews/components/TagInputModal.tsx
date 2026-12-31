@@ -3,6 +3,7 @@
 import { useCallback, useState } from "react";
 import { PlusIcon } from "@/components/ui/icons";
 import { Modal } from "@/components/ui/Modal";
+import { Spinner } from "@/components/ui/Spinner";
 import { TextField } from "@/components/ui/TextField";
 import { useAsync } from "@/hooks/useAsync";
 import { useDebouncedValue } from "@/hooks/useDebouncedValue";
@@ -34,8 +35,8 @@ function TagInput({ onAdd }: { onAdd: (name: string) => void }) {
 
   const query = useDebouncedValue(valid ? name : "");
   const results = useAsync(useCallback(() => (query ? searchTags(query) : Promise.resolve([])), [query]));
-  // 새 결과가 오기 전에는 지금 입력과 맞는 것만 보여 줘요
   const matches = valid && results.status === "success" ? results.data.filter((tag) => tag.name.startsWith(name)) : [];
+  const searching = valid && (query !== name || results.status === "loading");
   const isNew = valid && !matches.some((tag) => tag.name === name);
 
   return (
@@ -57,6 +58,12 @@ function TagInput({ onAdd }: { onAdd: (name: string) => void }) {
         counter={`${length} / ${MAX_TAG_LENGTH}`}
         error={tooLong ? `태그는 ${MAX_TAG_LENGTH}자까지 쓸 수 있어요.` : null}
       />
+      {searching && (
+        <p role="status" className="flex h-12 items-center gap-2 text-[13px] text-muted">
+          <Spinner className="size-4" />
+          비슷한 태그를 찾는 중
+        </p>
+      )}
       <ul className="divide-y divide-line">
         {matches.map((tag) => (
           <li key={tag.id}>
