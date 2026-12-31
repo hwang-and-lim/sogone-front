@@ -10,6 +10,7 @@ import {
   mockWeeklyChart,
 } from "./mock";
 import type {
+  AlbumItem,
   GenreDetail,
   GenreTrack,
   GenreTrackSort,
@@ -20,10 +21,31 @@ import type {
   WeeklyChart,
 } from "./types";
 
-/** 5-2 전체 검색. q는 앞뒤 공백을 빼고 2자 이상 */
+const ALL_ALBUMS = 5;
+
+/** 5-2 전체 검색. q는 앞뒤 공백을 빼고 2자 이상. 앨범은 최신 출시 순으로 바꿔서 줘요 */
 export async function searchAll(q: string): Promise<SearchAll> {
-  if (USE_MOCK) return mockSearchAll(q);
-  return apiFetch<SearchAll>(`/api/search?${new URLSearchParams({ q, type: "ALL" })}`);
+  const [all, latest] = await Promise.all([
+    USE_MOCK ? mockSearchAll(q) : apiFetch<SearchAll>(`/api/search?${new URLSearchParams({ q, type: "ALL" })}`),
+    // 전체 검색은 앨범을 5개만 줘서 그 안에서 정렬하면 최신 앨범이 빠져요. 실패하면 받은 5개만 정렬해요
+    searchLatestAlbums(q).catch(() => null),
+  ]);
+  return { ...all, albums: latest ? latest.albums.slice(0, ALL_ALBUMS) : sortByLatest(all.albums) };
+}
+
+/** 앨범 검색 결과를 모두(최대 100개) 받아 최신 출시 순으로 정렬해요. API에 정렬 옵션이 없어요 */
+export async function searchLatestAlbums(q: string): Promise<{ albums: AlbumItem[]; partial: boolean }> {
+  const first = await searchByType(q, "ALBUM", 0, 50);
+  const second = first.hasNext ? await searchByType(q, "ALBUM", 1, 50) : null;
+  return {
+    albums: sortByLatest([...first.content, ...(second?.content ?? [])]),
+    partial: first.partial || (second?.partial ?? false),
+  };
+}
+
+/** 출시일(YYYY-MM-DD)이 없는 앨범은 맨 뒤로 */
+function sortByLatest(albums: AlbumItem[]) {
+  return albums.toSorted((a, b) => (b.releaseDate ?? "").localeCompare(a.releaseDate ?? ""));
 }
 
 /** 5-2 종류별 검색 (최대 100개까지) */
@@ -31,9 +53,10 @@ export async function searchByType<T extends keyof SearchItems>(
   q: string,
   type: T,
   page: number,
+  size = 20,
 ): Promise<SearchPage<SearchItems[T]>> {
   if (USE_MOCK) return mockSearch(q, type, page);
-  const params = new URLSearchParams({ q, type, page: String(page), size: "20" });
+  const params = new URLSearchParams({ q, type, page: String(page), size: String(size) });
   return apiFetch<SearchPage<SearchItems[T]>>(`/api/search?${params}`);
 }
 

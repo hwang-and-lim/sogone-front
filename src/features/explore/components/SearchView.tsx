@@ -2,11 +2,12 @@
 
 import Form from "next/form";
 import Link from "next/link";
-import { type ReactNode, useCallback, useEffect } from "react";
+import { type ReactNode, useCallback, useEffect, useState } from "react";
+import { Button } from "@/components/ui/Button";
 import { SearchField } from "@/components/ui/SearchField";
 import { SectionHeader } from "@/features/home/components/SectionHeader";
 import { useAsync } from "@/hooks/useAsync";
-import { searchAll, searchByType } from "../api";
+import { searchAll, searchByType, searchLatestAlbums } from "../api";
 import { searchErrorMessage } from "../errors";
 import { addRecentSearch } from "../recent";
 import { SEARCH_TABS } from "../searchType";
@@ -64,7 +65,8 @@ export function SearchView({ q, type }: { q: string; type: SearchType }) {
 
       {!valid && <Notice>검색어를 {MIN_LENGTH}자 이상 입력해 주세요.</Notice>}
       {valid && type === "ALL" && <AllResults key={q} q={q} />}
-      {valid && type !== "ALL" && <TypeResults key={`${type}:${q}`} q={q} type={type} />}
+      {valid && type === "ALBUM" && <AlbumResults key={q} q={q} />}
+      {valid && type !== "ALL" && type !== "ALBUM" && <TypeResults key={`${type}:${q}`} q={q} type={type} />}
     </div>
   );
 }
@@ -144,14 +146,40 @@ function albumSubtitle(album: AlbumItem) {
   return year ? `${album.artistName}, ${year}년` : album.artistName;
 }
 
-const LIST_CLASS: Record<keyof SearchItems, string> = {
+const LIST_CLASS: Record<ListType, string> = {
   TRACK: "divide-y divide-line",
-  ALBUM: COVER_GRID,
   ARTIST: "grid gap-x-6 sm:grid-cols-2",
   USER: "grid gap-x-6 sm:grid-cols-2",
 };
 
-function TypeResults<T extends keyof SearchItems>({ q, type }: { q: string; type: T }) {
+const ALBUM_STEP = 18;
+
+/** 최신 출시 순으로 보여 주려고 한 번에 다 받아 두고, "더 보기"는 받은 목록에서 이어서 보여 줘요 */
+function AlbumResults({ q }: { q: string }) {
+  const result = useAsync(useCallback(() => searchLatestAlbums(q), [q]));
+  const [count, setCount] = useState(ALBUM_STEP);
+
+  if (result.status === "loading") return <RowsSkeleton label="검색하는 중" />;
+  if (result.status === "error") return <LoadError message={searchErrorMessage(result.error)} onRetry={result.reload} />;
+
+  const { albums, partial } = result.data;
+  return (
+    <div className="flex flex-col gap-2">
+      {partial && <p className="text-[13px] text-muted">{PARTIAL_MESSAGE}</p>}
+      {albums.length === 0 && <Notice>검색 결과가 없어요. 다른 검색어로 찾아보세요.</Notice>}
+      <ul className={COVER_GRID}>{albums.slice(0, count).map(renderers.ALBUM)}</ul>
+      {albums.length > count && (
+        <Button variant="glass" onClick={() => setCount((prev) => prev + ALBUM_STEP)} className="mt-2 self-center">
+          더 보기
+        </Button>
+      )}
+    </div>
+  );
+}
+
+type ListType = Exclude<keyof SearchItems, "ALBUM">;
+
+function TypeResults<T extends ListType>({ q, type }: { q: string; type: T }) {
   const fetchPage = useCallback((page: number) => searchByType(q, type, page), [q, type]);
 
   return (
