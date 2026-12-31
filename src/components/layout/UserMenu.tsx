@@ -18,6 +18,12 @@ function UserMenuWithMe() {
   const me = useAsync(getMe);
   const { reload } = me;
   useEffect(() => onMeChanged(reload), [reload]);
+  // 다른 탭이나 앱을 보다가 돌아오면 그사이 온 알림이 있는지 다시 확인해요
+  useEffect(() => {
+    const check = () => document.visibilityState === "visible" && reload();
+    document.addEventListener("visibilitychange", check);
+    return () => document.removeEventListener("visibilitychange", check);
+  }, [reload]);
   return <UserMenuView me={me.data} loading={me.status === "loading"} />;
 }
 

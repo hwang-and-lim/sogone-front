@@ -1,3 +1,4 @@
+import { mockUnreadCount } from "@/features/notifications/mock";
 import { mockMyNickname } from "@/features/users/mock";
 import { apiFetch, USE_MOCK } from "@/lib/api/client";
 
@@ -12,7 +13,7 @@ export type Me = {
 
 export async function getMe(): Promise<Me> {
   if (USE_MOCK) {
-    return { userId: 1, nickname: mockMyNickname(), profileImageUrl: null, unreadNotificationCount: 3 };
+    return { userId: 1, nickname: mockMyNickname(), profileImageUrl: null, unreadNotificationCount: mockUnreadCount() };
   }
   return apiFetch<Me>("/api/me");
 }

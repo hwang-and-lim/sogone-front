@@ -10,7 +10,9 @@ type PagedListProps<T, P extends Page<T>> = {
   /** 바뀌지 않는 함수여야 해요. 조건이 바뀌면 key를 바꿔서 새로 그려 주세요 */
   fetchPage: (page: number) => Promise<P>;
   getKey: (item: T) => string | number;
-  renderItem: (item: T) => ReactNode;
+  renderItem?: (item: T) => ReactNode;
+  /** 묶어서 보여 줄 때처럼 목록 전체를 직접 그릴 때. renderItem 대신 써요 */
+  renderList?: (items: T[]) => ReactNode;
   listClassName?: string;
   empty: ReactNode;
   errorMessage: (error: unknown) => string;
@@ -25,6 +27,7 @@ export function PagedList<T, P extends Page<T> = Page<T>>({
   fetchPage,
   getKey,
   renderItem,
+  renderList,
   listClassName = "",
   empty,
   errorMessage,
@@ -60,7 +63,9 @@ export function PagedList<T, P extends Page<T> = Page<T>>({
   return (
     <div className="flex flex-col gap-2">
       {header?.(first.data)}
-      {items.length === 0 ? empty : <ul className={listClassName}>{items.map(renderItem)}</ul>}
+      {items.length === 0
+        ? empty
+        : (renderList?.(items) ?? <ul className={listClassName}>{items.map((item) => renderItem?.(item))}</ul>)}
       {moreError && (
         <p role="alert" className="text-center text-sm font-semibold text-accent-strong">
           {moreError}
