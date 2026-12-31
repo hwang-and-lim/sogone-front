@@ -59,7 +59,6 @@ function AlbumContent({ album }: { album: AlbumDetail }) {
           seed={appleId}
           artworkUrl={album.artworkUrl}
           alt={`${album.title} 앨범아트`}
-          size={900}
           sizes="(min-width: 768px) 420px, 85vw"
           vinyl
           priority

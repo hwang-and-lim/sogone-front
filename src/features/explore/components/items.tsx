@@ -29,7 +29,7 @@ export function TrackRow({ track, rating, rank, subtitle, note }: TrackRowProps)
           </span>
         )}
         <div className="w-12 shrink-0 sm:w-14">
-          <Artwork seed={track.appleId} artworkUrl={track.artworkUrl} alt="" size={160} sizes="56px" />
+          <Artwork seed={track.appleId} artworkUrl={track.artworkUrl} alt="" sizes="56px" />
         </div>
         <div className="min-w-0 flex-1">
           <p className="truncate text-[15px] font-medium text-ink group-hover:underline">{track.title}</p>
@@ -57,7 +57,7 @@ type CoverCardProps = {
 export function CoverCard({ href, seed, artworkUrl, title, subtitle, rating }: CoverCardProps) {
   return (
     <Link href={href} prefetch={false} className="group block">
-      <Artwork seed={seed} artworkUrl={artworkUrl} alt="" size={400} sizes="(min-width: 640px) 140px, 45vw" vinyl />
+      <Artwork seed={seed} artworkUrl={artworkUrl} alt="" sizes="(min-width: 640px) 140px, 45vw" vinyl />
       <p className="mt-2 truncate text-[15px] font-medium text-ink group-hover:underline">{title}</p>
       <p className="truncate text-[13px] text-muted">{subtitle}</p>
       {rating && <RatingBadge rating={rating} className="text-[13px] text-ink" />}

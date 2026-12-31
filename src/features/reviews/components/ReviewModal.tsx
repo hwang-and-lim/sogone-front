@@ -97,7 +97,7 @@ function ReviewForm({ subject, myRating, onSaved, onCancel }: ReviewFormProps) {
     <>
       <div className="flex items-center gap-4">
         <div className="w-[72px] shrink-0">
-          <Artwork seed={cover.seed} artworkUrl={cover.artworkUrl} alt="" size={144} sizes="72px" vinyl />
+          <Artwork seed={cover.seed} artworkUrl={cover.artworkUrl} alt="" sizes="72px" vinyl />
         </div>
         <div className="min-w-0">
           <p className="truncate text-lg font-bold">{title}</p>

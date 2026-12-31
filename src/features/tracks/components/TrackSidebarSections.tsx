@@ -127,7 +127,6 @@ export function RelatedPosts({ posts }: { posts: PostCard[] | null }) {
                     seed={art?.appleId ?? String(post.postId)}
                     artworkUrl={art?.artworkUrl ?? null}
                     alt=""
-                    size={120}
                     sizes="56px"
                   />
                 </div>

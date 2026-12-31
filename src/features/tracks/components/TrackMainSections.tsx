@@ -67,7 +67,6 @@ export function SimilarTracks({ items }: { items: SimilarTrack[] | null }) {
                 seed={track.appleId}
                 artworkUrl={track.artworkUrl}
                 alt=""
-                size={300}
                 sizes="(min-width: 640px) 150px, 45vw"
                 vinyl
               />

@@ -148,7 +148,7 @@ function RatedRow({ rating }: { rating: UserRating }) {
   return (
     <li className="flex flex-col gap-2 py-4">
       <Link href={item.href} prefetch={false} className="group flex items-center gap-4">
-        <Artwork seed={item.appleId} artworkUrl={item.artworkUrl} alt="" size={160} sizes="56px" className="w-14 shrink-0" />
+        <Artwork seed={item.appleId} artworkUrl={item.artworkUrl} alt="" sizes="56px" className="w-14 shrink-0" />
         <span className="min-w-0 flex-1">
           <span className="block truncate text-[15px] font-medium group-hover:underline">{item.title}</span>
           <span className="block truncate text-[13px] text-muted">{item.artistName}</span>

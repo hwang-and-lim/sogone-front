@@ -27,7 +27,6 @@ export function TrackCardSection({ section }: { section: RecommendationSection }
                 seed={item.track.appleId}
                 artworkUrl={item.track.artworkUrl}
                 alt=""
-                size={400}
                 sizes="(min-width: 1024px) 110px, 130px"
                 vinyl
               />

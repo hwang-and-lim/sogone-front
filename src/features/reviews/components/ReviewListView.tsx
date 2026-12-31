@@ -51,7 +51,6 @@ export function ReviewListView({ target, appleId }: { target: RatingTarget; appl
                 seed={subject?.cover.seed ?? appleId}
                 artworkUrl={subject?.cover.artworkUrl ?? null}
                 alt=""
-                size={144}
                 sizes="72px"
                 vinyl
               />

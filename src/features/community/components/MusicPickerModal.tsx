@@ -96,7 +96,7 @@ function MusicPicker({ picked, onChange, max, tracksOnly = false, onDone }: Musi
               const on = picked.some((other) => pickedKey(other) === pickedKey(item));
               return (
                 <li key={pickedKey(item)} className="flex items-center gap-4 py-2">
-                  <Artwork seed={music.appleId} artworkUrl={music.artworkUrl} alt="" size={120} sizes="48px" className="w-12 shrink-0" />
+                  <Artwork seed={music.appleId} artworkUrl={music.artworkUrl} alt="" sizes="48px" className="w-12 shrink-0" />
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-[15px] font-medium">{music.title}</p>
                     <p className="truncate text-[13px] text-muted">{music.artistName}</p>

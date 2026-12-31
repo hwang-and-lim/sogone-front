@@ -46,7 +46,6 @@ export function TodayHero({ item, inWishlist, onToggleWishlist }: TodayHeroProps
           seed={track.appleId}
           artworkUrl={track.artworkUrl}
           alt=""
-          size={1000}
           sizes="(min-width: 768px) 316px, 85vw"
           vinyl
           priority

@@ -35,7 +35,7 @@ function CommunityCard({ post }: { post: PostCard }) {
       <div className="flex gap-2" aria-hidden>
         {covers.map((cover) => (
           <div key={cover.appleId} className="w-[44px]">
-            <Artwork seed={cover.appleId} artworkUrl={cover.artworkUrl} alt="" size={120} sizes="44px" />
+            <Artwork seed={cover.appleId} artworkUrl={cover.artworkUrl} alt="" sizes="44px" />
           </div>
         ))}
       </div>

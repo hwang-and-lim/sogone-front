@@ -166,7 +166,7 @@ function FavoriteTracks({ userId, title }: { userId: number; title: string }) {
           {favorites.data.map(({ track }) => (
             <li key={track.appleId} className={card}>
               <Link href={`/tracks/${track.appleId}`} prefetch={false} className="group block">
-                <Artwork seed={track.appleId} artworkUrl={track.artworkUrl} alt="" size={280} sizes="140px" />
+                <Artwork seed={track.appleId} artworkUrl={track.artworkUrl} alt="" sizes="140px" />
                 <p className="mt-2 truncate text-[13px] font-semibold group-hover:underline">{track.title}</p>
                 <p className="truncate text-xs text-muted">{track.artistName}</p>
               </Link>

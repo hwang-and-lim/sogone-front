@@ -90,7 +90,6 @@ export function TrackStep({ artists, picked, onToggle, onComplete, onBack, submi
                         seed={track.appleId}
                         artworkUrl={track.artworkUrl}
                         alt=""
-                        size={100}
                         sizes="48px"
                         rounded
                         className="w-12 shrink-0"
@@ -136,7 +135,6 @@ export function TrackStep({ artists, picked, onToggle, onComplete, onBack, submi
                     seed={track.appleId}
                     artworkUrl={track.artworkUrl}
                     alt=""
-                    size={100}
                     sizes="40px"
                     rounded
                     className="w-10 shrink-0"
