@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect } from "react";
 import { BellIcon } from "@/components/ui/icons";
-import { getMe } from "@/features/me/api";
+import { getMe, onMeChanged } from "@/features/me/api";
 import { useAsync } from "@/hooks/useAsync";
 import { useAuthReady } from "./AuthGuard";
 
@@ -15,6 +16,8 @@ export function UserMenu() {
 
 function UserMenuWithMe() {
   const me = useAsync(getMe);
+  const { reload } = me;
+  useEffect(() => onMeChanged(reload), [reload]);
   return <UserMenuView me={me.data} loading={me.status === "loading"} />;
 }
 

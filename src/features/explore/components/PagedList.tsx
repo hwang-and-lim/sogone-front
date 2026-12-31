@@ -16,6 +16,8 @@ type PagedListProps<T, P extends Page<T>> = {
   errorMessage: (error: unknown) => string;
   /** 목록 위에 보일 내용 (전체 개수 등) */
   header?: (first: P) => ReactNode;
+  /** 첫 페이지를 불러오는 동안 보일 자리. 없으면 줄 모양 */
+  skeleton?: ReactNode;
 };
 
 /** 첫 페이지를 불러오고, "더 보기"를 누를 때마다 다음 페이지를 붙여요 */
@@ -27,13 +29,14 @@ export function PagedList<T, P extends Page<T> = Page<T>>({
   empty,
   errorMessage,
   header,
+  skeleton,
 }: PagedListProps<T, P>) {
   const first = useAsync(useCallback(() => fetchPage(0), [fetchPage]));
   const [more, setMore] = useState<P[]>([]);
   const [loading, setLoading] = useState(false);
   const [moreError, setMoreError] = useState<string | null>(null);
 
-  if (first.status === "loading") return <RowsSkeleton label="목록을 불러오는 중" />;
+  if (first.status === "loading") return skeleton ?? <RowsSkeleton label="목록을 불러오는 중" />;
   if (first.status === "error") return <LoadError message={errorMessage(first.error)} onRetry={first.reload} />;
 
   const pages = [first.data, ...more];
