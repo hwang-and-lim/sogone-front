@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { Artwork } from "@/components/ui/Artwork";
+import { ArtistLinks } from "@/features/artists/components/ArtistLinks";
 import type { TrackDetail } from "../types";
 
 /** 앨범아트와 곡 제목 (디자인: w-10-track 상단) */
 export function TrackHero({ track }: { track: TrackDetail }) {
   const year = track.releaseDate?.slice(0, 4);
-  const mainArtist = track.artists.find((a) => a.role === "MAIN") ?? track.artists[0];
 
   return (
     <header className="flex items-center gap-4">
@@ -22,13 +22,7 @@ export function TrackHero({ track }: { track: TrackDetail }) {
       <div className="min-w-0">
         <h1 className="text-[22px] font-bold leading-tight tracking-tight sm:text-4xl sm:font-extrabold">{track.title}</h1>
         <p className="mt-2 text-[15px] font-medium sm:text-[17px] text-ink-sub">
-          {mainArtist ? (
-            <Link href={`/artists/${mainArtist.appleId}`} prefetch={false} className="hover:underline">
-              {track.artistName}
-            </Link>
-          ) : (
-            track.artistName
-          )}
+          <ArtistLinks displayName={track.artistName} artists={track.artists} />
         </p>
         <p className="mt-2 text-[13px] text-muted">
           {year && `${year}년 · `}

@@ -5,6 +5,7 @@ import { Artwork } from "@/components/ui/Artwork";
 import { Button } from "@/components/ui/Button";
 import { DetailError } from "@/components/ui/DetailError";
 import { PauseIcon, PencilIcon, PlayIcon, StarIcon } from "@/components/ui/icons";
+import { ArtistLinks } from "@/features/artists/components/ArtistLinks";
 import { usePreviewPlayer } from "@/features/player/PreviewPlayerProvider";
 import { getTopReviews } from "@/features/reviews/api";
 import { MyScoreInput } from "@/features/reviews/components/MyScoreInput";
@@ -70,7 +71,9 @@ function AlbumContent({ album }: { album: AlbumDetail }) {
             <h1 className="text-[28px] leading-tight font-bold tracking-tight break-words sm:text-[44px] sm:font-extrabold">
               {album.title}
             </h1>
-            <p className="text-base font-semibold">{album.artistDisplayName}</p>
+            <p className="text-base font-semibold">
+              <ArtistLinks displayName={album.artistDisplayName} artists={album.artists} />
+            </p>
             <p className="text-[13px] text-muted">{albumFacts(album)}</p>
             {album.partial && (
               <p className="text-[13px] text-muted">지금은 음악 정보를 다 가져올 수 없어서 일부만 보여 드려요.</p>

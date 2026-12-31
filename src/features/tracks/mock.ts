@@ -10,7 +10,7 @@ export function mockTrackDetail(appleId: string): TrackDetail {
     appleId,
     title: "늦은 오후의 창",
     artistName: "온정원",
-    artists: [{ appleId: "159260351", name: "온정원", role: "MAIN" }],
+    artists: [{ appleId: "159260351", name: "온정원" }],
     album: { appleId: "1440857781", title: "바깥", artworkUrl: null, artworkBgColor: null },
     genres: [{ id: 1, name: "인디", slug: "indie", primary: true }],
     durationMs: 245000,

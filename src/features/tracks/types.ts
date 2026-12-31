@@ -1,3 +1,4 @@
+import type { ArtistRef } from "@/features/artists/components/ArtistLinks";
 import type { PostCard } from "@/features/home/types";
 import type { RatingSummary, TagSummary, Track, UserSummary } from "@/lib/api/types";
 
@@ -31,7 +32,7 @@ export type TrackDetail = {
   appleId: string;
   title: string;
   artistName: string;
-  artists: { appleId: string; name: string; role: string }[];
+  artists: ArtistRef[];
   album: { appleId: string; title: string; artworkUrl: string | null; artworkBgColor: string | null };
   genres: { id: number; name: string; slug: string; primary: boolean }[];
   durationMs: number;
