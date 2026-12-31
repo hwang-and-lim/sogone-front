@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { withMyRating } from "@/features/tracks/rating";
+import { hasReview, withMyRating } from "@/features/tracks/rating";
 import type { MyRating, RatingDetail } from "@/features/tracks/types";
 import { deleteRating, rate, type RatingTarget } from "./api";
 
@@ -27,12 +27,12 @@ export function useMyRating({ target, appleId, initialRating, initialMyRating, o
     const beforeRating = rating;
     setBusy(true);
     setError(null);
-    setMyRating(next === null ? null : { id: 0, review: null, isPublic: true, ...before, score: next });
-    setRating(withMyRating(rating, before, next, next !== null && Boolean(before?.review)));
+    setMyRating(next === null ? null : { id: 0, review: null, isPublic: true, tags: [], ...before, score: next });
+    setRating(withMyRating(rating, before, next, next !== null && hasReview(before)));
     try {
       if (next === null) {
         await deleteRating(target, appleId);
-        if (before?.review) onReviewsChanged();
+        if (hasReview(before)) onReviewsChanged();
       } else {
         const { ratingId } = await rate(target, appleId, next);
         setMyRating((prev) => prev && { ...prev, id: ratingId });
@@ -48,7 +48,7 @@ export function useMyRating({ target, appleId, initialRating, initialMyRating, o
 
   /** 리뷰 모달에서 저장한 내용을 화면에 반영해요 */
   const applyReview = (saved: MyRating) => {
-    setRating(withMyRating(rating, myRating, saved.score, Boolean(saved.review)));
+    setRating(withMyRating(rating, myRating, saved.score, hasReview(saved)));
     setMyRating(saved);
     onReviewsChanged();
   };

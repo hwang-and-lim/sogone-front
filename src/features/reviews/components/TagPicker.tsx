@@ -18,11 +18,13 @@ type TagPickerProps = {
 export function TagPicker({ appleId, selected, onChange }: TagPickerProps) {
   const suggestions = useAsync(useCallback(() => getTagSuggestions(appleId), [appleId]));
   // 직접 넣은 태그는 선택을 풀어도 칩으로 남겨서 다시 고를 수 있게 해요
+  // 전에 단 태그는 추천에 없을 수 있어서 맨 앞에 보여 줘요
+  const [initial] = useState(selected);
   const [added, setAdded] = useState<string[]>([]);
   const [typing, setTyping] = useState(false);
 
   const suggested = suggestions.status === "success" ? suggestions.data.map((tag) => tag.name) : [];
-  const names = [...new Set([...suggested, ...added])];
+  const names = [...new Set([...initial, ...suggested, ...added])];
   const full = selected.length >= MAX_TAGS;
 
   const toggle = (name: string) =>

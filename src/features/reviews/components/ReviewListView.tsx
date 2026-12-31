@@ -5,6 +5,7 @@ import { useCallback, useState } from "react";
 import { Artwork } from "@/components/ui/Artwork";
 import { Button } from "@/components/ui/Button";
 import { PencilIcon } from "@/components/ui/icons";
+import { hasReview } from "@/features/tracks/rating";
 import type { ReviewItem } from "@/features/tracks/types";
 import { SkeletonBox, SkeletonGroup } from "@/components/ui/Skeleton";
 import { useAsync } from "@/hooks/useAsync";
@@ -63,7 +64,7 @@ export function ReviewListView({ target, appleId }: { target: RatingTarget; appl
         )}
         <Button onClick={() => setWriting(true)} disabled={!subject} className="font-semibold">
           <PencilIcon className="size-[18px]" />
-          {myRating?.review ? "리뷰 고치기" : "리뷰 남기기"}
+          {hasReview(myRating) ? "리뷰 고치기" : "리뷰 남기기"}
         </Button>
       </div>
 

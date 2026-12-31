@@ -13,7 +13,7 @@ import { albumSubject } from "@/features/reviews/subject";
 import { useMyRating } from "@/features/reviews/useMyRating";
 import { ReviewPreview } from "@/features/tracks/components/TrackMainSections";
 import { ListenLinks } from "@/features/tracks/components/TrackSidebarSections";
-import { myRatingKey } from "@/features/tracks/rating";
+import { hasReview, myRatingKey } from "@/features/tracks/rating";
 import { useAsync } from "@/hooks/useAsync";
 import { albumKind } from "@/lib/albumKind";
 import { reportListen } from "@/lib/api/events";
@@ -101,7 +101,7 @@ function AlbumContent({ album }: { album: AlbumDetail }) {
             <FirstPreviewButton tracks={album.tracks} />
             <Button variant="glass" onClick={() => setWriting(true)} disabled={busy} className="font-semibold">
               <PencilIcon className="size-[18px]" />
-              {myRating?.review ? "리뷰 고치기" : "리뷰 남기기"}
+              {hasReview(myRating) ? "리뷰 고치기" : "리뷰 남기기"}
             </Button>
           </div>
 

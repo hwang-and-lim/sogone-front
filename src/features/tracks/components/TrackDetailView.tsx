@@ -8,7 +8,7 @@ import { trackSubject } from "@/features/reviews/subject";
 import { useMyRating } from "@/features/reviews/useMyRating";
 import { useAsync } from "@/hooks/useAsync";
 import { getSimilarTracks, getTrack, getTrackPosts, isInWishlist, setWishlist } from "../api";
-import { myRatingKey } from "../rating";
+import { hasReview, myRatingKey } from "../rating";
 import type { TrackDetail } from "../types";
 import { PreviewCard } from "./PreviewCard";
 import { RatingPanel } from "./RatingPanel";
@@ -92,7 +92,7 @@ function TrackContent({ initial }: { initial: TrackDetail }) {
         <RatingPanel
           rating={rating}
           myScore={myRating?.score ?? null}
-          hasReview={Boolean(myRating?.review)}
+          hasReview={hasReview(myRating)}
           inWishlist={inWishlist}
           busy={busy}
           error={error}

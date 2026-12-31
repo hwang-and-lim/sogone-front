@@ -8,7 +8,7 @@ export const mockTagChips: TagChip[] = [
 ].map((name, index) => ({ id: index + 1, name, category: "MOOD" }));
 
 export function mockRate(appleId: string, score: number) {
-  mockMyRatings.set(appleId, { id: 1, review: null, isPublic: true, ...mockMyRatings.get(appleId), score });
+  mockMyRatings.set(appleId, { id: 1, review: null, isPublic: true, tags: [], ...mockMyRatings.get(appleId), score });
   return { ratingId: 1 };
 }
 
@@ -19,6 +19,11 @@ export function mockDeleteRating(appleId: string) {
 export function mockSaveReview(appleId: string, review: string | null, isPublic: boolean) {
   const rating = mockMyRatings.get(appleId);
   if (rating) mockMyRatings.set(appleId, { ...rating, review, isPublic });
+}
+
+export function mockSaveTags(appleId: string, tags: string[], isPublic: boolean) {
+  const rating = mockMyRatings.get(appleId);
+  if (rating) mockMyRatings.set(appleId, { ...rating, tags, isPublic });
 }
 
 // 더 보기를 확인할 수 있게 한 페이지(20개)보다 많이 만들어요

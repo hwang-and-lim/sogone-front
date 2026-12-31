@@ -1,7 +1,7 @@
 import { apiFetch, USE_MOCK } from "@/lib/api/client";
 import type { RateResponse, ReviewItem } from "@/features/tracks/types";
 import type { Page, TagSummary } from "@/lib/api/types";
-import { mockDeleteRating, mockRate, mockReviewLike, mockReviewPage, mockSaveReview, mockTagChips } from "./mock";
+import { mockDeleteRating, mockRate, mockReviewLike, mockReviewPage, mockSaveReview, mockSaveTags, mockTagChips } from "./mock";
 
 /** 평가하는 대상. API와 화면 주소에 그대로 들어가요 */
 export type RatingTarget = "tracks" | "albums";
@@ -36,13 +36,13 @@ export async function deleteReview(target: RatingTarget, appleId: string) {
   await apiFetch<void>(`/api/${target}/${appleId}/rating/review`, { method: "DELETE" });
 }
 
-/** 7장 이 곡에 내가 단 태그를 통째로 바꾸기 */
-export async function saveTags(appleId: string, tags: string[]) {
-  if (USE_MOCK) return;
-  await apiFetch<TagSummary[]>(`/api/tracks/${appleId}/tags`, { method: "PUT", body: { tags } });
+/** 7장 이 곡에 내가 단 태그를 통째로 바꾸기. 글 없이 태그만 남길 때도 나만 보기를 저장할 수 있게 공개 여부를 함께 보내요 */
+export async function saveTags(appleId: string, tags: string[], isPublic: boolean) {
+  if (USE_MOCK) return mockSaveTags(appleId, tags, isPublic);
+  await apiFetch<TagSummary[]>(`/api/tracks/${appleId}/tags`, { method: "PUT", body: { tags, isPublic } });
 }
 
-/** 7장 리뷰 쓰기 추천 칩 (최대 8개) */
+/** 7장 리뷰 쓰기 추천 칩 */
 export async function getTagSuggestions(appleId: string): Promise<TagChip[]> {
   if (USE_MOCK) return mockTagChips.slice(0, 8);
   return apiFetch<TagChip[]>(`/api/tags/suggestions?trackAppleId=${encodeURIComponent(appleId)}`);

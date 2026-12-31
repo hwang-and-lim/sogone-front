@@ -5,5 +5,7 @@ import type { AlbumDetail } from "./types";
 /** 5-4 앨범 상세. 없으면 404 ALBUM_NOT_FOUND */
 export async function getAlbum(appleId: string): Promise<AlbumDetail> {
   if (USE_MOCK) return mockAlbumDetail(appleId);
-  return apiFetch<AlbumDetail>(`/api/albums/${appleId}`);
+  const album = await apiFetch<AlbumDetail>(`/api/albums/${appleId}`);
+  // 태그는 곡에만 달 수 있어요
+  return { ...album, myRating: album.myRating && { ...album.myRating, tags: [] } };
 }

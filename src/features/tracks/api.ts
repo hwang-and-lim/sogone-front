@@ -1,7 +1,7 @@
 import { apiFetch, USE_MOCK } from "@/lib/api/client";
-import type { Page, Track } from "@/lib/api/types";
+import type { Page, TagSummary, Track } from "@/lib/api/types";
 import { mockPosts, mockSimilar, mockTrackDetail } from "./mock";
-import type { PostCard, SimilarTrack, TrackDetail } from "./types";
+import type { MyRating, PostCard, SimilarTrack, TrackDetail } from "./types";
 
 /** 5-3 곡 상세. 없으면 404 TRACK_NOT_FOUND */
 export async function getTrack(appleId: string): Promise<TrackDetail> {
@@ -10,7 +10,10 @@ export async function getTrack(appleId: string): Promise<TrackDetail> {
 }
 
 /** 서버 응답. 가수 이름은 artistDisplayName이고, 아티스트 appleId·많이 붙은 태그·들어볼래요 여부는 아직 오지 않아요 */
-type RawTrackDetail = Omit<TrackDetail, "artistName" | "artists" | "topTags" | "inWishlist"> & {
+type RawTrackDetail = Omit<TrackDetail, "artistName" | "artists" | "topTags" | "inWishlist" | "myRating"> & {
+  myRating: Omit<MyRating, "tags"> | null;
+  /** 이 곡에 내가 단 태그 */
+  myTags?: TagSummary[];
   artistName?: string;
   artistDisplayName?: string;
   artists?: { appleId?: string; name: string; role?: string }[];
@@ -18,12 +21,13 @@ type RawTrackDetail = Omit<TrackDetail, "artistName" | "artists" | "topTags" | "
   inWishlist?: boolean;
 };
 
-function normalizeTrack({ artistName, artistDisplayName, artists, topTags, inWishlist, ...rest }: RawTrackDetail): TrackDetail {
+function normalizeTrack({ artistName, artistDisplayName, artists, topTags, inWishlist, myRating, myTags, ...rest }: RawTrackDetail): TrackDetail {
   return {
     ...rest,
     artistName: artistName ?? artistDisplayName ?? "",
     // appleId가 없으면 아티스트 화면으로 보낼 수 없어서 링크 없이 이름만 보여 줘요
     artists: (artists ?? []).flatMap((a) => (a.appleId ? [{ appleId: a.appleId, name: a.name, role: a.role ?? "MAIN" }] : [])),
+    myRating: myRating && { ...myRating, tags: (myTags ?? []).map((tag) => tag.name) },
     topTags: topTags ?? [],
     inWishlist: inWishlist ?? false,
   };

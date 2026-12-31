@@ -5,7 +5,7 @@ import { Artwork } from "@/components/ui/Artwork";
 import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
 import { StarRatingInput } from "@/components/ui/StarRatingInput";
-import { myRatingKey, scoreLabel } from "@/features/tracks/rating";
+import { hasReview, myRatingKey, scoreLabel } from "@/features/tracks/rating";
 import type { MyRating } from "@/features/tracks/types";
 import { deleteReview, rate, saveReview, saveTags } from "../api";
 import { reviewErrorMessage } from "../errors";
@@ -32,7 +32,7 @@ export function ReviewModal({ open, subject, myRating, onClose, onSaved }: Revie
   if (open && !opened) setOpened(true);
 
   return (
-    <Modal open={open} title={myRating?.review ? "리뷰 고치기" : "리뷰 쓰기"} onClose={onClose} wide>
+    <Modal open={open} title={hasReview(myRating) ? "리뷰 고치기" : "리뷰 쓰기"} onClose={onClose} wide>
       {opened && (
         <ReviewForm
           // 저장된 평가가 바뀌면 입력칸을 새 내용으로 다시 채워요
@@ -62,12 +62,14 @@ function ReviewForm({ subject, myRating, onSaved, onCancel }: ReviewFormProps) {
   const [score, setScore] = useState<number | null>(myRating?.score ?? null);
   const [review, setReview] = useState(myRating?.review ?? "");
   const [isPrivate, setIsPrivate] = useState(myRating ? !myRating.isPublic : false);
-  const [tags, setTags] = useState<string[]>([]);
+  const [tags, setTags] = useState<string[]>(myRating?.tags ?? []);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const text = review.trim();
-  const hadReview = Boolean(myRating?.review);
+  const hadText = Boolean(myRating?.review);
+  const hadReview = hasReview(myRating);
+  const savedTags = myRating?.tags ?? [];
   const canSave = score !== null && (text !== "" || tags.length > 0 || hadReview);
 
   const save = async () => {
@@ -79,10 +81,11 @@ function ReviewForm({ subject, myRating, onSaved, onCancel }: ReviewFormProps) {
       let ratingId = myRating?.id;
       if (ratingId === undefined || score !== myRating?.score) ratingId = (await rate(target, appleId, score)).ratingId;
       if (text) await saveReview(target, appleId, text, !isPrivate);
-      else if (hadReview) await deleteReview(target, appleId);
-      // 태그 저장은 전체를 바꾸는 API라, 새로 고르지 않았으면 전에 단 태그를 그대로 둬요
-      if (tags.length > 0) await saveTags(appleId, tags);
-      onSaved({ id: ratingId, score, review: text || null, isPublic: text ? !isPrivate : true });
+      else if (hadText) await deleteReview(target, appleId);
+      // 글이 없으면 공개 여부도 태그와 함께 저장해요
+      const tagsChanged = tags.length !== savedTags.length || tags.some((tag) => !savedTags.includes(tag));
+      if (tagsChanged || (!text && tags.length > 0)) await saveTags(appleId, tags, !isPrivate);
+      onSaved({ id: ratingId, score, review: text || null, isPublic: !isPrivate, tags });
     } catch (cause) {
       setError(reviewErrorMessage(cause));
       setSaving(false);
@@ -130,7 +133,7 @@ function ReviewForm({ subject, myRating, onSaved, onCancel }: ReviewFormProps) {
           className="glass w-full resize-y rounded-[14px] p-4 text-base leading-relaxed outline-none placeholder:text-muted focus:outline-2 focus:outline-accent/50"
         />
         <div className="flex justify-between gap-2 text-[13px] text-muted">
-          <p id="review-hint">{hadReview && !text ? "비운 채로 저장하면 리뷰가 지워져요. 별점은 남아요." : ""}</p>
+          <p id="review-hint">{hadReview && !text && tags.length === 0 ? "비운 채로 저장하면 리뷰가 지워져요. 별점은 남아요." : ""}</p>
           <p className="shrink-0">
             {review.length.toLocaleString("ko-KR")} / {MAX_REVIEW_LENGTH.toLocaleString("ko-KR")}
           </p>
@@ -144,12 +147,9 @@ function ReviewForm({ subject, myRating, onSaved, onCancel }: ReviewFormProps) {
             <h2 id="review-tags" className="text-[15px] font-bold">
               어떤 분위기였나요?
             </h2>
-            <p className="text-[13px] text-muted">추천에 반영돼요. {MAX_TAGS}개까지 고를 수 있어요.</p>
+            <p className="text-[13px] text-muted">리뷰에 보이고 추천에 반영돼요. {MAX_TAGS}개까지 고를 수 있어요.</p>
           </div>
           <TagPicker appleId={appleId} selected={tags} onChange={setTags} />
-          {myRating && (
-            <p className="text-[13px] text-muted">이 곡에 전에 단 태그가 있으면, 새로 고른 태그로 모두 바뀌어요.</p>
-          )}
         </div>
       )}
 

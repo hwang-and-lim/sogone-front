@@ -36,7 +36,18 @@ export function ReviewRow({ target, review, showDate = false }: ReviewRowProps) 
           {scoreLabel(review.score)}
         </span>
       </div>
-      <p className="mt-2 text-base leading-relaxed break-words whitespace-pre-line">{review.review}</p>
+      {review.review && (
+        <p className="mt-2 text-base leading-relaxed break-words whitespace-pre-line">{review.review}</p>
+      )}
+      {review.tags.length > 0 && (
+        <ul aria-label="태그" className="mt-2 flex flex-wrap gap-2">
+          {review.tags.map((tag) => (
+            <li key={tag.id} className="glass rounded-full px-4 py-2 text-[13px] font-semibold break-all">
+              #{tag.name}
+            </li>
+          ))}
+        </ul>
+      )}
       {/* 서버에서 새 값이 오면 눌러 둔 상태 대신 그 값을 보여 줘요 */}
       <LikeButton key={`${review.likedByMe}:${review.likeCount}`} target={target} review={review} />
     </li>
