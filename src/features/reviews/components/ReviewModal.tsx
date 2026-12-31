@@ -149,7 +149,7 @@ function ReviewForm({ subject, myRating, onSaved, onCancel }: ReviewFormProps) {
             </h2>
             <p className="text-[13px] text-muted">리뷰에 보이고 추천에 반영돼요. {MAX_TAGS}개까지 고를 수 있어요.</p>
           </div>
-          <TagPicker appleId={appleId} selected={tags} onChange={setTags} />
+          <TagPicker appleId={appleId} labelledBy="review-tags" selected={tags} onChange={setTags} />
         </div>
       )}
 

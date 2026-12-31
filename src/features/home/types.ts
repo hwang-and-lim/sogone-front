@@ -28,9 +28,11 @@ export type PostAttachment =
       kind: "TRACK";
       track: Track;
       album: null;
+      /** 글쓴이가 준 별점 (1~10) */
       authorScore: number | null;
       myScore: number | null;
-      inWishlist: boolean;
+      /** 로그인하지 않았으면 null */
+      inWishlist: boolean | null;
     }
   | {
       position: number;

@@ -42,10 +42,10 @@ export async function saveTags(appleId: string, tags: string[], isPublic: boolea
   await apiFetch<TagSummary[]>(`/api/tracks/${appleId}/tags`, { method: "PUT", body: { tags, isPublic } });
 }
 
-/** 7장 리뷰 쓰기 추천 칩 */
-export async function getTagSuggestions(appleId: string): Promise<TagChip[]> {
+/** 7장 추천 태그. 곡이 없으면(글쓰기) 내가 쓴 태그와 공식 태그가 와요 */
+export async function getTagSuggestions(appleId: string | null): Promise<TagChip[]> {
   if (USE_MOCK) return mockTagChips.slice(0, 8);
-  return apiFetch<TagChip[]>(`/api/tags/suggestions?trackAppleId=${encodeURIComponent(appleId)}`);
+  return apiFetch<TagChip[]>(`/api/tags/suggestions${appleId ? `?trackAppleId=${encodeURIComponent(appleId)}` : ""}`);
 }
 
 /** 7장 태그 자동완성 (이름이 q로 시작하는 태그, 최대 10개) */
