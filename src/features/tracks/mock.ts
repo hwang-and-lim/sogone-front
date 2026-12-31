@@ -1,5 +1,8 @@
 import type { Track } from "@/lib/api/types";
-import type { PostCard, ReviewItem, SimilarTrack, TrackDetail } from "./types";
+import type { MyRating, PostCard, ReviewItem, SimilarTrack, TrackDetail } from "./types";
+
+/** 목 모드에서 남긴 내 평가 (새로고침하면 사라져요) */
+export const mockMyRatings = new Map<string, MyRating>();
 
 // 목 데이터는 어떤 appleId로 들어와도 같은 곡을 보여 줘요 (제목만 appleId에 따라 조금 달라져요)
 export function mockTrackDetail(appleId: string): TrackDetail {
@@ -26,7 +29,7 @@ export function mockTrackDetail(appleId: string): TrackDetail {
       histogram: [0, 51, 0, 90, 0, 218, 0, 437, 0, 488],
       reviewCount: 312,
     },
-    myRating: null,
+    myRating: mockMyRatings.get(appleId) ?? null,
     topTags: [
       { id: 1, name: "새벽감성", count: 14 },
       { id: 2, name: "비오는날", count: 11 },

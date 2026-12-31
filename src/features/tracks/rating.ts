@@ -1,4 +1,4 @@
-import type { RatingDetail } from "./types";
+import type { MyRating, RatingDetail } from "./types";
 
 /** 내 별점을 바꿨을 때 분포·평균·평가 수를 화면에서 바로 고쳐요 (서버 통계는 비동기로 갱신돼요) */
 export function applyMyScore(rating: RatingDetail, before: number | null, after: number | null): RatingDetail {
@@ -20,4 +20,12 @@ export function toFiveStars(histogram: number[]) {
 /** 1~10점을 "4.5" 같은 화면 값으로 */
 export function scoreLabel(score: number) {
   return (score / 2).toFixed(1);
+}
+
+/**
+ * 저장된 내 평가가 바뀌면 달라지는 React key.
+ * Next.js가 이전 화면의 상태를 남겨 두기 때문에, 리뷰를 쓰고 돌아왔을 때 새 내용으로 다시 그리려고 써요
+ */
+export function myRatingKey(appleId: string, rating: MyRating | null) {
+  return JSON.stringify([appleId, rating?.score, rating?.review, rating?.isPublic]);
 }

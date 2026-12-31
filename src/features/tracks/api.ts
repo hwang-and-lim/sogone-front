@@ -1,6 +1,6 @@
 import { apiFetch, USE_MOCK } from "@/lib/api/client";
 import type { Page, Track } from "@/lib/api/types";
-import { mockPosts, mockReviews, mockSimilar, mockTrackDetail } from "./mock";
+import { mockMyRatings, mockPosts, mockReviews, mockSimilar, mockTrackDetail } from "./mock";
 import type { PostCard, RateResponse, ReviewItem, SimilarTrack, TrackDetail } from "./types";
 
 /** 5-3 곡 상세. 없으면 404 TRACK_NOT_FOUND */
@@ -51,7 +51,10 @@ export async function getTrackPosts(appleId: string, size = 3): Promise<PostCard
 
 /** 6-1 별점 남기기·바꾸기. score는 1~10 */
 export async function rateTrack(appleId: string, score: number): Promise<{ ratingId: number; score: number }> {
-  if (USE_MOCK) return { ratingId: 1, score };
+  if (USE_MOCK) {
+    mockMyRatings.set(appleId, { id: 1, review: null, isPublic: true, ...mockMyRatings.get(appleId), score });
+    return { ratingId: 1, score };
+  }
   return apiFetch<RateResponse>(`/api/tracks/${appleId}/rating`, {
     method: "PUT",
     body: { score, source: "TRACK_PAGE" },
@@ -60,7 +63,10 @@ export async function rateTrack(appleId: string, score: number): Promise<{ ratin
 
 /** 6-2 별점 삭제 (리뷰·태그도 함께 지워져요) */
 export async function deleteRating(appleId: string) {
-  if (USE_MOCK) return;
+  if (USE_MOCK) {
+    mockMyRatings.delete(appleId);
+    return;
+  }
   await apiFetch<void>(`/api/tracks/${appleId}/rating`, { method: "DELETE" });
 }
 
