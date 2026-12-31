@@ -11,7 +11,7 @@ export default function TrackReviewsPage({ params }: PageProps<"/tracks/[appleId
   return (
     <Suspense fallback={<ReviewListSkeleton />}>
       {params.then(({ appleId }) => (
-        <ReviewListView key={appleId} appleId={appleId} />
+        <ReviewListView key={appleId} target="tracks" appleId={appleId} />
       ))}
     </Suspense>
   );

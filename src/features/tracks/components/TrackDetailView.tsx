@@ -1,13 +1,15 @@
 "use client";
 
-import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { DetailError } from "@/components/ui/DetailError";
+import { getTopReviews } from "@/features/reviews/api";
 import { ReviewModal } from "@/features/reviews/components/ReviewModal";
+import { trackSubject } from "@/features/reviews/subject";
+import { useMyRating } from "@/features/reviews/useMyRating";
 import { useAsync } from "@/hooks/useAsync";
-import { ApiError } from "@/lib/api/client";
-import { deleteRating, getSimilarTracks, getTopReviews, getTrack, getTrackPosts, isInWishlist, rateTrack, setWishlist } from "../api";
-import { myRatingKey, withMyRating } from "../rating";
-import type { MyRating, TrackDetail } from "../types";
+import { getSimilarTracks, getTrack, getTrackPosts, isInWishlist, setWishlist } from "../api";
+import { myRatingKey } from "../rating";
+import type { TrackDetail } from "../types";
 import { PreviewCard } from "./PreviewCard";
 import { RatingPanel } from "./RatingPanel";
 import { ReviewPreview, SimilarTracks } from "./TrackMainSections";
@@ -21,21 +23,33 @@ export function TrackDetailView({ appleId }: { appleId: string }) {
   const detail = useAsync(load);
 
   if (detail.status === "loading") return <TrackDetailSkeleton />;
-  if (detail.status === "error") return <TrackError error={detail.error} />;
+  if (detail.status === "error") {
+    return (
+      <DetailError
+        error={detail.error}
+        notFoundCode="TRACK_NOT_FOUND"
+        notFoundTitle="곡을 찾을 수 없어요"
+        failedTitle="곡 정보를 불러오지 못했어요"
+      />
+    );
+  }
   // 다른 곡으로 옮겨 가거나, 다른 화면에서 평가를 바꾸고 돌아오면 평가 상태를 새로 시작해요
   return <TrackContent key={myRatingKey(appleId, detail.data.myRating)} initial={detail.data} />;
 }
 
 function TrackContent({ initial }: { initial: TrackDetail }) {
   const { appleId } = initial;
-  const [rating, setRating] = useState(initial.rating);
-  const [myRating, setMyRating] = useState<MyRating | null>(initial.myRating);
   const [writing, setWriting] = useState(false);
   const [inWishlist, setInWishlist] = useState(initial.inWishlist);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
 
-  const reviews = useAsync(useCallback(() => getTopReviews(appleId), [appleId]));
+  const reviews = useAsync(useCallback(() => getTopReviews("tracks", appleId), [appleId]));
+  const { rating, myRating, busy, error, changeScore, applyReview } = useMyRating({
+    target: "tracks",
+    appleId,
+    initialRating: initial.rating,
+    initialMyRating: initial.myRating,
+    onReviewsChanged: reviews.reload,
+  });
   const similar = useAsync(useCallback(() => getSimilarTracks(appleId), [appleId]));
   const posts = useAsync(useCallback(() => getTrackPosts(appleId), [appleId]));
 
@@ -52,38 +66,6 @@ function TrackContent({ initial }: { initial: TrackDetail }) {
       ignore = true;
     };
   }, [appleId]);
-
-  // 화면을 먼저 바꾸고, 실패하면 되돌려요
-  const changeScore = async (next: number | null) => {
-    const before = myRating;
-    const beforeRating = rating;
-    setBusy(true);
-    setError(null);
-    // 별점을 지우면 리뷰도 함께 지워져요
-    setMyRating(next === null ? null : { id: 0, review: null, isPublic: true, ...before, score: next });
-    setRating(withMyRating(rating, before, next, next !== null && Boolean(before?.review)));
-    try {
-      if (next === null) {
-        await deleteRating(appleId);
-        if (before?.review) reviews.reload();
-      } else {
-        const { ratingId } = await rateTrack(appleId, next);
-        setMyRating((prev) => prev && { ...prev, id: ratingId });
-      }
-    } catch {
-      setMyRating(before);
-      setRating(beforeRating);
-      setError(next === null ? "별점을 지우지 못했어요." : "별점을 저장하지 못했어요. 다시 눌러 주세요.");
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  const applyReview = (saved: MyRating) => {
-    setRating(withMyRating(rating, myRating, saved.score, Boolean(saved.review)));
-    setMyRating(saved);
-    reviews.reload();
-  };
 
   const toggleWishlist = async () => {
     wishlistTouched.current = true;
@@ -121,12 +103,13 @@ function TrackContent({ initial }: { initial: TrackDetail }) {
         />
         <RatingDistribution rating={rating} />
         <TopTags tags={initial.topTags} />
-        <ListenLinks appleId={appleId} links={initial.available ? initial.links : null} />
+        <ListenLinks trackId={appleId} links={initial.available ? initial.links : null} />
         {posts.status === "success" && <RelatedPosts posts={posts.data} />}
       </aside>
 
       <div className="pt-6 md:col-start-1 md:pr-6">
         <ReviewPreview
+          target="tracks"
           appleId={appleId}
           reviews={reviews.status === "success" ? reviews.data : []}
           total={rating.reviewCount}
@@ -141,26 +124,11 @@ function TrackContent({ initial }: { initial: TrackDetail }) {
 
       <ReviewModal
         open={writing}
-        track={initial}
+        subject={trackSubject(initial)}
         myRating={myRating}
         onClose={() => setWriting(false)}
         onSaved={applyReview}
       />
     </div>
-  );
-}
-
-function TrackError({ error }: { error: unknown }) {
-  const notFound = error instanceof ApiError && error.code === "TRACK_NOT_FOUND";
-  return (
-    <section className="flex min-h-80 flex-col items-center justify-center text-center">
-      <p className="text-xl font-bold">{notFound ? "곡을 찾을 수 없어요" : "곡 정보를 불러오지 못했어요"}</p>
-      <p className="mt-2 text-ink-sub">
-        {notFound ? "주소가 맞는지 확인해 주세요." : "잠시 후 다시 시도해 주세요."}
-      </p>
-      <Link href="/" className="mt-6 inline-flex h-12 items-center rounded-full bg-accent px-6 font-bold text-white">
-        홈으로
-      </Link>
-    </section>
   );
 }

@@ -10,12 +10,14 @@ type TrackRowProps = {
   track: Track;
   rating: RatingSummary | null;
   rank?: number;
+  /** 제목 아래 글자. 없으면 가수 이름 */
+  subtitle?: string;
   /** 별점 아래에 보이는 작은 글자 (평가 수) */
   note?: string;
 };
 
 /** 곡 한 줄 */
-export function TrackRow({ track, rating, rank, note }: TrackRowProps) {
+export function TrackRow({ track, rating, rank, subtitle, note }: TrackRowProps) {
   return (
     <li>
       <Link href={`/tracks/${track.appleId}`} prefetch={false} className="group flex items-center gap-4 py-2">
@@ -30,7 +32,7 @@ export function TrackRow({ track, rating, rank, note }: TrackRowProps) {
         </div>
         <div className="min-w-0 flex-1">
           <p className="truncate text-[15px] font-medium text-ink group-hover:underline">{track.title}</p>
-          <p className="truncate text-[13px] text-muted">{track.artistName}</p>
+          <p className="truncate text-[13px] text-muted">{subtitle ?? track.artistName}</p>
         </div>
         <div className="shrink-0 text-right">
           <RatingBadge rating={rating} className="text-[15px] text-ink" />
@@ -47,7 +49,7 @@ type CoverCardProps = {
   artworkUrl: string | null;
   title: string;
   subtitle: string;
-  rating?: RatingSummary;
+  rating?: RatingSummary | null;
 };
 
 /** 표지 아래에 제목이 있는 카드 (앨범) */

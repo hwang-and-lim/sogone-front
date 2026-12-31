@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Artwork } from "@/components/ui/Artwork";
+import type { RatingTarget } from "@/features/reviews/api";
 import { ReviewRow } from "@/features/reviews/components/ReviewRow";
 import type { ReviewItem, SimilarTrack } from "../types";
 
@@ -16,19 +17,21 @@ function SectionTitle({ children, more }: { children: React.ReactNode; more?: st
   );
 }
 
+type ReviewPreviewProps = { target: RatingTarget; appleId: string; reviews: ReviewItem[]; total: number };
+
 /** 인기 리뷰 미리보기 */
-export function ReviewPreview({ appleId, reviews, total }: { appleId: string; reviews: ReviewItem[]; total: number }) {
+export function ReviewPreview({ target, appleId, reviews, total }: ReviewPreviewProps) {
   return (
     <section>
-      <SectionTitle more={total > reviews.length ? `/tracks/${appleId}/reviews` : undefined}>
-        리뷰 {total.toLocaleString("ko-KR")}
+      <SectionTitle more={total > reviews.length ? `/${target}/${appleId}/reviews` : undefined}>
+        {target === "albums" && "앨범 "}리뷰 {total.toLocaleString("ko-KR")}
       </SectionTitle>
       {reviews.length === 0 ? (
         <p className="mt-2 text-sm text-muted">아직 리뷰가 없어요. 첫 리뷰를 남겨 보세요.</p>
       ) : (
         <ul className="mt-2 divide-y divide-line">
           {reviews.map((review) => (
-            <ReviewRow key={review.ratingId} review={review} />
+            <ReviewRow key={review.ratingId} target={target} review={review} />
           ))}
         </ul>
       )}

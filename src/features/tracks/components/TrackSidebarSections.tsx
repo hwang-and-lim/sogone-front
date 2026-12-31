@@ -70,8 +70,8 @@ const SERVICES: { key: keyof StreamingLinks; service: ListenService; label: stri
   { key: "spotify", service: "SPOTIFY", label: "스포티파이", icon: "/services/spotify.svg", className: "bg-[#121212] text-white" },
 ];
 
-/** 다른 앱에서 듣기. 서버가 만든 링크를 그대로 써요 */
-export function ListenLinks({ appleId, links }: { appleId: string; links: StreamingLinks | null }) {
+/** 다른 앱에서 듣기. 서버가 만든 링크를 그대로 써요. 듣기 기록은 곡에만 남길 수 있어서, 앨범이면 trackId를 비워요 */
+export function ListenLinks({ trackId, links }: { trackId?: string; links: StreamingLinks | null }) {
   return (
     <section>
       <SideHeading>다른 앱에서 듣기</SideHeading>
@@ -84,7 +84,9 @@ export function ListenLinks({ appleId, links }: { appleId: string; links: Stream
                   href={links[key]}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={() => reportListen({ appleId, eventType: "OUTBOUND_CLICK", service, screen: "TRACK" })}
+                  onClick={() => {
+                    if (trackId) reportListen({ appleId: trackId, eventType: "OUTBOUND_CLICK", service, screen: "TRACK" });
+                  }}
                   className={`tap-target flex h-11 items-center gap-2 rounded-full px-2 text-sm font-bold whitespace-nowrap transition hover:scale-[1.02] min-[360px]:px-4 ${className}`}
                 >
                   <Image src={icon} alt="" width={22} height={22} unoptimized className="size-[22px] shrink-0" />
