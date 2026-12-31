@@ -7,13 +7,12 @@ import { USE_MOCK } from "@/lib/api/client";
 import { socialLogin } from "../api";
 import { authErrorMessage } from "../errors";
 import { isSocialConfigured, signInWithApple, startGoogleLogin, startKakaoLogin, type SocialProvider } from "../social";
-import { CoverArt } from "./CoverArt";
 import { EmailAuthModal, type EmailAuthMode } from "./EmailAuthModal";
 
 const PROVIDER_NAMES: Record<SocialProvider, string> = { kakao: "카카오", google: "Google", apple: "Apple" };
 
-/** 로그인 첫 화면 (디자인: w-01-login) */
-export function LoginView() {
+/** 로그인 첫 화면 (디자인: w-01-login). cover: 서버에서 그린 앨범 표지 */
+export function LoginView({ cover }: { cover: React.ReactNode }) {
   const [mode, setMode] = useState<EmailAuthMode | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [pending, setPending] = useState<SocialProvider | null>(null);
@@ -49,7 +48,7 @@ export function LoginView() {
 
   return (
     <div className="mx-auto flex max-w-[400px] flex-col items-center text-center">
-      <CoverArt />
+      {cover}
 
       <h1 className="mt-6 text-[30px] font-extrabold tracking-tight">소곤</h1>
       <p className="mt-2 text-base text-ink-sub">들어본 곡에 별점을 남기면 다음에 들을 곡을 골라 드려요</p>

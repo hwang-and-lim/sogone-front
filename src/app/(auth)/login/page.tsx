@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { LoginBackdrop } from "@/components/layout/GlassBackdrop";
+import { CoverArt } from "@/features/auth/components/CoverArt";
 import { LoginView } from "@/features/auth/components/LoginView";
 
 export const metadata: Metadata = {
@@ -10,7 +11,7 @@ export default function LoginPage() {
   return (
     <>
       <LoginBackdrop />
-      <LoginView />
+      <LoginView cover={<CoverArt />} />
     </>
   );
 }
