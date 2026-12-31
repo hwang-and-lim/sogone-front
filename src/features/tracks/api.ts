@@ -10,7 +10,7 @@ export async function getTrack(appleId: string): Promise<TrackDetail> {
   return normalizeTrack(await apiFetch<RawTrackDetail>(`/api/tracks/${appleId}`));
 }
 
-/** 서버 응답. 가수 이름은 artistDisplayName이고, 많이 붙은 태그·들어볼래요 여부는 아직 오지 않아요 */
+/** 서버 응답. 가수 이름은 artistDisplayName이고, 들어볼래요 여부는 아직 오지 않아요 */
 type RawTrackDetail = Omit<TrackDetail, "artistName" | "artists" | "topTags" | "inWishlist" | "myRating"> & {
   myRating: Omit<MyRating, "tags"> | null;
   /** 이 곡에 내가 단 태그 */

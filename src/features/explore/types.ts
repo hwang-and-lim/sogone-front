@@ -45,4 +45,7 @@ export type GenreDetail = GenreSummary & {
 };
 
 export type GenreTrackSort = "POPULAR" | "TOP_RATED" | "LATEST";
+/** 7-3 태그의 곡. tagCount는 이 태그를 단 사람 수 */
+export type TagTrack = { track: Track; rating: RatingSummary; tagCount: number };
+
 export type GenreTrack = { track: Track; rating: RatingSummary };

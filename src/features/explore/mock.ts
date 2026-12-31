@@ -1,16 +1,6 @@
 import { mockArtistTracks, mockGenres, mockSearchArtists } from "@/features/onboarding/mock";
 import type { GenreSummary, Page } from "@/lib/api/types";
-import type {
-  AlbumItem,
-  GenreDetail,
-  GenreTrack,
-  NewReleases,
-  SearchAll,
-  SearchItems,
-  SearchPage,
-  TrackItem,
-  WeeklyChart,
-} from "./types";
+import type { AlbumItem, GenreDetail, GenreTrack, NewReleases, SearchAll, SearchItems, SearchPage, TrackItem, WeeklyChart, TagTrack } from "./types";
 
 const NAMES = ["무드살롱", "온정원", "모래사장밴드", "하린", "해원", "윤가을"];
 const TRACKS = mockArtistTracks(NAMES);
@@ -91,4 +81,9 @@ export function mockGenreTracks(slug: string, page: number): Page<GenreTrack> {
     rating: rating(index),
   }));
   return paged(tracks, page);
+}
+
+export function mockTagTracks(page: number): Page<TagTrack> {
+  const { content, ...rest } = mockGenreTracks("tag", page);
+  return { ...rest, content: content.map((item, index) => ({ ...item, tagCount: Math.max(1, 14 - index) })) };
 }
