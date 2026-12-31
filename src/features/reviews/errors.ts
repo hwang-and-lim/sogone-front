@@ -8,6 +8,7 @@ const MESSAGES: Record<string, string> = {
   USER_RESTRICTED: "이용이 제한되어 지금은 리뷰를 쓸 수 없어요.",
   TOO_MANY_REQUESTS: "요청이 너무 많아요. 잠시 후 다시 시도해 주세요.",
   TRACK_NOT_FOUND: "곡을 찾을 수 없어요.",
+  ALBUM_NOT_FOUND: "앨범을 찾을 수 없어요.",
 };
 
 export function reviewErrorMessage(error: unknown) {

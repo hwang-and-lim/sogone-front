@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/Button";
+import { Spinner } from "@/components/ui/Spinner";
 import { Checkbox } from "@/components/ui/Checkbox";
 import { TextField } from "@/components/ui/TextField";
 import { ApiError } from "@/lib/api/client";
@@ -111,7 +112,7 @@ export function EmailSignupForm({ onSuccess, onSwitch }: EmailSignupFormProps) {
         hint={emailStep === "verified" ? "인증을 마쳤어요" : undefined}
         trailing={
           emailStep !== "verified" && (
-            <InlineAction disabled={!emailValid || busy === "send"} onClick={sendCode}>
+            <InlineAction disabled={!emailValid} loading={busy === "send"} onClick={sendCode}>
               {emailStep === "sent" ? "다시 보내기" : "인증하기"}
             </InlineAction>
           )
@@ -129,7 +130,7 @@ export function EmailSignupForm({ onSuccess, onSwitch }: EmailSignupFormProps) {
           hint="10분 안에 입력해 주세요"
           error={errors.code}
           trailing={
-            <InlineAction disabled={code.trim().length === 0 || busy === "verify"} onClick={verifyCode}>
+            <InlineAction disabled={code.trim().length === 0} loading={busy === "verify"} onClick={verifyCode}>
               확인
             </InlineAction>
           }
@@ -187,7 +188,7 @@ export function EmailSignupForm({ onSuccess, onSwitch }: EmailSignupFormProps) {
         </p>
       )}
 
-      <Button type="submit" disabled={!canSubmit || busy === "submit"}>
+      <Button type="submit" disabled={!canSubmit} loading={busy === "submit"}>
         {busy === "submit" ? "가입하는 중…" : "가입하기"}
       </Button>
       <SwitchLink question="이미 계정이 있나요?" action="로그인" onClick={onSwitch} />
@@ -197,20 +198,24 @@ export function EmailSignupForm({ onSuccess, onSwitch }: EmailSignupFormProps) {
 
 function InlineAction({
   disabled,
+  loading,
   onClick,
   children,
 }: {
   disabled: boolean;
+  loading: boolean;
   onClick: () => void;
   children: React.ReactNode;
 }) {
   return (
     <button
       type="button"
-      disabled={disabled}
+      disabled={disabled || loading}
+      aria-busy={loading || undefined}
       onClick={onClick}
-      className="tap-target -mr-2 h-8 shrink-0 rounded-full bg-ink px-4 text-xs font-bold text-white transition hover:bg-ink/85 disabled:bg-ink/25"
+      className="tap-target -mr-2 inline-flex h-8 items-center gap-2 shrink-0 rounded-full bg-ink px-4 text-xs font-bold text-white transition hover:bg-ink/85 disabled:bg-ink/25"
     >
+      {loading && <Spinner className="size-3" />}
       {children}
     </button>
   );

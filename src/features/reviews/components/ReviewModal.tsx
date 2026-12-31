@@ -5,11 +5,11 @@ import { Artwork } from "@/components/ui/Artwork";
 import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
 import { StarRatingInput } from "@/components/ui/StarRatingInput";
-import { rateTrack } from "@/features/tracks/api";
-import { myRatingKey, scoreLabel } from "@/features/tracks/rating";
-import type { MyRating, TrackDetail } from "@/features/tracks/types";
-import { deleteReview, saveReview, saveTags } from "../api";
+import { hasReview, myRatingKey, scoreLabel } from "@/features/tracks/rating";
+import type { MyRating } from "@/features/tracks/types";
+import { deleteReview, rate, saveReview, saveTags } from "../api";
 import { reviewErrorMessage } from "../errors";
+import type { ReviewSubject } from "../subject";
 import { MAX_TAGS } from "../tags";
 import { TagPicker } from "./TagPicker";
 
@@ -17,7 +17,7 @@ const MAX_REVIEW_LENGTH = 1000;
 
 type ReviewModalProps = {
   open: boolean;
-  track: Pick<TrackDetail, "appleId" | "title" | "artistName" | "album">;
+  subject: ReviewSubject;
   myRating: MyRating | null;
   onClose: () => void;
   /** 저장한 뒤의 내 평가를 넘겨줘요 */
@@ -25,19 +25,19 @@ type ReviewModalProps = {
 };
 
 /** 리뷰 쓰기·고치기 모달 (디자인: w-13-write-review) */
-export function ReviewModal({ open, track, myRating, onClose, onSaved }: ReviewModalProps) {
+export function ReviewModal({ open, subject, myRating, onClose, onSaved }: ReviewModalProps) {
   // 처음 열 때 만들고, 닫아도 그대로 둬서 쓰던 내용이 사라지지 않아요. "취소"를 누르면 새로 시작해요
   const [opened, setOpened] = useState(open);
   const [draft, setDraft] = useState(0);
   if (open && !opened) setOpened(true);
 
   return (
-    <Modal open={open} title={myRating?.review ? "리뷰 고치기" : "리뷰 쓰기"} onClose={onClose} wide>
+    <Modal open={open} title={hasReview(myRating) ? "리뷰 고치기" : "리뷰 쓰기"} onClose={onClose} wide>
       {opened && (
         <ReviewForm
           // 저장된 평가가 바뀌면 입력칸을 새 내용으로 다시 채워요
-          key={`${draft}:${myRatingKey(track.appleId, myRating)}`}
-          track={track}
+          key={`${draft}:${myRatingKey(subject.appleId, myRating)}`}
+          subject={subject}
           myRating={myRating}
           onCancel={() => {
             setDraft((prev) => prev + 1);
@@ -54,19 +54,22 @@ export function ReviewModal({ open, track, myRating, onClose, onSaved }: ReviewM
   );
 }
 
-type ReviewFormProps = Pick<ReviewModalProps, "track" | "myRating" | "onSaved"> & { onCancel: () => void };
+type ReviewFormProps = Pick<ReviewModalProps, "subject" | "myRating" | "onSaved"> & { onCancel: () => void };
 
-function ReviewForm({ track, myRating, onSaved, onCancel }: ReviewFormProps) {
-  const { appleId } = track;
+function ReviewForm({ subject, myRating, onSaved, onCancel }: ReviewFormProps) {
+  const { target, appleId, title, artistName, cover } = subject;
+  const isAlbum = target === "albums";
   const [score, setScore] = useState<number | null>(myRating?.score ?? null);
   const [review, setReview] = useState(myRating?.review ?? "");
   const [isPrivate, setIsPrivate] = useState(myRating ? !myRating.isPublic : false);
-  const [tags, setTags] = useState<string[]>([]);
+  const [tags, setTags] = useState<string[]>(myRating?.tags ?? []);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const text = review.trim();
-  const hadReview = Boolean(myRating?.review);
+  const hadText = Boolean(myRating?.review);
+  const hadReview = hasReview(myRating);
+  const savedTags = myRating?.tags ?? [];
   const canSave = score !== null && (text !== "" || tags.length > 0 || hadReview);
 
   const save = async () => {
@@ -76,12 +79,13 @@ function ReviewForm({ track, myRating, onSaved, onCancel }: ReviewFormProps) {
     try {
       // 리뷰와 태그는 별점이 있어야 저장돼요. 중간에 실패하면 다시 눌러도 같은 결과가 돼요
       let ratingId = myRating?.id;
-      if (ratingId === undefined || score !== myRating?.score) ratingId = (await rateTrack(appleId, score)).ratingId;
-      if (text) await saveReview(appleId, text, !isPrivate);
-      else if (hadReview) await deleteReview(appleId);
-      // 태그 저장은 전체를 바꾸는 API라, 새로 고르지 않았으면 전에 단 태그를 그대로 둬요
-      if (tags.length > 0) await saveTags(appleId, tags);
-      onSaved({ id: ratingId, score, review: text || null, isPublic: text ? !isPrivate : true });
+      if (ratingId === undefined || score !== myRating?.score) ratingId = (await rate(target, appleId, score)).ratingId;
+      if (text) await saveReview(target, appleId, text, !isPrivate);
+      else if (hadText) await deleteReview(target, appleId);
+      // 글이 없으면 공개 여부도 태그와 함께 저장해요
+      const tagsChanged = tags.length !== savedTags.length || tags.some((tag) => !savedTags.includes(tag));
+      if (tagsChanged || (!text && tags.length > 0)) await saveTags(appleId, tags, !isPrivate);
+      onSaved({ id: ratingId, score, review: text || null, isPublic: !isPrivate, tags });
     } catch (cause) {
       setError(reviewErrorMessage(cause));
       setSaving(false);
@@ -93,11 +97,11 @@ function ReviewForm({ track, myRating, onSaved, onCancel }: ReviewFormProps) {
     <>
       <div className="flex items-center gap-4">
         <div className="w-[72px] shrink-0">
-          <Artwork seed={track.album.appleId} artworkUrl={track.album.artworkUrl} alt="" size={144} sizes="72px" vinyl />
+          <Artwork seed={cover.seed} artworkUrl={cover.artworkUrl} alt="" size={144} sizes="72px" vinyl />
         </div>
         <div className="min-w-0">
-          <p className="truncate text-lg font-bold">{track.title}</p>
-          <p className="truncate text-sm text-ink-sub">{track.artistName}</p>
+          <p className="truncate text-lg font-bold">{title}</p>
+          <p className="truncate text-sm text-ink-sub">{artistName}</p>
         </div>
       </div>
 
@@ -124,30 +128,30 @@ function ReviewForm({ track, myRating, onSaved, onCancel }: ReviewFormProps) {
           onChange={(event) => setReview(event.target.value)}
           maxLength={MAX_REVIEW_LENGTH}
           rows={4}
-          placeholder="이 곡을 어떻게 들었나요?"
+          placeholder={isAlbum ? "이 앨범을 어떻게 들었나요?" : "이 곡을 어떻게 들었나요?"}
           aria-describedby="review-hint"
           className="glass w-full resize-y rounded-[14px] p-4 text-base leading-relaxed outline-none placeholder:text-muted focus:outline-2 focus:outline-accent/50"
         />
         <div className="flex justify-between gap-2 text-[13px] text-muted">
-          <p id="review-hint">{hadReview && !text ? "비운 채로 저장하면 리뷰가 지워져요. 별점은 남아요." : ""}</p>
+          <p id="review-hint">{hadReview && !text && tags.length === 0 ? "비운 채로 저장하면 리뷰가 지워져요. 별점은 남아요." : ""}</p>
           <p className="shrink-0">
             {review.length.toLocaleString("ko-KR")} / {MAX_REVIEW_LENGTH.toLocaleString("ko-KR")}
           </p>
         </div>
       </div>
 
-      <div className="flex flex-col gap-2">
-        <div className="flex flex-wrap items-baseline gap-x-2">
-          <h2 id="review-tags" className="text-[15px] font-bold">
-            어떤 분위기였나요?
-          </h2>
-          <p className="text-[13px] text-muted">추천에 반영돼요. {MAX_TAGS}개까지 고를 수 있어요.</p>
+      {/* 태그는 곡에만 달 수 있어요 */}
+      {!isAlbum && (
+        <div className="flex flex-col gap-2">
+          <div className="flex flex-wrap items-baseline gap-x-2">
+            <h2 id="review-tags" className="text-[15px] font-bold">
+              어떤 분위기였나요?
+            </h2>
+            <p className="text-[13px] text-muted">리뷰에 보이고 추천에 반영돼요. {MAX_TAGS}개까지 고를 수 있어요.</p>
+          </div>
+          <TagPicker appleId={appleId} selected={tags} onChange={setTags} />
         </div>
-        <TagPicker appleId={appleId} selected={tags} onChange={setTags} />
-        {myRating && (
-          <p className="text-[13px] text-muted">이 곡에 전에 단 태그가 있으면, 새로 고른 태그로 모두 바뀌어요.</p>
-        )}
-      </div>
+      )}
 
       <label className="flex min-h-12 cursor-pointer items-center justify-between gap-4 border-t border-line pt-6">
         <span>
@@ -177,7 +181,7 @@ function ReviewForm({ track, myRating, onSaved, onCancel }: ReviewFormProps) {
         <Button variant="glass" onClick={onCancel} disabled={saving}>
           취소
         </Button>
-        <Button onClick={save} disabled={!canSave || saving}>
+        <Button onClick={save} disabled={!canSave} loading={saving}>
           {saving ? "저장하는 중" : hadReview ? "저장하기" : "등록하기"}
         </Button>
       </div>

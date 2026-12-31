@@ -51,7 +51,7 @@ export function OnboardingFlow() {
   };
   const goBack = () => window.history.back();
 
-  if (genres.status === "loading") return <p className="py-6 text-center text-sm text-muted">불러오는 중…</p>;
+  if (genres.status === "loading") return <GenreStep genres={null} selected={[]} onToggle={() => {}} onNext={() => {}} />;
   if (genres.status === "error")
     return <p className="py-6 text-center text-sm text-accent-strong">장르를 불러오지 못했어요. 새로고침해 주세요.</p>;
 

@@ -5,24 +5,28 @@ import { useCallback, useState } from "react";
 import { Artwork } from "@/components/ui/Artwork";
 import { Button } from "@/components/ui/Button";
 import { PencilIcon } from "@/components/ui/icons";
-import { getTrack } from "@/features/tracks/api";
+import { hasReview } from "@/features/tracks/rating";
 import type { ReviewItem } from "@/features/tracks/types";
+import { SkeletonBox, SkeletonGroup } from "@/components/ui/Skeleton";
 import { useAsync } from "@/hooks/useAsync";
 import type { Page } from "@/lib/api/types";
-import { getReviews, type ReviewSort } from "../api";
+import { getReviews, type RatingTarget, type ReviewSort } from "../api";
+import { getReviewSubject } from "../subject";
 import { ReviewModal } from "./ReviewModal";
 import { ReviewRow } from "./ReviewRow";
+import { ReviewRowsSkeleton } from "./ReviewRowsSkeleton";
 
 const SORTS: { value: ReviewSort; label: string }[] = [
   { value: "POPULAR", label: "인기순" },
   { value: "LATEST", label: "최신순" },
 ];
 
-/** 곡의 리뷰 전체 목록 */
-export function ReviewListView({ appleId }: { appleId: string }) {
+/** 곡·앨범의 리뷰 전체 목록 */
+export function ReviewListView({ target, appleId }: { target: RatingTarget; appleId: string }) {
   const [sort, setSort] = useState<ReviewSort>("POPULAR");
-  const track = useAsync(useCallback(() => getTrack(appleId), [appleId]));
-  const detail = track.status === "success" ? track.data : null;
+  const detail = useAsync(useCallback(() => getReviewSubject(target, appleId), [target, appleId]));
+  const subject = detail.data?.subject;
+  const myRating = detail.data?.myRating ?? null;
   const [writing, setWriting] = useState(false);
   // 리뷰를 저장하면 목록을 처음부터 다시 불러와요
   const [version, setVersion] = useState(0);
@@ -32,25 +36,35 @@ export function ReviewListView({ appleId }: { appleId: string }) {
       <h1 className="text-2xl font-extrabold sm:text-[32px]">리뷰</h1>
 
       <div className="flex flex-wrap items-center gap-x-4 gap-y-6">
-        <Link href={`/tracks/${appleId}`} className="group flex min-w-0 flex-1 basis-60 items-center gap-4">
-          <div className="w-[72px] shrink-0">
-            <Artwork
-              seed={detail?.album.appleId ?? appleId}
-              artworkUrl={detail?.album.artworkUrl ?? null}
-              alt=""
-              size={144}
-              sizes="72px"
-              vinyl
-            />
-          </div>
-          <span className="min-w-0">
-            <span className="block truncate text-lg font-bold group-hover:underline">{detail?.title ?? "곡으로 돌아가기"}</span>
-            <span className="block truncate text-sm text-ink-sub">{detail?.artistName}</span>
-          </span>
-        </Link>
-        <Button onClick={() => setWriting(true)} disabled={!detail} className="font-semibold">
+        {detail.status === "loading" ? (
+          <SkeletonGroup label="정보를 불러오는 중" className="flex min-w-0 flex-1 basis-60 items-center gap-4">
+            <SkeletonBox className="size-[62px] shrink-0 rounded-[2px]" />
+            <div className="flex flex-col gap-2">
+              <SkeletonBox className="h-5 w-32 rounded" />
+              <SkeletonBox className="h-4 w-20 rounded" />
+            </div>
+          </SkeletonGroup>
+        ) : (
+          <Link href={`/${target}/${appleId}`} className="group flex min-w-0 flex-1 basis-60 items-center gap-4">
+            <div className="w-[72px] shrink-0">
+              <Artwork
+                seed={subject?.cover.seed ?? appleId}
+                artworkUrl={subject?.cover.artworkUrl ?? null}
+                alt=""
+                size={144}
+                sizes="72px"
+                vinyl
+              />
+            </div>
+            <span className="min-w-0">
+              <span className="block truncate text-lg font-bold group-hover:underline">{subject?.title ?? (target === "albums" ? "앨범으로 돌아가기" : "곡으로 돌아가기")}</span>
+              <span className="block truncate text-sm text-ink-sub">{subject?.artistName}</span>
+            </span>
+          </Link>
+        )}
+        <Button onClick={() => setWriting(true)} disabled={!subject} className="font-semibold">
           <PencilIcon className="size-[18px]" />
-          {detail?.myRating?.review ? "리뷰 고치기" : "리뷰 남기기"}
+          {hasReview(myRating) ? "리뷰 고치기" : "리뷰 남기기"}
         </Button>
       </div>
 
@@ -70,17 +84,17 @@ export function ReviewListView({ appleId }: { appleId: string }) {
             </button>
           ))}
         </div>
-        <ReviewPages key={`${sort}:${version}`} appleId={appleId} sort={sort} />
+        <ReviewPages key={`${sort}:${version}`} target={target} appleId={appleId} sort={sort} />
       </div>
 
-      {detail && (
+      {subject && (
         <ReviewModal
           open={writing}
-          track={detail}
-          myRating={detail.myRating}
+          subject={subject}
+          myRating={myRating}
           onClose={() => setWriting(false)}
           onSaved={() => {
-            track.reload();
+            detail.reload();
             setVersion((prev) => prev + 1);
           }}
         />
@@ -90,8 +104,8 @@ export function ReviewListView({ appleId }: { appleId: string }) {
 }
 
 /** 첫 페이지를 불러오고, "더 보기"를 누를 때마다 다음 페이지를 붙여요 */
-function ReviewPages({ appleId, sort }: { appleId: string; sort: ReviewSort }) {
-  const first = useAsync(useCallback(() => getReviews(appleId, sort, 0), [appleId, sort]));
+function ReviewPages({ target, appleId, sort }: { target: RatingTarget; appleId: string; sort: ReviewSort }) {
+  const first = useAsync(useCallback(() => getReviews(target, appleId, sort, 0), [target, appleId, sort]));
   const [more, setMore] = useState<Page<ReviewItem>[]>([]);
   const [loading, setLoading] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -110,7 +124,7 @@ function ReviewPages({ appleId, sort }: { appleId: string; sort: ReviewSort }) {
     setLoading(true);
     setFailed(false);
     try {
-      const next = await getReviews(appleId, sort, last.page + 1);
+      const next = await getReviews(target, appleId, sort, last.page + 1);
       setMore((prev) => [...prev, next]);
     } catch {
       setFailed(true);
@@ -128,7 +142,7 @@ function ReviewPages({ appleId, sort }: { appleId: string; sort: ReviewSort }) {
       <p className="pt-2 text-[13px] text-muted">전체 {first.data.totalElements.toLocaleString("ko-KR")}개</p>
       <ul className="divide-y divide-line">
         {reviews.map((review) => (
-          <ReviewRow key={review.ratingId} review={review} showDate />
+          <ReviewRow key={review.ratingId} target={target} review={review} showDate />
         ))}
       </ul>
       {failed && (
@@ -137,21 +151,11 @@ function ReviewPages({ appleId, sort }: { appleId: string; sort: ReviewSort }) {
         </p>
       )}
       {last.hasNext && (
-        <Button variant="glass" onClick={loadMore} disabled={loading} className="mt-2 self-center">
+        <Button variant="glass" onClick={loadMore} loading={loading} className="mt-2 self-center">
           {loading ? "불러오는 중" : "더 보기"}
         </Button>
       )}
     </>
-  );
-}
-
-function ReviewRowsSkeleton() {
-  return (
-    <div role="status" aria-label="리뷰를 불러오는 중" className="flex animate-pulse flex-col gap-4 pt-4">
-      {[0, 1, 2].map((row) => (
-        <div key={row} className="h-24 rounded-[14px] bg-ink/10" />
-      ))}
-    </div>
   );
 }
 

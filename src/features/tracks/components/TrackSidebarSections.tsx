@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Artwork } from "@/components/ui/Artwork";
 import { ExternalIcon, HeartIcon } from "@/components/ui/icons";
+import { RowsSkeleton } from "@/features/explore/components/items";
 import { reportListen, type ListenService } from "@/lib/api/events";
 import type { PostCard, RatingDetail, StreamingLinks, TrackDetail } from "../types";
 import { toFiveStars } from "../rating";
@@ -70,8 +71,8 @@ const SERVICES: { key: keyof StreamingLinks; service: ListenService; label: stri
   { key: "spotify", service: "SPOTIFY", label: "스포티파이", icon: "/services/spotify.svg", className: "bg-[#121212] text-white" },
 ];
 
-/** 다른 앱에서 듣기. 서버가 만든 링크를 그대로 써요 */
-export function ListenLinks({ appleId, links }: { appleId: string; links: StreamingLinks | null }) {
+/** 다른 앱에서 듣기. 서버가 만든 링크를 그대로 써요. 듣기 기록은 곡에만 남길 수 있어서, 앨범이면 trackId를 비워요 */
+export function ListenLinks({ trackId, links }: { trackId?: string; links: StreamingLinks | null }) {
   return (
     <section>
       <SideHeading>다른 앱에서 듣기</SideHeading>
@@ -84,7 +85,9 @@ export function ListenLinks({ appleId, links }: { appleId: string; links: Stream
                   href={links[key]}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={() => reportListen({ appleId, eventType: "OUTBOUND_CLICK", service, screen: "TRACK" })}
+                  onClick={() => {
+                    if (trackId) reportListen({ appleId: trackId, eventType: "OUTBOUND_CLICK", service, screen: "TRACK" });
+                  }}
                   className={`tap-target flex h-11 items-center gap-2 rounded-full px-2 text-sm font-bold whitespace-nowrap transition hover:scale-[1.02] min-[360px]:px-4 ${className}`}
                 >
                   <Image src={icon} alt="" width={22} height={22} unoptimized className="size-[22px] shrink-0" />
@@ -102,14 +105,15 @@ export function ListenLinks({ appleId, links }: { appleId: string; links: Stream
   );
 }
 
-/** 이 곡이 추천된 글 */
-export function RelatedPosts({ posts }: { posts: PostCard[] }) {
-  if (posts.length === 0) return null;
+/** 이 곡이 추천된 글. posts가 null이면 불러오는 중이에요 */
+export function RelatedPosts({ posts }: { posts: PostCard[] | null }) {
+  if (posts?.length === 0) return null;
   return (
     <section>
       <SideHeading>이 곡이 추천된 글</SideHeading>
+      {!posts && <RowsSkeleton label="추천된 글을 불러오는 중" rows={2} />}
       <ul>
-        {posts.map((post) => {
+        {posts?.map((post) => {
           const first = post.attachments[0];
           const art = first?.kind === "TRACK" ? first.track : first?.album;
           return (

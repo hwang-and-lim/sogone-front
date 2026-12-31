@@ -4,11 +4,14 @@ import { useCallback, useState } from "react";
 import { ArtistAvatar } from "@/components/ui/ArtistAvatar";
 import { Button } from "@/components/ui/Button";
 import { SearchField } from "@/components/ui/SearchField";
+import { SkeletonBox, SkeletonGroup } from "@/components/ui/Skeleton";
 import { useAsync } from "@/hooks/useAsync";
 import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 import { getOnboardingArtists, searchArtists } from "../api";
 import type { Artist, Genre } from "../types";
 import { CheckBadge, StepFooter, StepHeader } from "./parts";
+
+const ARTIST_GRID = "grid grid-cols-3 gap-x-4 gap-y-6 sm:grid-cols-5 md:grid-cols-7";
 
 type ArtistStepProps = {
   genres: Genre[];
@@ -50,7 +53,16 @@ export function ArtistStep({ genres, selected, onToggle, onNext, onBack }: Artis
       </div>
 
       <div className="mt-6 min-h-[264px]">
-        {list.status === "loading" && <p className="py-6 text-center text-sm text-muted">불러오는 중…</p>}
+        {list.status === "loading" && (
+          <SkeletonGroup label="아티스트를 불러오는 중" className={ARTIST_GRID}>
+            {Array.from({ length: 14 }, (_, index) => (
+              <div key={index} className="flex flex-col items-center gap-2">
+                <SkeletonBox className="aspect-square w-full rounded-full" />
+                <SkeletonBox className="h-4 w-2/3 rounded" />
+              </div>
+            ))}
+          </SkeletonGroup>
+        )}
         {list.status === "error" && (
           <p className="py-6 text-center text-sm text-accent-strong">아티스트를 불러오지 못했어요.</p>
         )}
@@ -60,7 +72,7 @@ export function ArtistStep({ genres, selected, onToggle, onNext, onBack }: Artis
           </p>
         )}
         {list.status === "success" && (
-          <ul className="grid grid-cols-3 gap-x-4 gap-y-6 sm:grid-cols-5 md:grid-cols-7">
+          <ul className={ARTIST_GRID}>
             {artists.map((artist) => {
               const on = selected.some((a) => a.appleId === artist.appleId);
               return (

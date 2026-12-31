@@ -11,7 +11,14 @@ export type RatingDetail = {
   reviewCount: number;
 };
 
-export type MyRating = { id: number; score: number; review: string | null; isPublic: boolean };
+export type MyRating = {
+  id: number;
+  score: number;
+  review: string | null;
+  isPublic: boolean;
+  /** 이 곡에 내가 단 태그 이름. 앨범이면 항상 비어 있어요 */
+  tags: string[];
+};
 
 export type StreamingLinks = {
   youtubeMusic: string | null;
@@ -54,7 +61,9 @@ export type ReviewItem = {
   ratingId: number;
   user: UserSummary;
   score: number;
-  review: string;
+  /** 글 없이 태그만 달았으면 null */
+  review: string | null;
+  tags: TagSummary[];
   likeCount: number;
   likedByMe: boolean;
   updatedAt: string;

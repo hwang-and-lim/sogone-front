@@ -5,11 +5,13 @@ import { useState } from "react";
 import { HeartIcon, StarIcon } from "@/components/ui/icons";
 import { scoreLabel } from "@/features/tracks/rating";
 import type { ReviewItem } from "@/features/tracks/types";
-import { setReviewLike } from "../api";
+import { setReviewLike, type RatingTarget } from "../api";
 import { likeErrorMessage } from "../errors";
 
-/** 리뷰 한 개 (곡 상세 미리보기와 전체 목록에서 같이 써요) */
-export function ReviewRow({ review, showDate = false }: { review: ReviewItem; showDate?: boolean }) {
+type ReviewRowProps = { target: RatingTarget; review: ReviewItem; showDate?: boolean };
+
+/** 리뷰 한 개 (상세 화면 미리보기와 전체 목록에서 같이 써요) */
+export function ReviewRow({ target, review, showDate = false }: ReviewRowProps) {
   return (
     <li className="py-4 last:pb-0">
       <div className="flex items-center gap-2">
@@ -34,14 +36,25 @@ export function ReviewRow({ review, showDate = false }: { review: ReviewItem; sh
           {scoreLabel(review.score)}
         </span>
       </div>
-      <p className="mt-2 text-base leading-relaxed break-words whitespace-pre-line">{review.review}</p>
+      {review.review && (
+        <p className="mt-2 text-base leading-relaxed break-words whitespace-pre-line">{review.review}</p>
+      )}
+      {review.tags.length > 0 && (
+        <ul aria-label="태그" className="mt-2 flex flex-wrap gap-2">
+          {review.tags.map((tag) => (
+            <li key={tag.id} className="glass rounded-full px-4 py-2 text-[13px] font-semibold break-all">
+              #{tag.name}
+            </li>
+          ))}
+        </ul>
+      )}
       {/* 서버에서 새 값이 오면 눌러 둔 상태 대신 그 값을 보여 줘요 */}
-      <LikeButton key={`${review.likedByMe}:${review.likeCount}`} review={review} />
+      <LikeButton key={`${review.likedByMe}:${review.likeCount}`} target={target} review={review} />
     </li>
   );
 }
 
-function LikeButton({ review }: { review: ReviewItem }) {
+function LikeButton({ target, review }: { target: RatingTarget; review: ReviewItem }) {
   const [like, setLike] = useState({ liked: review.likedByMe, count: review.likeCount });
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -54,7 +67,7 @@ function LikeButton({ review }: { review: ReviewItem }) {
     setError(null);
     setLike({ liked, count: Math.max(0, before.count + (liked ? 1 : -1)) });
     try {
-      const result = await setReviewLike(review.ratingId, liked);
+      const result = await setReviewLike(target, review.ratingId, liked);
       setLike({ liked: result.liked, count: result.likeCount });
     } catch (cause) {
       setLike(before);

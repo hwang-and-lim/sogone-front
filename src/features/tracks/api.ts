@@ -1,7 +1,7 @@
 import { apiFetch, USE_MOCK } from "@/lib/api/client";
-import type { Page, Track } from "@/lib/api/types";
-import { mockMyRatings, mockPosts, mockReviews, mockSimilar, mockTrackDetail } from "./mock";
-import type { PostCard, RateResponse, ReviewItem, SimilarTrack, TrackDetail } from "./types";
+import type { Page, TagSummary, Track } from "@/lib/api/types";
+import { mockPosts, mockSimilar, mockTrackDetail } from "./mock";
+import type { MyRating, PostCard, SimilarTrack, TrackDetail } from "./types";
 
 /** 5-3 곡 상세. 없으면 404 TRACK_NOT_FOUND */
 export async function getTrack(appleId: string): Promise<TrackDetail> {
@@ -10,7 +10,10 @@ export async function getTrack(appleId: string): Promise<TrackDetail> {
 }
 
 /** 서버 응답. 가수 이름은 artistDisplayName이고, 아티스트 appleId·많이 붙은 태그·들어볼래요 여부는 아직 오지 않아요 */
-type RawTrackDetail = Omit<TrackDetail, "artistName" | "artists" | "topTags" | "inWishlist"> & {
+type RawTrackDetail = Omit<TrackDetail, "artistName" | "artists" | "topTags" | "inWishlist" | "myRating"> & {
+  myRating: Omit<MyRating, "tags"> | null;
+  /** 이 곡에 내가 단 태그 */
+  myTags?: TagSummary[];
   artistName?: string;
   artistDisplayName?: string;
   artists?: { appleId?: string; name: string; role?: string }[];
@@ -18,12 +21,13 @@ type RawTrackDetail = Omit<TrackDetail, "artistName" | "artists" | "topTags" | "
   inWishlist?: boolean;
 };
 
-function normalizeTrack({ artistName, artistDisplayName, artists, topTags, inWishlist, ...rest }: RawTrackDetail): TrackDetail {
+function normalizeTrack({ artistName, artistDisplayName, artists, topTags, inWishlist, myRating, myTags, ...rest }: RawTrackDetail): TrackDetail {
   return {
     ...rest,
     artistName: artistName ?? artistDisplayName ?? "",
     // appleId가 없으면 아티스트 화면으로 보낼 수 없어서 링크 없이 이름만 보여 줘요
     artists: (artists ?? []).flatMap((a) => (a.appleId ? [{ appleId: a.appleId, name: a.name, role: a.role ?? "MAIN" }] : [])),
+    myRating: myRating && { ...myRating, tags: (myTags ?? []).map((tag) => tag.name) },
     topTags: topTags ?? [],
     inWishlist: inWishlist ?? false,
   };
@@ -35,39 +39,11 @@ export async function getSimilarTracks(appleId: string, size = 8): Promise<Simil
   return apiFetch<SimilarTrack[]>(`/api/tracks/${appleId}/similar?size=${size}`);
 }
 
-/** 6-5 리뷰 목록 (인기순 첫 페이지) */
-export async function getTopReviews(appleId: string, size = 3): Promise<ReviewItem[]> {
-  if (USE_MOCK) return mockReviews.slice(0, size);
-  const page = await apiFetch<Page<ReviewItem>>(`/api/tracks/${appleId}/reviews?sort=POPULAR&page=0&size=${size}`);
-  return page.content;
-}
-
 /** 5-5 이 곡이 추천된 글 */
 export async function getTrackPosts(appleId: string, size = 3): Promise<PostCard[]> {
   if (USE_MOCK) return mockPosts.slice(0, size);
   const page = await apiFetch<Page<PostCard>>(`/api/tracks/${appleId}/posts?page=0&size=${size}`);
   return page.content;
-}
-
-/** 6-1 별점 남기기·바꾸기. score는 1~10 */
-export async function rateTrack(appleId: string, score: number): Promise<{ ratingId: number; score: number }> {
-  if (USE_MOCK) {
-    mockMyRatings.set(appleId, { id: 1, review: null, isPublic: true, ...mockMyRatings.get(appleId), score });
-    return { ratingId: 1, score };
-  }
-  return apiFetch<RateResponse>(`/api/tracks/${appleId}/rating`, {
-    method: "PUT",
-    body: { score, source: "TRACK_PAGE" },
-  });
-}
-
-/** 6-2 별점 삭제 (리뷰·태그도 함께 지워져요) */
-export async function deleteRating(appleId: string) {
-  if (USE_MOCK) {
-    mockMyRatings.delete(appleId);
-    return;
-  }
-  await apiFetch<void>(`/api/tracks/${appleId}/rating`, { method: "DELETE" });
 }
 
 const WISHLIST_LOOKUP_PAGES = 4;

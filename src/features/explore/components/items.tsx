@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { ArtistAvatar } from "@/components/ui/ArtistAvatar";
 import { Artwork } from "@/components/ui/Artwork";
 import { RatingBadge } from "@/components/ui/RatingBadge";
+import { SkeletonBox, SkeletonGroup } from "@/components/ui/Skeleton";
 import type { RatingSummary, Track, UserSummary } from "@/lib/api/types";
 import type { ArtistItem } from "../types";
 
@@ -10,12 +11,14 @@ type TrackRowProps = {
   track: Track;
   rating: RatingSummary | null;
   rank?: number;
+  /** 제목 아래 글자. 없으면 가수 이름 */
+  subtitle?: string;
   /** 별점 아래에 보이는 작은 글자 (평가 수) */
   note?: string;
 };
 
 /** 곡 한 줄 */
-export function TrackRow({ track, rating, rank, note }: TrackRowProps) {
+export function TrackRow({ track, rating, rank, subtitle, note }: TrackRowProps) {
   return (
     <li>
       <Link href={`/tracks/${track.appleId}`} prefetch={false} className="group flex items-center gap-4 py-2">
@@ -30,7 +33,7 @@ export function TrackRow({ track, rating, rank, note }: TrackRowProps) {
         </div>
         <div className="min-w-0 flex-1">
           <p className="truncate text-[15px] font-medium text-ink group-hover:underline">{track.title}</p>
-          <p className="truncate text-[13px] text-muted">{track.artistName}</p>
+          <p className="truncate text-[13px] text-muted">{subtitle ?? track.artistName}</p>
         </div>
         <div className="shrink-0 text-right">
           <RatingBadge rating={rating} className="text-[15px] text-ink" />
@@ -47,7 +50,7 @@ type CoverCardProps = {
   artworkUrl: string | null;
   title: string;
   subtitle: string;
-  rating?: RatingSummary;
+  rating?: RatingSummary | null;
 };
 
 /** 표지 아래에 제목이 있는 카드 (앨범) */
@@ -96,10 +99,16 @@ export const COVER_GRID = "grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-4 lg:gr
 /** 목록을 불러오는 동안 보이는 자리 */
 export function RowsSkeleton({ label, rows = 5 }: { label: string; rows?: number }) {
   return (
-    <div role="status" aria-label={label} className="flex animate-pulse flex-col gap-4 py-2">
+    <SkeletonGroup label={label} className="flex flex-col">
       {Array.from({ length: rows }, (_, row) => (
-        <div key={row} className="h-14 rounded-[14px] bg-ink/10" />
+        <div key={row} className="flex items-center gap-4 py-2">
+          <SkeletonBox className="size-12 shrink-0 rounded-[2px] sm:size-14" />
+          <div className="flex min-w-0 flex-1 flex-col gap-2">
+            <SkeletonBox className="h-4 w-2/5 rounded" />
+            <SkeletonBox className="h-3 w-1/4 rounded" />
+          </div>
+        </div>
       ))}
-    </div>
+    </SkeletonGroup>
   );
 }
