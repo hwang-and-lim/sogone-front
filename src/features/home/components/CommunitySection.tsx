@@ -1,15 +1,19 @@
 import Link from "next/link";
 import { Artwork } from "@/components/ui/Artwork";
 import { HeartIcon } from "@/components/ui/icons";
+import { useHiddenBy } from "@/features/moderation/hidden";
 import type { PostCard } from "../types";
 import { SectionHeader } from "./SectionHeader";
 
 export function CommunitySection({ title, posts }: { title: string; posts: PostCard[] }) {
+  const hiddenBy = useHiddenBy();
+  const shown = posts.filter((post) => !hiddenBy("POST", post.postId, post.user.userId));
+  if (shown.length === 0) return null;
   return (
     <section aria-labelledby="section-community">
       <SectionHeader id="section-community" title={title} moreHref="/community" />
       <ul className="grid gap-x-6 md:grid-cols-3">
-        {posts.map((post) => (
+        {shown.map((post) => (
           <li key={post.postId}>
             <CommunityCard post={post} />
           </li>

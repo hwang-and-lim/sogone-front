@@ -7,6 +7,8 @@ import { PlusIcon } from "@/components/ui/icons";
 import { LikeButton } from "@/components/ui/LikeButton";
 import { RowsSkeleton } from "@/features/explore/components/items";
 import { LoadError } from "@/features/explore/components/PagedList";
+import { MoreMenu } from "@/features/moderation/components/MoreMenu";
+import { showReported, useHiddenBy } from "@/features/moderation/hidden";
 import { UserAvatar } from "@/features/users/components/parts";
 import { timeAgo } from "@/lib/date";
 import { type CommentSort, createComment, deleteComment, getComments, setCommentLike } from "../api";
@@ -183,6 +185,18 @@ type CommentRowProps = {
 };
 
 function CommentRow({ item, isAuthor, onDelete, onReply, replying = false }: CommentRowProps) {
+  const by = useHiddenBy()("COMMENT", item.commentId, item.user?.userId);
+  if (by === "BLOCK") return <p className="py-2 text-[15px] text-muted">차단한 사용자의 댓글이에요.</p>;
+  if (by === "REPORT") {
+    return (
+      <p className="flex flex-wrap items-center gap-x-4 text-[15px] text-muted">
+        신고해서 숨긴 댓글이에요.
+        <button type="button" onClick={() => showReported("COMMENT", item.commentId)} className="h-12 min-w-12 text-[13px] font-semibold hover:text-ink">
+          다시 보기
+        </button>
+      </p>
+    );
+  }
   if (item.deleted) return <p className="py-2 text-[15px] text-muted">지워진 댓글이에요.</p>;
   const nickname = item.user?.nickname ?? "알 수 없는 사용자";
   return (
@@ -201,6 +215,11 @@ function CommentRow({ item, isAuthor, onDelete, onReply, replying = false }: Com
           <time dateTime={item.createdAt} className="text-[13px] text-muted">
             {timeAgo(item.createdAt)}
           </time>
+          {item.user && !item.isMine && (
+            <div className="ml-auto">
+              <MoreMenu target={{ type: "COMMENT", id: item.commentId, user: item.user, preview: item.body }} />
+            </div>
+          )}
         </div>
         {item.body === null ? (
           <p className="text-[15px] text-muted">가려진 댓글이에요.</p>

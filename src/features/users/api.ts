@@ -1,7 +1,7 @@
 import { getMe, notifyMeChanged } from "@/features/me/api";
 import { apiFetch, USE_MOCK } from "@/lib/api/client";
 import type { Page } from "@/lib/api/types";
-import { mockFavoriteTracks, mockFollowUsers, mockProfile, mockRatings, mockSetFollow, mockTasteReport, mockUnblock, mockUpdateProfile } from "./mock";
+import { mockFavoriteTracks, mockFollowUsers, mockProfile, mockRatings, mockSetFollow, mockTasteReport, mockUpdateProfile } from "./mock";
 import type { FavoriteTrack, FollowKind, FollowUser, RatingsQuery, TasteReport, UserProfile, UserRatingsPage, UserRef } from "./types";
 
 /** 4장 프로필. 없거나 나를 차단한 사용자면 404 USER_NOT_FOUND */
@@ -22,11 +22,6 @@ export async function updateProfile(input: { nickname?: string; bio: string }) {
 export async function setUserFollow(userId: number, following: boolean) {
   if (USE_MOCK) return mockSetFollow(userId, following);
   await apiFetch<void>(`/api/users/${userId}/follow`, { method: following ? "PUT" : "DELETE" });
-}
-
-export async function unblockUser(userId: number) {
-  if (USE_MOCK) return mockUnblock(userId);
-  await apiFetch<void>(`/api/users/${userId}/block`, { method: "DELETE" });
 }
 
 export async function getFollowUsers(user: UserRef, kind: FollowKind, page: number): Promise<Page<FollowUser>> {

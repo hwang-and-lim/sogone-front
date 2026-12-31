@@ -3,10 +3,13 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useState } from "react";
+import { Button } from "@/components/ui/Button";
 import { DetailError } from "@/components/ui/DetailError";
 import { ExternalIcon } from "@/components/ui/icons";
 import { LikeButton } from "@/components/ui/LikeButton";
 import { SkeletonBox, SkeletonGroup } from "@/components/ui/Skeleton";
+import { MoreMenu } from "@/features/moderation/components/MoreMenu";
+import { showReported, useHiddenBy } from "@/features/moderation/hidden";
 import { getUserProfile } from "@/features/users/api";
 import { FollowButton, UserAvatar } from "@/features/users/components/parts";
 import { useAsync } from "@/hooks/useAsync";
@@ -30,10 +33,31 @@ export function PostView({ postId }: { postId: string }) {
   return <Post post={post.data} />;
 }
 
+/** 신고했거나 차단한 사용자의 글. 신고한 글은 다시 볼 수 있어요 */
+function HiddenPost({ post, by }: { post: PostDetail; by: "REPORT" | "BLOCK" }) {
+  return (
+    <section className="flex min-h-80 flex-col items-center justify-center gap-6 text-center">
+      <p className="text-xl font-bold">{by === "REPORT" ? "신고해서 숨긴 글이에요" : "차단한 사용자의 글이에요"}</p>
+      <div className="flex flex-wrap justify-center gap-2">
+        {by === "REPORT" && (
+          <Button variant="glass" onClick={() => showReported("POST", post.postId)}>
+            다시 보기
+          </Button>
+        )}
+        <Link href={`/community?type=${post.type}`} prefetch={false} className="inline-flex h-[52px] items-center rounded-full bg-accent px-6 text-[15px] font-bold text-white">
+          커뮤니티로
+        </Link>
+      </div>
+    </section>
+  );
+}
+
 function Post({ post }: { post: PostDetail }) {
   const router = useRouter();
   const [deleting, setDeleting] = useState(false);
   const { postId, user, genre, tags, attachments } = post;
+  const by = useHiddenBy()("POST", postId, user.userId);
+  if (by) return <HiddenPost post={post} by={by} />;
   const albums = attachments.some((item) => item.kind === "ALBUM");
 
   return (
@@ -69,7 +93,10 @@ function Post({ post }: { post: PostDetail }) {
                 </button>
               </div>
             ) : (
-              <AuthorFollow userId={user.userId} nickname={user.nickname} />
+              <div className="flex shrink-0 items-center gap-4">
+                <AuthorFollow userId={user.userId} nickname={user.nickname} />
+                <MoreMenu target={{ type: "POST", id: postId, user, preview: post.title }} />
+              </div>
             )}
           </div>
           <h1 className="text-2xl leading-snug font-extrabold tracking-tight break-words sm:text-[32px]">{post.title}</h1>

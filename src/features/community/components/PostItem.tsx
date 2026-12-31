@@ -4,6 +4,8 @@ import Link from "next/link";
 import { ChatIcon } from "@/components/ui/icons";
 import { LikeButton } from "@/components/ui/LikeButton";
 import { SkeletonBox, SkeletonGroup } from "@/components/ui/Skeleton";
+import { MoreMenu } from "@/features/moderation/components/MoreMenu";
+import { useHiddenBy } from "@/features/moderation/hidden";
 import { UserAvatar } from "@/features/users/components/parts";
 import { timeAgo } from "@/lib/date";
 import { setPostLike } from "../api";
@@ -18,6 +20,8 @@ export function PostItem({ post }: { post: CommunityPost }) {
   const href = `/community/posts/${post.postId}`;
   const hidden = post.attachments.length - SHOWN;
   const isRequest = post.type === "REQUEST";
+  const hiddenBy = useHiddenBy();
+  if (hiddenBy("POST", post.postId, post.user.userId)) return null;
 
   return (
     <li className="flex flex-col gap-2 py-6">
@@ -30,6 +34,9 @@ export function PostItem({ post }: { post: CommunityPost }) {
           {post.genre && `${post.genre.name}, `}
           <time dateTime={post.createdAt}>{timeAgo(post.createdAt)}</time>
         </span>
+        <div className="ml-auto">
+          <MoreMenu target={{ type: "POST", id: post.postId, user: post.user, preview: post.title }} />
+        </div>
       </div>
 
       <Link href={href} prefetch={false} className="group flex flex-col gap-2">
@@ -74,7 +81,9 @@ export function PostItem({ post }: { post: CommunityPost }) {
 }
 
 function BestAnswer({ post }: { post: CommunityPost }) {
+  const hiddenBy = useHiddenBy();
   const best = post.bestComment;
+  if (best && hiddenBy("COMMENT", best.commentId, best.user?.userId)) return null;
   if (!best) {
     return post.commentCount === 0 ? <p className="text-[13px] font-semibold text-accent-strong">답변 기다리는 중</p> : null;
   }

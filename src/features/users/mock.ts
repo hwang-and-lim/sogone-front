@@ -1,11 +1,11 @@
 import { mockArtistTracks } from "@/features/onboarding/mock";
 import { ApiError } from "@/lib/api/client";
-import type { Page } from "@/lib/api/types";
+import type { Page, UserSummary } from "@/lib/api/types";
 import type { FavoriteTrack, FollowUser, RatingsQuery, TasteReport, UserProfile, UserRating, UserRatingsPage, UserRef } from "./types";
 
 const me = { nickname: "민지", bio: "새벽에 듣는 인디" };
 const following = new Set<number>([3]);
-const blocked = new Set<number>([9]);
+const blocked = new Map<number, string>([[9, "2026-11-20T09:00:00Z"]]);
 
 const NAMES = ["민지", "새벽산책", "포크덕후", "하루한곡", "LP수집가", "재즈고양이"];
 const nameOf = (userId: number) => NAMES[(userId - 1) % NAMES.length];
@@ -39,8 +39,15 @@ export function mockSetFollow(userId: number, follow: boolean) {
   else following.delete(userId);
 }
 
-export function mockUnblock(userId: number) {
-  blocked.delete(userId);
+export function mockBlock(userId: number, block: boolean) {
+  if (!block) return void blocked.delete(userId);
+  blocked.set(userId, new Date().toISOString());
+  following.delete(userId);
+}
+
+export function mockBlockedUsers(): Page<UserSummary & { blockedAt: string }> {
+  const content = [...blocked].map(([userId, blockedAt]) => ({ userId, nickname: nameOf(userId), profileImageUrl: null, blockedAt }));
+  return { content, page: 0, size: 20, totalElements: content.length, hasNext: false };
 }
 
 export function mockFollowUsers(page: number): Page<FollowUser> {

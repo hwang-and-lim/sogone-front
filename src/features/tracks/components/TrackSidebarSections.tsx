@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Artwork } from "@/components/ui/Artwork";
 import { ExternalIcon, HeartIcon } from "@/components/ui/icons";
 import { RowsSkeleton } from "@/features/explore/components/items";
+import { useHiddenBy } from "@/features/moderation/hidden";
 import { reportListen, type ListenService } from "@/lib/api/events";
 import type { PostCard, RatingDetail, StreamingLinks, TrackDetail } from "../types";
 import { toFiveStars } from "../rating";
@@ -107,13 +108,15 @@ export function ListenLinks({ trackId, links }: { trackId?: string; links: Strea
 
 /** 이 곡이 추천된 글. posts가 null이면 불러오는 중이에요 */
 export function RelatedPosts({ posts }: { posts: PostCard[] | null }) {
-  if (posts?.length === 0) return null;
+  const hiddenBy = useHiddenBy();
+  const shown = posts?.filter((post) => !hiddenBy("POST", post.postId, post.user.userId));
+  if (shown?.length === 0) return null;
   return (
     <section>
       <SideHeading>이 곡이 추천된 글</SideHeading>
-      {!posts && <RowsSkeleton label="추천된 글을 불러오는 중" rows={2} />}
+      {!shown && <RowsSkeleton label="추천된 글을 불러오는 중" rows={2} />}
       <ul>
-        {posts?.map((post) => {
+        {shown?.map((post) => {
           const first = post.attachments[0];
           const art = first?.kind === "TRACK" ? first.track : first?.album;
           return (

@@ -16,7 +16,7 @@ export function LogoutButton() {
   };
 
   return (
-    <Button variant="glass" onClick={handleClick} loading={busy} className="self-center font-semibold">
+    <Button variant="glass" onClick={handleClick} loading={busy} className="font-semibold">
       로그아웃
     </Button>
   );
