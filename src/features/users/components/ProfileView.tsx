@@ -5,7 +5,7 @@ import { useCallback, useState } from "react";
 import { Artwork } from "@/components/ui/Artwork";
 import { Button } from "@/components/ui/Button";
 import { DetailError } from "@/components/ui/DetailError";
-import { StarIcon } from "@/components/ui/icons";
+import { BookmarkIcon, StarIcon } from "@/components/ui/icons";
 import { CoverSkeletons, SkeletonBox, SkeletonGroup } from "@/components/ui/Skeleton";
 import { LoadError } from "@/features/explore/components/PagedList";
 import { MoreMenu } from "@/features/moderation/components/MoreMenu";
@@ -106,6 +106,22 @@ function ProfileHeader({ profile, ratingsHref, onChanged }: ProfileHeaderProps) 
         <Stat href={`/users/${userId}/followers`} label="팔로워" value={followers} />
         <Stat href={`/users/${userId}/following`} label="팔로잉" value={stats.followingCount} />
       </ul>
+
+      {isMe && (
+        <Link
+          href="/me/wishlist"
+          prefetch={false}
+          className="glass flex h-14 items-center justify-between gap-4 rounded-[20px] px-6 text-[15px] font-semibold hover:bg-white/70 sm:max-w-[480px]"
+        >
+          <span className="flex items-center gap-2">
+            <BookmarkIcon filled className="size-[18px] text-accent" />
+            들어볼래요
+          </span>
+          <span aria-hidden className="text-muted">
+            →
+          </span>
+        </Link>
+      )}
 
       {isMe && (
         <ProfileEditModal open={editing} nickname={nickname} bio={bio ?? ""} onClose={() => setEditing(false)} onSaved={onChanged} />

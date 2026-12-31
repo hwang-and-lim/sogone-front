@@ -127,7 +127,7 @@ function Post({ post }: { post: PostDetail }) {
                 {post.type === "RECOMMEND" ? "추천 " : "첨부한 "}
                 {albums ? "음악" : "곡"} {attachments.length}
               </h2>
-              <WishlistAllButton attachments={attachments} label="전부 담기" />
+              <WishlistAllButton postId={postId} attachments={attachments} label="전부 담기" />
             </div>
             <AttachmentList attachments={attachments} />
           </section>

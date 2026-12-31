@@ -74,7 +74,7 @@ export function PostItem({ post }: { post: CommunityPost }) {
           {isRequest && "답변 "}
           {post.commentCount.toLocaleString("ko-KR")}
         </Link>
-        <WishlistAllButton attachments={post.attachments} label="들어볼래요" />
+        <WishlistAllButton postId={post.postId} attachments={post.attachments} label="들어볼래요" />
       </div>
     </li>
   );

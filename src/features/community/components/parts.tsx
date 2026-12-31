@@ -3,14 +3,12 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Artwork } from "@/components/ui/Artwork";
-import { BookmarkIcon, PauseIcon, PlayIcon, StarIcon } from "@/components/ui/icons";
+import { BookmarkIcon, StarIcon } from "@/components/ui/icons";
 import { Spinner } from "@/components/ui/Spinner";
 import type { PostAttachment } from "@/features/home/types";
-import { usePreviewPlayer } from "@/features/player/PreviewPlayerProvider";
+import { PreviewButton } from "@/features/player/PreviewButton";
 import { setWishlist } from "@/features/tracks/api";
 import { scoreLabel } from "@/features/tracks/rating";
-import { reportListen } from "@/lib/api/events";
-import type { Track } from "@/lib/api/types";
 import { communityErrorMessage } from "../errors";
 import { type Picked, pickedItem, pickedKey, type PostType } from "../types";
 
@@ -54,28 +52,8 @@ export function MusicRow({ item, score = null }: MusicRowProps) {
           </span>
         )}
       </Link>
-      {item.kind === "TRACK" && <PreviewButton track={item.track} />}
+      {item.kind === "TRACK" && <PreviewButton track={item.track} screen="COMMUNITY" />}
     </li>
-  );
-}
-
-function PreviewButton({ track }: { track: Track }) {
-  const player = usePreviewPlayer();
-  const { appleId, previewUrl, title } = track;
-  if (!previewUrl) return null;
-  const playing = player.playingId === appleId;
-  return (
-    <button
-      type="button"
-      aria-label={`${title} ${playing ? "미리듣기 멈추기" : "미리듣기"}`}
-      onClick={() => {
-        if (!playing) reportListen({ appleId, eventType: "PREVIEW_PLAY", screen: "COMMUNITY" });
-        player.toggle(appleId, previewUrl);
-      }}
-      className="glass grid size-12 shrink-0 place-items-center rounded-full hover:bg-white/70"
-    >
-      {playing ? <PauseIcon className="size-4" /> : <PlayIcon className="size-4" />}
-    </button>
   );
 }
 
@@ -90,7 +68,7 @@ export function AttachmentList({ attachments }: { attachments: PostAttachment[] 
 }
 
 /** 글에 붙은 곡을 들어볼래요에 모두 담아요. 앨범은 담을 수 없어서 곡이 없으면 안 보여요 */
-export function WishlistAllButton({ attachments, label }: { attachments: PostAttachment[]; label: string }) {
+export function WishlistAllButton({ postId, attachments, label }: { postId: number; attachments: PostAttachment[]; label: string }) {
   const tracks = attachments.filter((item) => item.kind === "TRACK");
   const [saved, setSaved] = useState<string[]>([]);
   const [saving, setSaving] = useState(false);
@@ -103,7 +81,7 @@ export function WishlistAllButton({ attachments, label }: { attachments: PostAtt
   const add = async () => {
     setSaving(true);
     setError(null);
-    const results = await Promise.allSettled(left.map((appleId) => setWishlist(appleId, true)));
+    const results = await Promise.allSettled(left.map((appleId) => setWishlist(appleId, true, postId)));
     setSaved((prev) => [...prev, ...left.filter((_, index) => results[index].status === "fulfilled")]);
     const failed = results.find((result) => result.status === "rejected");
     if (failed) setError(communityErrorMessage(failed.reason));
