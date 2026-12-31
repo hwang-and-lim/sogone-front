@@ -113,7 +113,7 @@ export function MoreMenu({ target, isBlocked = false, onBlocked }: MoreMenuProps
         {step === "block" && <BlockConfirm target={target} onCancel={close} onDone={handleBlocked} />}
         {step === "blocked" && (
           <>
-            <p className="text-sm text-muted">{user.nickname}님의 글·댓글·리뷰를 숨길게요. 마이의 차단 목록에서 언제든 해제할 수 있어요.</p>
+            <p className="text-sm text-muted">{user.nickname}님의 글·댓글·리뷰를 숨길게요. 설정의 차단 목록에서 언제든 해제할 수 있어요.</p>
             <Button onClick={close}>확인</Button>
           </>
         )}

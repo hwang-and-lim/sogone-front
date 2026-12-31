@@ -6,6 +6,7 @@ import { useState } from "react";
 import { GenreCover } from "@/components/ui/GenreCover";
 import { SearchField } from "@/components/ui/SearchField";
 import { CoverSkeletons } from "@/components/ui/Skeleton";
+import { PopularCollections } from "@/features/collections/components/CollectionListViews";
 import { SectionHeader } from "@/features/home/components/SectionHeader";
 import { getGenres } from "@/features/onboarding/api";
 import { useAsync } from "@/hooks/useAsync";
@@ -28,6 +29,7 @@ export function ExploreView() {
       <GenreSection />
       <WeeklyChartSection />
       <NewReleaseSection />
+      <PopularCollections />
     </div>
   );
 }

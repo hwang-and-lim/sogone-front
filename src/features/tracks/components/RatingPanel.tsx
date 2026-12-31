@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/Button";
-import { BookmarkIcon, PencilIcon, StarIcon } from "@/components/ui/icons";
+import { BookmarkIcon, PencilIcon, PlusIcon, StarIcon } from "@/components/ui/icons";
 import { MyScoreInput } from "@/features/reviews/components/MyScoreInput";
 import type { RatingDetail } from "../types";
 
@@ -14,11 +14,12 @@ type RatingPanelProps = {
   onDeleteRating: () => void;
   onToggleWishlist: () => void;
   onWriteReview: () => void;
+  onAddToCollection: () => void;
 };
 
 /** 평균 별점, 내 별점, 리뷰·들어볼래요 버튼 (디자인: 사이드바 첫 카드) */
 export function RatingPanel(props: RatingPanelProps) {
-  const { rating, myScore, hasReview, inWishlist, busy, error, onRate, onDeleteRating, onToggleWishlist, onWriteReview } = props;
+  const { rating, myScore, hasReview, inWishlist, busy, error, onRate, onDeleteRating, onToggleWishlist, onWriteReview, onAddToCollection } = props;
 
   return (
     <section aria-label="평가" className="glass-card rounded-[20px] p-6">
@@ -47,6 +48,10 @@ export function RatingPanel(props: RatingPanelProps) {
       >
         <BookmarkIcon filled={inWishlist} className={`size-[18px] ${inWishlist ? "text-accent" : ""}`} />
         {inWishlist ? "들어볼래요에 담았어요" : "들어볼래요"}
+      </Button>
+      <Button variant="glass" onClick={onAddToCollection} className="mt-2 w-full font-semibold ring-1 ring-line ring-inset">
+        <PlusIcon className="size-[18px]" />
+        컬렉션에 담기
       </Button>
     </section>
   );

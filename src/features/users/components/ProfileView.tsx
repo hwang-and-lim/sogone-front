@@ -8,6 +8,7 @@ import { DetailError } from "@/components/ui/DetailError";
 import { BookmarkIcon, StarIcon } from "@/components/ui/icons";
 import { CoverSkeletons, SkeletonBox, SkeletonGroup } from "@/components/ui/Skeleton";
 import { UserAvatar } from "@/components/ui/UserAvatar";
+import { ProfileCollections } from "@/features/collections/components/CollectionListViews";
 import { LoadError } from "@/features/explore/components/PagedList";
 import { MoreMenu } from "@/features/moderation/components/MoreMenu";
 import { UnblockButton } from "@/features/moderation/components/UnblockButton";
@@ -47,6 +48,7 @@ export function ProfileView({ user }: { user: UserRef }) {
       ) : (
         <>
           <FavoriteTracks userId={userId} title={`${nickname}님의 인생곡`} />
+          <ProfileCollections userId={userId} isMe={isMe} />
           {isMe && <TasteSection nickname={nickname} />}
           <RecentRatings user={isMe ? "me" : String(userId)} moreHref={ratingsHref} />
           {stats.hitRate !== null && <HitRate value={stats.hitRate} isMe={isMe} />}

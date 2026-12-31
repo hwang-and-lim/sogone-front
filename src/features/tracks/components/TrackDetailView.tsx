@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { DetailError } from "@/components/ui/DetailError";
+import { AddToCollectionModal } from "@/features/collections/components/AddToCollectionModal";
 import { getTopReviews } from "@/features/reviews/api";
 import { ReviewModal } from "@/features/reviews/components/ReviewModal";
 import { trackSubject } from "@/features/reviews/subject";
@@ -40,6 +41,7 @@ export function TrackDetailView({ appleId }: { appleId: string }) {
 function TrackContent({ initial }: { initial: TrackDetail }) {
   const { appleId } = initial;
   const [writing, setWriting] = useState(false);
+  const [collecting, setCollecting] = useState(false);
   const [inWishlist, setInWishlist] = useState(initial.inWishlist);
 
   const reviews = useAsync(useCallback(() => getTopReviews("tracks", appleId), [appleId]));
@@ -100,6 +102,7 @@ function TrackContent({ initial }: { initial: TrackDetail }) {
           onDeleteRating={() => changeScore(null)}
           onToggleWishlist={toggleWishlist}
           onWriteReview={() => setWriting(true)}
+          onAddToCollection={() => setCollecting(true)}
         />
         <RatingDistribution rating={rating} />
         <TopTags tags={initial.topTags} />
@@ -122,6 +125,18 @@ function TrackContent({ initial }: { initial: TrackDetail }) {
         </div>
       )}
 
+      <AddToCollectionModal
+        open={collecting}
+        track={{
+          appleId,
+          title: initial.title,
+          artistName: initial.artistName,
+          albumTitle: initial.album.title,
+          artworkUrl: initial.album.artworkUrl,
+          previewUrl: initial.previewUrl,
+        }}
+        onClose={() => setCollecting(false)}
+      />
       <ReviewModal
         open={writing}
         subject={trackSubject(initial)}

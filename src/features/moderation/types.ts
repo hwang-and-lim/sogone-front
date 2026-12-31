@@ -3,7 +3,7 @@
 export type ReportReason = "SPAM" | "ABUSE" | "HATE" | "PROMO" | "ETC";
 
 export type ReportTarget = {
-  type: "POST" | "COMMENT" | "TRACK_REVIEW" | "ALBUM_REVIEW" | "USER";
+  type: "POST" | "COMMENT" | "TRACK_REVIEW" | "ALBUM_REVIEW" | "USER" | "COLLECTION";
   /** 리뷰면 평가 번호(ratingId) */
   id: number;
   user: { userId: number; nickname: string };
@@ -17,4 +17,5 @@ export const TARGET_LABELS: Record<ReportTarget["type"], string> = {
   TRACK_REVIEW: "리뷰",
   ALBUM_REVIEW: "리뷰",
   USER: "프로필",
+  COLLECTION: "컬렉션",
 };
