@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Suspense } from "react";
+import { isCurrentMenu } from "./menu";
 
 const NAV_ITEMS = [
   { href: "/", label: "홈" },
@@ -9,21 +11,37 @@ const NAV_ITEMS = [
   { href: "/community", label: "커뮤니티" },
 ] as const;
 
+/**
+ * 주요 메뉴. 주소를 읽는 부분은 Suspense로 감싸서,
+ * 주소를 빌드 때 알 수 없는 화면(곡 상세 등)에서도 헤더를 미리 그려 둘 수 있게 해요
+ */
 export function MainNav() {
-  const pathname = usePathname();
-
   return (
-    <nav aria-label="주요 메뉴">
-      <ul className="flex items-center gap-4 text-sm sm:gap-6 sm:text-[15px]">
+    <Suspense fallback={<NavLinks pathname={null} />}>
+      <CurrentNav />
+    </Suspense>
+  );
+}
+
+function CurrentNav() {
+  return <NavLinks pathname={usePathname()} />;
+}
+
+function NavLinks({ pathname }: { pathname: string | null }) {
+  return (
+    <nav aria-label="주요 메뉴" className="hidden sm:block">
+      <ul className="flex items-center gap-2 text-[15px]">
         {NAV_ITEMS.map(({ href, label }) => {
-          const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
+          const active = isCurrentMenu(href, pathname);
           return (
             <li key={href}>
               <Link
                 href={href}
                 prefetch={false}
                 aria-current={active ? "page" : undefined}
-                className={active ? "font-bold text-ink" : "font-medium text-ink-sub hover:text-ink"}
+                className={`flex h-12 min-w-12 items-center justify-center px-4 ${
+                  active ? "font-bold text-ink" : "font-medium text-ink-sub hover:text-ink"
+                }`}
               >
                 {label}
               </Link>

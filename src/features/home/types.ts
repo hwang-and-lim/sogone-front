@@ -27,6 +27,7 @@ export type PostAttachment =
       position: number;
       kind: "TRACK";
       track: Track;
+      album: null;
       authorScore: number | null;
       myScore: number | null;
       inWishlist: boolean;
@@ -34,6 +35,7 @@ export type PostAttachment =
   | {
       position: number;
       kind: "ALBUM";
+      track: null;
       album: Album;
       authorScore: number | null;
     };
@@ -58,7 +60,7 @@ export type HomeResponse = {
   greeting: { nickname: string; ratingCount: number };
   today: { date: string; items: RecommendationItem[] };
   sections: RecommendationSection[];
-  community: { title: string; posts: PostCard[] };
+  community: { section?: "COMMUNITY"; title: string; posts: PostCard[] };
   /** 추천 후보 계산이 아직 안 끝났으면 true (sections는 빈 배열) */
   preparing?: boolean;
 };

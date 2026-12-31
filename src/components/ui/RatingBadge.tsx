@@ -6,7 +6,7 @@ export function RatingBadge({ rating, className = "" }: { rating: RatingSummary 
   if (rating?.average == null) return null;
 
   return (
-    <span className={`inline-flex items-center gap-1 font-semibold ${className}`}>
+    <span className={`inline-flex items-center gap-2 font-semibold ${className}`}>
       <StarIcon className="size-[0.9em] text-accent" />
       <span className="sr-only">평균 별점</span>
       {rating.average.toFixed(1)}

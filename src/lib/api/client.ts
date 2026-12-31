@@ -42,7 +42,7 @@ const RETRY_CODES = new Set(["UNAUTHORIZED", "TOKEN_EXPIRED", "INVALID_TOKEN"]);
 
 /**
  * 소곤 API 호출. 성공이면 data를 꺼내 주고, 실패면 ApiError를 던져요.
- * 204 No Content는 undefined를 돌려줘요.
+ * 본문이 없는 성공 응답(204, 일부 201·202)은 undefined를 돌려줘요.
  * 로그인이 풀렸으면(401) 토큰을 한 번 재발급하고 다시 불러요. 재발급도 실패하면 로그인 화면으로 보내요.
  */
 export async function apiFetch<T>(path: string, options: ApiFetchOptions = {}): Promise<T> {
@@ -89,6 +89,15 @@ function redirectToLogin() {
   window.location.assign("/login");
 }
 
+/** JSON이 아니면(게이트웨이 오류 페이지 등) null */
+function parseEnvelope(text: string) {
+  try {
+    return JSON.parse(text) as ApiEnvelope<unknown>;
+  } catch {
+    return null;
+  }
+}
+
 async function request<T>(path: string, options: ApiFetchOptions): Promise<T> {
   const { body, headers, ...rest } = options;
   const token = getAccessToken();
@@ -105,11 +114,12 @@ async function request<T>(path: string, options: ApiFetchOptions): Promise<T> {
     body: body !== undefined ? JSON.stringify(body) : undefined,
   });
 
-  if (response.status === 204) {
+  const text = await response.text();
+  if (response.ok && text === "") {
     return undefined as T;
   }
 
-  const envelope = (await response.json().catch(() => null)) as ApiEnvelope<unknown> | null;
+  const envelope = parseEnvelope(text);
 
   if (!response.ok || !envelope?.success) {
     const data = (envelope?.data ?? null) as ApiErrorData | null;

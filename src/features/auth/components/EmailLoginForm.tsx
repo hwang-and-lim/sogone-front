@@ -33,7 +33,7 @@ export function EmailLoginForm({ onSuccess, onSwitch }: EmailLoginFormProps) {
   };
 
   return (
-    <form onSubmit={submit} className="flex flex-col gap-4">
+    <form onSubmit={submit} className="flex flex-col gap-6">
       <TextField
         label="이메일"
         type="email"
@@ -57,7 +57,7 @@ export function EmailLoginForm({ onSuccess, onSwitch }: EmailLoginFormProps) {
           {error}
         </p>
       )}
-      <Button type="submit" disabled={pending} className="mt-1">
+      <Button type="submit" disabled={pending}>
         {pending ? "로그인하는 중…" : "로그인"}
       </Button>
       <SwitchLink question="아직 계정이 없나요?" action="가입하기" onClick={onSwitch} />

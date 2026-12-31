@@ -2,7 +2,11 @@ import type { GenreSummary, Track } from "@/lib/api/types";
 
 // API 문서 3장 온보딩, 5-1 장르, 5-2 검색
 
-export type Genre = GenreSummary & { children: Genre[] };
+export type Genre = GenreSummary & {
+  children: Genre[];
+  /** 장르 카드에 보여 줄 앨범 표지({w}x{h} 템플릿). 표지가 없는 장르는 null */
+  artworkUrl?: string | null;
+};
 
 export type Artist = { appleId: string; name: string; artworkUrl: string | null };
 

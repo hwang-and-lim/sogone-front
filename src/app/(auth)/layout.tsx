@@ -12,7 +12,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           </Link>
         </div>
       </header>
-      <main className="page-container flex-1 pb-16 pt-8 sm:pt-10">{children}</main>
+      <main className="page-container flex-1 py-6">{children}</main>
     </>
   );
 }
