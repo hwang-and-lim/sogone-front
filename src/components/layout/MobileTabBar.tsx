@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense } from "react";
 import { ChatIcon, HomeIcon, SearchIcon, UserIcon } from "@/components/ui/icons";
+import { isCurrentMenu } from "./menu";
 
 const TABS = [
   { href: "/", label: "홈", Icon: HomeIcon },
@@ -33,7 +34,7 @@ function Tabs({ pathname }: { pathname: string | null }) {
     >
       <ul className="grid grid-cols-4">
         {TABS.map(({ href, label, Icon }) => {
-          const active = pathname !== null && (href === "/" ? pathname === "/" : pathname.startsWith(href));
+          const active = isCurrentMenu(href, pathname);
           return (
             <li key={href}>
               <Link

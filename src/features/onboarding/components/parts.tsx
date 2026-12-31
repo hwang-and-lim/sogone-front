@@ -1,7 +1,5 @@
-import Image from "next/image";
-import type { InputHTMLAttributes, ReactNode } from "react";
-import { CheckIcon, SearchIcon } from "@/components/ui/icons";
-import { artworkSrc, fallbackGradient } from "@/lib/artwork";
+import type { ReactNode } from "react";
+import { CheckIcon } from "@/components/ui/icons";
 
 /** 단계 번호, 제목, 설명. onBack이 있으면 이전 단계로 가는 버튼도 보여요 */
 type StepHeaderProps = {
@@ -47,34 +45,5 @@ export function CheckBadge({ className = "" }: { className?: string }) {
     >
       <CheckIcon className="size-3.5" />
     </span>
-  );
-}
-
-/** 유리 효과 검색창 */
-export function SearchField({ label, ...props }: InputHTMLAttributes<HTMLInputElement> & { label: string }) {
-  return (
-    <label className="glass flex h-12 items-center gap-2 rounded-full px-4 focus-within:outline-2 focus-within:outline-accent/50">
-      <SearchIcon className="size-[18px] shrink-0 text-muted" />
-      <span className="sr-only">{label}</span>
-      <input
-        type="search"
-        placeholder={label}
-        className="min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-muted"
-        {...props}
-      />
-    </label>
-  );
-}
-
-/** 둥근 아티스트 사진. 사진이 없으면 그라데이션 */
-export function ArtistAvatar({ seed, artworkUrl, className = "" }: { seed: string; artworkUrl: string | null; className?: string }) {
-  const src = artworkSrc(artworkUrl, 200);
-  return (
-    <div
-      className={`relative aspect-square overflow-hidden rounded-full bg-artwork ${className}`}
-      style={src ? undefined : { background: fallbackGradient(seed) }}
-    >
-      {src && <Image src={src} alt="" fill sizes="100px" className="object-cover" />}
-    </div>
   );
 }

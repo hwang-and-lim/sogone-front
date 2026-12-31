@@ -1,8 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import { Button } from "@/components/ui/Button";
-import { artworkSrc, fallbackGradient } from "@/lib/artwork";
+import { GenreCover } from "@/components/ui/GenreCover";
 import type { Genre } from "../types";
 import { CheckBadge, StepFooter, StepHeader } from "./parts";
 
@@ -24,7 +23,6 @@ export function GenreStep({ genres, selected, onToggle, onNext }: GenreStepProps
       <ul className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-4">
         {genres.map((genre) => {
           const on = selected.includes(genre.id);
-          const cover = artworkSrc(genre.artworkUrl ?? null, 200);
           return (
             <li key={genre.id}>
               <button
@@ -38,25 +36,7 @@ export function GenreStep({ genres, selected, onToggle, onNext }: GenreStepProps
               >
                 <span className="absolute left-4 top-4 text-base font-bold">{genre.name}</span>
                 {on && <CheckBadge className="absolute left-4 top-[50px] size-6" />}
-                <span
-                  aria-hidden
-                  className="absolute right-[-10px] top-[38px] size-14 rotate-[10deg] overflow-hidden rounded-[2px] shadow-[1px_2px_0_rgb(0_0_0/0.12)]"
-                  // 표지가 없거나 불러오지 못하면 그라데이션이 보여요
-                  style={{ background: fallbackGradient(genre.slug) }}
-                >
-                  {cover && (
-                    <Image
-                      src={cover}
-                      alt=""
-                      fill
-                      sizes="56px"
-                      className="object-cover"
-                      onError={(e) => {
-                        e.currentTarget.style.visibility = "hidden";
-                      }}
-                    />
-                  )}
-                </span>
+                <GenreCover genre={genre} className="right-[-10px] top-[38px] size-14" />
               </button>
             </li>
           );

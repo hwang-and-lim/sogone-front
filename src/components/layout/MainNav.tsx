@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense } from "react";
+import { isCurrentMenu } from "./menu";
 
 const NAV_ITEMS = [
   { href: "/", label: "홈" },
@@ -31,7 +32,7 @@ function NavLinks({ pathname }: { pathname: string | null }) {
     <nav aria-label="주요 메뉴" className="hidden sm:block">
       <ul className="flex items-center gap-2 text-[15px]">
         {NAV_ITEMS.map(({ href, label }) => {
-          const active = pathname !== null && (href === "/" ? pathname === "/" : pathname.startsWith(href));
+          const active = isCurrentMenu(href, pathname);
           return (
             <li key={href}>
               <Link

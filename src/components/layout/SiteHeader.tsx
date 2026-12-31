@@ -1,5 +1,6 @@
+import Form from "next/form";
 import Link from "next/link";
-import { SearchIcon } from "@/components/ui/icons";
+import { SearchField } from "@/components/ui/SearchField";
 import { Logo } from "./Logo";
 import { MainNav } from "./MainNav";
 import { UserMenu } from "./UserMenu";
@@ -14,18 +15,9 @@ export function SiteHeader() {
 
         <MainNav />
 
-        <form role="search" action="/search" className="ml-auto hidden w-full max-w-[260px] md:block">
-          <label className="flex h-12 items-center gap-2 glass rounded-full px-4 text-sm focus-within:outline-2 focus-within:outline-accent/40">
-            <SearchIcon className="size-[18px] shrink-0 text-muted" />
-            <span className="sr-only">검색</span>
-            <input
-              type="search"
-              name="q"
-              placeholder="곡, 앨범, 아티스트 검색"
-              className="w-full bg-transparent outline-none placeholder:text-[#757575]"
-            />
-          </label>
-        </form>
+        <Form role="search" action="/search" prefetch={false} className="ml-auto hidden w-full max-w-[260px] md:block">
+          <SearchField label="곡, 앨범, 아티스트 검색" name="q" />
+        </Form>
 
         <UserMenu />
       </div>

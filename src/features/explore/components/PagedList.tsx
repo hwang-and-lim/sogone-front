@@ -1,0 +1,84 @@
+"use client";
+
+import { type ReactNode, useCallback, useState } from "react";
+import { Button } from "@/components/ui/Button";
+import { useAsync } from "@/hooks/useAsync";
+import type { Page } from "@/lib/api/types";
+import { RowsSkeleton } from "./items";
+
+type PagedListProps<T, P extends Page<T>> = {
+  /** 바뀌지 않는 함수여야 해요. 조건이 바뀌면 key를 바꿔서 새로 그려 주세요 */
+  fetchPage: (page: number) => Promise<P>;
+  getKey: (item: T) => string | number;
+  renderItem: (item: T) => ReactNode;
+  listClassName?: string;
+  empty: ReactNode;
+  errorMessage: (error: unknown) => string;
+  /** 목록 위에 보일 내용 (전체 개수 등) */
+  header?: (first: P) => ReactNode;
+};
+
+/** 첫 페이지를 불러오고, "더 보기"를 누를 때마다 다음 페이지를 붙여요 */
+export function PagedList<T, P extends Page<T> = Page<T>>({
+  fetchPage,
+  getKey,
+  renderItem,
+  listClassName = "",
+  empty,
+  errorMessage,
+  header,
+}: PagedListProps<T, P>) {
+  const first = useAsync(useCallback(() => fetchPage(0), [fetchPage]));
+  const [more, setMore] = useState<P[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [moreError, setMoreError] = useState<string | null>(null);
+
+  if (first.status === "loading") return <RowsSkeleton label="목록을 불러오는 중" />;
+  if (first.status === "error") return <LoadError message={errorMessage(first.error)} onRetry={first.reload} />;
+
+  const pages = [first.data, ...more];
+  const last = pages[pages.length - 1];
+  // 불러오는 사이 순서가 바뀌면 같은 것이 두 페이지에 올 수 있어서 한 번만 보여 줘요
+  const items = [...new Map(pages.flatMap((page) => page.content).map((item) => [getKey(item), item])).values()];
+
+  const loadMore = async () => {
+    setLoading(true);
+    setMoreError(null);
+    try {
+      const next = await fetchPage(last.page + 1);
+      setMore((prev) => [...prev, next]);
+    } catch (error) {
+      setMoreError(errorMessage(error));
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="flex flex-col gap-2">
+      {header?.(first.data)}
+      {items.length === 0 ? empty : <ul className={listClassName}>{items.map(renderItem)}</ul>}
+      {moreError && (
+        <p role="alert" className="text-center text-sm font-semibold text-accent-strong">
+          {moreError}
+        </p>
+      )}
+      {last.hasNext && (
+        <Button variant="glass" onClick={loadMore} disabled={loading} className="mt-2 self-center">
+          {loading ? "불러오는 중" : "더 보기"}
+        </Button>
+      )}
+    </div>
+  );
+}
+
+export function LoadError({ message, onRetry }: { message: string; onRetry: () => void }) {
+  return (
+    <div role="alert" className="flex flex-col items-start gap-4 py-4">
+      <p className="text-[15px] text-ink-sub">{message}</p>
+      <Button variant="glass" onClick={onRetry}>
+        다시 시도
+      </Button>
+    </div>
+  );
+}
