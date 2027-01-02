@@ -55,17 +55,17 @@ export function RatingsView({ user }: { user: UserRef }) {
   const average = total === 0 ? null : counts.reduce((sum, item) => sum + item.score * item.count, 0) / total / 2;
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-8">
       <div>
-        <h1 className="text-[28px] font-extrabold tracking-tight break-words sm:text-4xl">
+        <h1 className="text-[22px] font-extrabold tracking-tight break-words sm:text-5xl sm:leading-tight">
           {isMine ? "내 평가" : profile.data ? `${profile.data.nickname}님의 평가` : "평가"}
         </h1>
-        <p className="mt-2 min-h-6 text-[15px] text-muted">
+        <p className="mt-3 min-h-6 text-[15px] text-ink-sub">
           {average !== null && `${total.toLocaleString("ko-KR")}${type === "TRACK" ? "곡" : "장"}, 평균 ${average.toFixed(1)}`}
         </p>
       </div>
 
-      <section aria-label="평가 목록" className="glass-card flex flex-col gap-4 rounded-[20px] p-4 sm:p-6">
+      <section aria-label="평가 목록" className="glass-card flex flex-col gap-4 card-20 card-p-4">
         <div className="flex flex-wrap justify-between gap-x-6 gap-y-2">
           <Chips
             label="종류"
@@ -127,12 +127,12 @@ function RatingPages({ user, type, sort, score, reviewOnly, layout }: RatingPage
       fetchPage={fetchPage}
       getKey={(rating) => rating.ratingId}
       renderItem={(rating) => (covers ? <RatedCover key={rating.ratingId} rating={rating} /> : <RatedRow key={rating.ratingId} rating={rating} />)}
-      listClassName={covers ? COVER_GRID : "divide-y divide-line"}
+      listClassName={covers ? COVER_GRID : "flex flex-col gap-0.5 divide-y divide-line"}
       skeleton={covers ? <CoverSkeletons label="평가를 불러오는 중" count={12} className={COVER_GRID} /> : <RowsSkeleton label="평가를 불러오는 중" />}
       empty={<p className="py-4 text-[15px] text-ink-sub">{reviewOnly ? "아직 남긴 리뷰가 없어요." : "아직 평가가 없어요."}</p>}
       errorMessage={() => "평가 목록을 불러오지 못했어요. 다시 시도해 주세요."}
       header={(first) => (
-        <p className="text-[13px] text-muted">
+        <p className="text-[13px] text-ink-sub">
           {first.totalElements.toLocaleString("ko-KR")}
           {type === "TRACK" ? "곡" : "장"}
         </p>
@@ -151,13 +151,13 @@ function RatedRow({ rating }: { rating: UserRating }) {
         <Artwork seed={item.appleId} artworkUrl={item.artworkUrl} alt="" sizes="56px" className="w-14 shrink-0" />
         <span className="min-w-0 flex-1">
           <span className="block truncate text-[15px] font-medium group-hover:underline">{item.title}</span>
-          <span className="block truncate text-[13px] text-muted">{item.artistName}</span>
+          <span className="block truncate text-[13px] text-ink-sub">{item.artistName}</span>
         </span>
         <ScoreBadge score={rating.score} />
       </Link>
       {rating.review && <p className="text-[15px] leading-relaxed break-words whitespace-pre-line">{rating.review}</p>}
       {rating.tags.length > 0 && <p className="text-[13px] font-semibold break-words text-ink-sub">{rating.tags.map((tag) => `#${tag.name}`).join(" ")}</p>}
-      <p className="text-[13px] text-muted">
+      <p className="text-[13px] text-ink-sub">
         <time dateTime={rating.updatedAt}>{new Date(rating.updatedAt).toLocaleDateString("ko-KR")}</time>
         {!rating.isPublic && (rating.review || rating.tags.length > 0) && ", 나만 보기"}
       </p>

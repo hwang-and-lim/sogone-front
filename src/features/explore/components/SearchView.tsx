@@ -31,13 +31,13 @@ export function SearchView({ q, type }: { q: string; type: SearchType }) {
   }, [q, valid]);
 
   return (
-    <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-8">
+      <div className="flex flex-col gap-3">
         {/* 넓은 화면에서는 헤더의 검색창을 써요 */}
         <Form key={q} role="search" action="/search" prefetch={false} className="md:hidden">
           <SearchField label="곡, 앨범, 아티스트, 사용자 검색" name="q" defaultValue={q} />
         </Form>
-        <h1 className="text-2xl font-extrabold tracking-tight break-words max-md:sr-only sm:text-4xl">
+        <h1 className="text-[22px] font-extrabold tracking-tight break-words max-md:sr-only sm:text-5xl sm:leading-tight">
           {q ? `‘${q}’ 검색 결과` : "검색"}
         </h1>
         {valid && (
@@ -51,7 +51,7 @@ export function SearchView({ q, type }: { q: string; type: SearchType }) {
                     replace
                     prefetch={false}
                     aria-current={tab.type === type ? "page" : undefined}
-                    className={`flex h-12 items-center rounded-full px-4 text-sm font-semibold transition ${
+                    className={`flex h-12 min-w-12 items-center justify-center rounded-btn px-4 text-[15px] font-semibold transition ${
                       tab.type === type ? "bg-ink text-white" : "glass text-ink hover:bg-white/70"
                     }`}
                   >
@@ -89,16 +89,16 @@ function AllResults({ q }: { q: string }) {
 
   return (
     <>
-      {partial && <p className="text-[13px] text-muted">{PARTIAL_MESSAGE}</p>}
+      {partial && <p className="text-[13px] text-ink-sub">{PARTIAL_MESSAGE}</p>}
       {isEmpty && <Notice>검색 결과가 없어요. 다른 검색어로 찾아보세요.</Notice>}
       {artists.length > 0 && (
         <ResultSection q={q} type="ARTIST" title="아티스트">
-          <ul className="grid gap-x-6 sm:grid-cols-2">{artists.map(renderers.ARTIST)}</ul>
+          <ul className="grid gap-x-6 gap-y-0.5 sm:grid-cols-2">{artists.map(renderers.ARTIST)}</ul>
         </ResultSection>
       )}
       {tracks.length > 0 && (
         <ResultSection q={q} type="TRACK" title="곡">
-          <ul className="divide-y divide-line">{tracks.map(renderers.TRACK)}</ul>
+          <ul className="flex flex-col gap-0.5 divide-y divide-line">{tracks.map(renderers.TRACK)}</ul>
         </ResultSection>
       )}
       {albums.length > 0 && (
@@ -108,7 +108,7 @@ function AllResults({ q }: { q: string }) {
       )}
       {users.length > 0 && (
         <ResultSection q={q} type="USER" title="사용자">
-          <ul className="grid gap-x-6 sm:grid-cols-2">{users.map(renderers.USER)}</ul>
+          <ul className="grid gap-x-6 gap-y-0.5 sm:grid-cols-2">{users.map(renderers.USER)}</ul>
         </ResultSection>
       )}
     </>
@@ -148,9 +148,9 @@ function albumSubtitle(album: AlbumItem) {
 }
 
 const LIST_CLASS: Record<ListType, string> = {
-  TRACK: "divide-y divide-line",
-  ARTIST: "grid gap-x-6 sm:grid-cols-2",
-  USER: "grid gap-x-6 sm:grid-cols-2",
+  TRACK: "flex flex-col gap-0.5 divide-y divide-line",
+  ARTIST: "grid gap-x-6 gap-y-0.5 sm:grid-cols-2",
+  USER: "grid gap-x-6 gap-y-0.5 sm:grid-cols-2",
 };
 
 const ALBUM_STEP = 18;
@@ -166,7 +166,7 @@ function AlbumResults({ q }: { q: string }) {
   const { albums, partial } = result.data;
   return (
     <div className="flex flex-col gap-2">
-      {partial && <p className="text-[13px] text-muted">{PARTIAL_MESSAGE}</p>}
+      {partial && <p className="text-[13px] text-ink-sub">{PARTIAL_MESSAGE}</p>}
       {albums.length === 0 && <Notice>검색 결과가 없어요. 다른 검색어로 찾아보세요.</Notice>}
       <ul className={COVER_GRID}>{albums.slice(0, count).map(renderers.ALBUM)}</ul>
       {albums.length > count && (
@@ -191,7 +191,7 @@ function TypeResults<T extends ListType>({ q, type }: { q: string; type: T }) {
       listClassName={LIST_CLASS[type]}
       errorMessage={searchErrorMessage}
       empty={<Notice>검색 결과가 없어요. 다른 검색어로 찾아보세요.</Notice>}
-      header={(first) => (first.partial ? <p className="text-[13px] text-muted">{PARTIAL_MESSAGE}</p> : null)}
+      header={(first) => (first.partial ? <p className="text-[13px] text-ink-sub">{PARTIAL_MESSAGE}</p> : null)}
     />
   );
 }

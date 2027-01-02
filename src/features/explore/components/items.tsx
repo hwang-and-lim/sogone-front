@@ -24,7 +24,7 @@ export function TrackRow({ track, rating, rank, subtitle, note }: TrackRowProps)
     <li>
       <Link href={`/tracks/${track.appleId}`} prefetch={false} className="group flex items-center gap-4 py-2">
         {rank !== undefined && (
-          <span className="w-6 shrink-0 text-center text-[15px] font-bold sm:text-base">
+          <span className="w-6 shrink-0 text-center text-[15px] font-bold">
             {rank}
             <span className="sr-only">위</span>
           </span>
@@ -34,11 +34,11 @@ export function TrackRow({ track, rating, rank, subtitle, note }: TrackRowProps)
         </div>
         <div className="min-w-0 flex-1">
           <p className="truncate text-[15px] font-medium text-ink group-hover:underline">{track.title}</p>
-          <p className="truncate text-[13px] text-muted">{subtitle ?? track.artistName}</p>
+          <p className="truncate text-[13px] text-ink-sub">{subtitle ?? track.artistName}</p>
         </div>
         <div className="shrink-0 text-right">
           <RatingBadge rating={rating} className="text-[15px] text-ink" />
-          {note && <p className="text-[13px] text-muted">{note}</p>}
+          {note && <p className="text-[13px] text-ink-sub">{note}</p>}
         </div>
       </Link>
     </li>
@@ -60,7 +60,7 @@ export function CoverCard({ href, seed, artworkUrl, title, subtitle, rating }: C
     <Link href={href} prefetch={false} className="group block">
       <Artwork seed={seed} artworkUrl={artworkUrl} alt="" sizes="(min-width: 640px) 140px, 45vw" vinyl />
       <p className="mt-2 truncate text-[15px] font-medium text-ink group-hover:underline">{title}</p>
-      <p className="truncate text-[13px] text-muted">{subtitle}</p>
+      <p className="truncate text-[13px] text-ink-sub">{subtitle}</p>
       {rating && <RatingBadge rating={rating} className="text-[13px] text-ink" />}
     </Link>
   );
@@ -93,12 +93,12 @@ function PersonRow({ href, name, children }: { href: string; name: string; child
   );
 }
 
-export const COVER_GRID = "grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-4 lg:grid-cols-6";
+export const COVER_GRID = "grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-6";
 
 /** 목록을 불러오는 동안 보이는 자리 */
 export function RowsSkeleton({ label, rows = 5 }: { label: string; rows?: number }) {
   return (
-    <SkeletonGroup label={label} className="flex flex-col">
+    <SkeletonGroup label={label} className="flex flex-col gap-0.5">
       {Array.from({ length: rows }, (_, row) => (
         <div key={row} className="flex items-center gap-4 py-2">
           <SkeletonBox className="size-12 shrink-0 rounded-[2px] sm:size-14" />

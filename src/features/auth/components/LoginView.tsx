@@ -58,10 +58,10 @@ export function LoginView({ cover }: { cover: React.ReactNode }) {
     <div className="mx-auto flex max-w-[400px] flex-col items-center text-center">
       {cover}
 
-      <h1 className="mt-6 text-[30px] font-extrabold tracking-tight">소곤</h1>
-      <p className="mt-2 text-base text-ink-sub">들어본 곡에 별점을 남기면 다음에 들을 곡을 골라 드려요</p>
+      <h1 className="mt-8 text-[22px] font-extrabold tracking-tight">소곤</h1>
+      <p className="mt-3 text-[15px] text-ink-sub">들어본 곡에 별점을 남기면 다음에 들을 곡을 골라 드려요</p>
 
-      <div className="mt-6 flex w-full flex-col gap-2">
+      <div className="mt-8 flex w-full flex-col gap-2">
         <SocialButton onClick={() => startSocial("kakao")} disabled={pending !== null} loading={pending === "kakao"} icon={<KakaoIcon />} className="bg-[#fee500] text-[#191919]">
           카카오로 시작하기
         </SocialButton>
@@ -83,12 +83,12 @@ export function LoginView({ cover }: { cover: React.ReactNode }) {
       <button
         type="button"
         onClick={() => setMode("login")}
-        className="h-12 text-sm font-semibold text-ink-sub underline-offset-4 hover:underline"
+        className="h-12 text-[15px] font-semibold text-ink-sub underline-offset-4 hover:underline"
       >
         이미 계정이 있나요? 이메일로 로그인
       </button>
 
-      <p className="mt-2 text-xs text-muted">
+      <p className="mt-2 text-[13px] text-ink-sub">
         시작하면{" "}
         <a href="#" className="underline underline-offset-2">
           이용약관

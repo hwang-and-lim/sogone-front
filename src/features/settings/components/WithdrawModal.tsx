@@ -62,12 +62,12 @@ function WithdrawForm({ nickname, onDone }: { nickname: string; onDone: () => vo
   };
 
   return (
-    <form onSubmit={submit} noValidate className="flex flex-col gap-6">
+    <form onSubmit={submit} noValidate className="flex flex-col gap-8">
       <div className="flex flex-col gap-4">
         <p className="text-[22px] leading-snug font-bold break-words">{nickname}님, 정말 떠나시나요?</p>
-        <div className="glass flex flex-col gap-2 rounded-[20px] p-4 text-sm">
+        <div className="glass flex flex-col gap-2 card-20 card-p-4 text-[15px]">
           <p className="font-bold">탈퇴하면</p>
-          <ul className="flex list-disc flex-col gap-2 pl-4 marker:text-muted">
+          <ul className="flex list-disc flex-col gap-2 pl-4 marker:text-ink-sub">
             {NOTICES.map((notice) => (
               <li key={notice}>{notice}</li>
             ))}
@@ -75,7 +75,7 @@ function WithdrawForm({ nickname, onDone }: { nickname: string; onDone: () => vo
         </div>
       </div>
       <div className="flex flex-col gap-2">
-        <p className="text-sm font-bold">떠나는 이유를 알려 주세요 (선택)</p>
+        <p className="text-[15px] font-bold">떠나는 이유를 알려 주세요 (선택)</p>
         <Chips label="떠나는 이유" options={REASONS} value={reason ?? ""} onChange={(value) => setReason(value === reason ? null : value)} />
       </div>
       <Checkbox checked={confirmed} onChange={(event) => setConfirmed(event.target.checked)}>
@@ -95,7 +95,7 @@ function WithdrawForm({ nickname, onDone }: { nickname: string; onDone: () => vo
         />
       )}
       {error && (
-        <p role="alert" className="text-sm font-semibold text-accent-strong">
+        <p role="alert" className="text-[15px] font-semibold text-accent-strong">
           {error}
         </p>
       )}

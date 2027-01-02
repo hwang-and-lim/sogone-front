@@ -25,7 +25,7 @@ export function ShareButton({ title }: { title: string }) {
 
   return (
     <div className="flex items-center gap-2">
-      <button type="button" onClick={share} className="inline-flex h-12 min-w-12 items-center gap-2 text-[13px] text-muted hover:text-ink">
+      <button type="button" onClick={share} className="inline-flex h-12 min-w-12 items-center gap-2 text-[13px] text-ink-sub hover:text-ink">
         <ExternalIcon className="size-4" />
         공유
       </button>

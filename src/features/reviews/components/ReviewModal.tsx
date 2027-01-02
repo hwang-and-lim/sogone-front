@@ -101,7 +101,7 @@ function ReviewForm({ subject, myRating, onSaved, onCancel }: ReviewFormProps) {
         </div>
         <div className="min-w-0">
           <p className="truncate text-lg font-bold">{title}</p>
-          <p className="truncate text-sm text-ink-sub">{artistName}</p>
+          <p className="truncate text-[15px] text-ink-sub">{artistName}</p>
         </div>
       </div>
 
@@ -109,13 +109,13 @@ function ReviewForm({ subject, myRating, onSaved, onCancel }: ReviewFormProps) {
         <div className="flex items-center gap-2">
           <h2 className="text-[15px] font-bold">별점</h2>
           {score !== null && (
-            <p aria-live="polite" className="text-sm font-semibold text-accent-strong">
+            <p aria-live="polite" className="text-[15px] font-semibold text-ink">
               {scoreLabel(score)}점
             </p>
           )}
         </div>
         <StarRatingInput value={score} onChange={setScore} disabled={saving} />
-        <p className="text-[13px] text-muted">별 왼쪽을 누르면 0.5점</p>
+        <p className="text-[13px] text-ink-sub">별 왼쪽을 누르면 0.5점</p>
       </div>
 
       <div className="flex flex-col gap-2">
@@ -130,9 +130,9 @@ function ReviewForm({ subject, myRating, onSaved, onCancel }: ReviewFormProps) {
           rows={4}
           placeholder={isAlbum ? "이 앨범을 어떻게 들었나요?" : "이 곡을 어떻게 들었나요?"}
           aria-describedby="review-hint"
-          className="glass w-full resize-y rounded-[14px] p-4 text-base leading-relaxed outline-none placeholder:text-muted focus:outline-2 focus:outline-accent/50"
+          className="glass w-full resize-y rounded-[14px] p-4 text-[15px] leading-relaxed outline-none placeholder:text-ink-sub focus:outline-2 focus:outline-accent/50"
         />
-        <div className="flex justify-between gap-2 text-[13px] text-muted">
+        <div className="flex justify-between gap-2 text-[13px] text-ink-sub">
           <p id="review-hint">{hadReview && !text && tags.length === 0 ? "비운 채로 저장하면 리뷰가 지워져요. 별점은 남아요." : ""}</p>
           <p className="shrink-0">
             {review.length.toLocaleString("ko-KR")} / {MAX_REVIEW_LENGTH.toLocaleString("ko-KR")}
@@ -147,7 +147,7 @@ function ReviewForm({ subject, myRating, onSaved, onCancel }: ReviewFormProps) {
             <h2 id="review-tags" className="text-[15px] font-bold">
               어떤 분위기였나요?
             </h2>
-            <p className="text-[13px] text-muted">리뷰에 보이고 추천에 반영돼요. {MAX_TAGS}개까지 고를 수 있어요.</p>
+            <p className="text-[13px] text-ink-sub">리뷰에 보이고 추천에 반영돼요. {MAX_TAGS}개까지 고를 수 있어요.</p>
           </div>
           <TagPicker appleId={appleId} labelledBy="review-tags" selected={tags} onChange={setTags} />
         </div>
@@ -156,7 +156,7 @@ function ReviewForm({ subject, myRating, onSaved, onCancel }: ReviewFormProps) {
       <label className="flex min-h-12 cursor-pointer items-center justify-between gap-4 border-t border-line pt-6">
         <span>
           <span className="block text-[15px] font-bold">나만 보기</span>
-          <span className="block text-[13px] text-muted">켜면 팔로워에게도 리뷰가 보이지 않아요</span>
+          <span className="block text-[13px] text-ink-sub">켜면 팔로워에게도 리뷰가 보이지 않아요</span>
         </span>
         <input
           type="checkbox"
@@ -172,7 +172,7 @@ function ReviewForm({ subject, myRating, onSaved, onCancel }: ReviewFormProps) {
       </label>
 
       {error && (
-        <p role="alert" className="text-sm font-semibold text-accent-strong">
+        <p role="alert" className="text-[15px] font-semibold text-accent-strong">
           {error}
         </p>
       )}

@@ -56,7 +56,7 @@ function CollectionPicker({ track, onCreate, onDone }: CollectionPickerProps) {
         <div className="max-h-[min(360px,40dvh)] overflow-y-auto overscroll-contain">
           {collections.status === "loading" && <RowsSkeleton label="내 컬렉션을 불러오는 중" />}
           {collections.status === "error" && <LoadError message="내 컬렉션을 불러오지 못했어요." onRetry={collections.reload} />}
-          <ul>
+          <ul className="flex flex-col gap-0.5">
             {collections.data?.map((collection) => (
               <PickerRow key={collection.collectionId} collection={collection} track={track} />
             ))}
@@ -96,7 +96,7 @@ function PickerRow({ collection, track }: { collection: CollectionCard; track: T
         <CollectionCover seed={collectionId} urls={coverArtworkUrls} sizes="52px" className="size-[52px] shrink-0" />
         <span className="min-w-0 flex-1">
           <span className="block truncate text-[15px] font-semibold group-hover:underline">{title}</span>
-          <span className="block text-[13px] text-muted">
+          <span className="block text-[13px] text-ink-sub">
             {itemCount + Number(on) - Number(containsTrack)}곡{!isPublic && ", 나만 보기"}
           </span>
         </span>

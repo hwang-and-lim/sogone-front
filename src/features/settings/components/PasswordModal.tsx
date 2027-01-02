@@ -55,7 +55,7 @@ function PasswordForm({ onDone }: { onDone: () => void }) {
   const toggle = <PasswordToggle shown={shown} onToggle={() => setShown((prev) => !prev)} />;
   const type = shown ? "text" : "password";
   return (
-    <form onSubmit={submit} noValidate className="flex flex-col gap-6">
+    <form onSubmit={submit} noValidate className="flex flex-col gap-8">
       <TextField
         label="지금 비밀번호"
         type={type}
@@ -76,9 +76,9 @@ function PasswordForm({ onDone }: { onDone: () => void }) {
         error={same ? "지금 비밀번호와 다르게 써 주세요" : next && !valid ? PASSWORD_ERROR : null}
         trailing={toggle}
       />
-      <p className="text-sm text-ink-sub">바꾸면 모든 기기에서 로그아웃돼요.</p>
+      <p className="text-[15px] text-ink-sub">바꾸면 모든 기기에서 로그아웃돼요.</p>
       {error && (
-        <p role="alert" className="text-sm font-semibold text-accent-strong">
+        <p role="alert" className="text-[15px] font-semibold text-accent-strong">
           {error}
         </p>
       )}

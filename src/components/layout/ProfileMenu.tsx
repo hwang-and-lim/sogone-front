@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
-import { BellIcon, BookmarkIcon, CollectionIcon, LogoutIcon, MusicIcon, SettingsIcon } from "@/components/ui/icons";
+import { BookmarkIcon, CollectionIcon, LogoutIcon, MusicIcon, SettingsIcon } from "@/components/ui/icons";
 import { Spinner } from "@/components/ui/Spinner";
 import { UserAvatar } from "@/components/ui/UserAvatar";
 import { leave } from "@/features/settings/leave";
@@ -10,7 +10,6 @@ import { leave } from "@/features/settings/leave";
 type ProfileMenuProps = {
   /** 불러오는 중이거나 실패했으면 null. 그래도 로그아웃은 할 수 있어요 */
   user: { nickname: string; profileImageUrl: string | null } | null;
-  unread: number;
   loading: boolean;
 };
 
@@ -20,10 +19,15 @@ const MY_MUSIC = [
   { href: "/me/wishlist", label: "들어볼래요", Icon: BookmarkIcon },
 ] as const;
 
-const ITEM = "flex h-12 w-full items-center gap-4 rounded-[14px] px-4 text-left text-[15px] font-medium hover:bg-ink/5";
+const ITEM = "flex h-12 w-full items-center gap-4 rounded-btn px-4 text-left text-[15px] font-medium hover:bg-ink/5";
 
-/** 헤더의 프로필 버튼. 누르면 프로필·알림·내 음악·계정 설정·로그아웃이 나와요 */
-export function ProfileMenu({ user, unread, loading }: ProfileMenuProps) {
+/** 묶음 사이 24, 선은 그 가운데에 그어요. 목록 안은 줄 사이 8이 더해져서 16만 더 띄워요 */
+const GROUP_LINE = "relative before:absolute before:inset-x-0 before:-top-3 before:border-t before:border-line";
+const GROUP = `${GROUP_LINE} mt-6`;
+const GROUP_IN_LIST = `${GROUP_LINE} mt-4`;
+
+/** 헤더의 프로필 버튼. 누르면 프로필·내 음악·계정 설정·로그아웃이 나와요 */
+export function ProfileMenu({ user, loading }: ProfileMenuProps) {
   const [open, setOpen] = useState(false);
   const [leaving, setLeaving] = useState(false);
   const root = useRef<HTMLDivElement>(null);
@@ -70,43 +74,31 @@ export function ProfileMenu({ user, unread, loading }: ProfileMenuProps) {
         onClick={() => setOpen(!open)}
         className="flex size-12 items-center justify-end rounded-full"
       >
-        <UserAvatar user={avatar} className={`size-10 text-sm text-ink ${loading ? "animate-pulse" : ""}`} />
+        <UserAvatar user={avatar} className={`size-10 text-[15px] text-ink ${loading ? "animate-pulse" : ""}`} />
       </button>
       {open && (
         // 유리 효과의 헤더 안에서는 뒤를 흐리게 할 수 없어서, 뒤 글자가 비치지 않게 흰색으로 채워요
-        <div id={panelId} className="absolute top-full right-0 w-72 rounded-[20px] border border-line bg-white p-2 shadow-[0_10px_30px_rgb(21_25_26/0.16)]">
-          <Link href="/me" prefetch={false} onClick={close} className="flex items-center gap-4 rounded-[14px] p-4 hover:bg-ink/5">
-            <UserAvatar user={avatar} className="size-12 text-base" />
+        <div id={panelId} className="absolute top-full right-0 w-72 card-20 card-p-2 border border-line bg-white [--card-b:1px] shadow-[0_10px_30px_rgb(21_25_26/0.16)]">
+          <Link href="/me" prefetch={false} onClick={close} className="flex items-center gap-4 rounded-btn p-4 hover:bg-ink/5">
+            <UserAvatar user={avatar} className="size-12 text-[15px]" />
             <span className="min-w-0 flex-1">
-              <span className="block truncate text-base font-bold">{user?.nickname ?? "마이"}</span>
-              <span className="block text-[13px] text-muted">내 프로필 보기</span>
+              <span className="block truncate text-[15px] font-bold">{user?.nickname ?? "마이"}</span>
+              <span className="block text-[13px] text-ink-sub">내 프로필 보기</span>
             </span>
-            <span aria-hidden className="text-muted">
+            <span aria-hidden className="text-ink-sub">
               →
             </span>
           </Link>
-          <ul>
-            <li>
-              <Link href="/notifications" prefetch={false} onClick={close} className={ITEM}>
-                <BellIcon />
-                알림
-                {unread > 0 && (
-                  <span className="ml-auto text-[13px] font-bold text-accent-strong">
-                    <span className="sr-only">안 읽은 알림 </span>
-                    {unread > 99 ? "99+" : unread}
-                  </span>
-                )}
-              </Link>
-            </li>
-            {MY_MUSIC.map(({ href, label, Icon }, index) => (
-              <li key={href} className={index === 0 ? "mt-2 border-t border-line pt-2" : undefined}>
+          <ul className={`${GROUP} flex flex-col gap-2`}>
+            {MY_MUSIC.map(({ href, label, Icon }) => (
+              <li key={href}>
                 <Link href={href} prefetch={false} onClick={close} className={ITEM}>
                   <Icon />
                   {label}
                 </Link>
               </li>
             ))}
-            <li className="mt-2 border-t border-line pt-2">
+            <li className={GROUP_IN_LIST}>
               <Link href="/me/settings" prefetch={false} onClick={close} className={ITEM}>
                 <SettingsIcon />
                 계정 설정

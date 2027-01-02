@@ -54,7 +54,7 @@ function AlbumContent({ album }: { album: AlbumDetail }) {
   });
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-8">
       <div className="grid items-start gap-6 md:grid-cols-2">
         <Artwork
           seed={appleId}
@@ -65,27 +65,27 @@ function AlbumContent({ album }: { album: AlbumDetail }) {
           priority
         />
 
-        <div className="flex min-w-0 flex-col gap-6">
-          <header className="flex flex-col gap-2">
-            <p className="text-[13px] text-muted">{albumKind(album.title, album.single)}</p>
-            <h1 className="text-[28px] leading-tight font-bold tracking-tight break-words sm:text-[44px] sm:font-extrabold">
+        <div className="flex min-w-0 flex-col gap-8">
+          <header className="flex flex-col gap-3">
+            <p className="text-[13px] text-ink-sub">{albumKind(album.title, album.single)}</p>
+            <h1 className="text-[22px] leading-tight font-bold tracking-tight break-words sm:text-5xl sm:leading-tight sm:font-extrabold">
               {album.title}
             </h1>
-            <p className="text-base font-semibold">
+            <p className="text-[15px] font-semibold">
               <ArtistLinks displayName={album.artistDisplayName} artists={album.artists} />
             </p>
-            <p className="text-[13px] text-muted">{albumFacts(album)}</p>
+            <p className="text-[13px] text-ink-sub">{albumFacts(album)}</p>
             {album.partial && (
-              <p className="text-[13px] text-muted">지금은 음악 정보를 다 가져올 수 없어서 일부만 보여 드려요.</p>
+              <p className="text-[13px] text-ink-sub">지금은 음악 정보를 다 가져올 수 없어서 일부만 보여 드려요.</p>
             )}
           </header>
 
           <div>
-            <p className="text-[13px] text-muted">평균 별점</p>
-            <p className="flex items-center gap-2 text-2xl font-extrabold">
+            <p className="text-[13px] text-ink-sub">평균 별점</p>
+            <p className="flex items-center gap-2 text-[22px] font-extrabold">
               <StarIcon className="size-5 text-accent" />
               {rating.average == null ? "-" : rating.average.toFixed(1)}
-              <span className="text-[13px] font-normal text-muted">{rating.count.toLocaleString("ko-KR")}명 평가</span>
+              <span className="text-[13px] font-normal text-ink-sub">{rating.count.toLocaleString("ko-KR")}명 평가</span>
             </p>
             <div className="max-w-[340px]">
               <MyScoreInput
@@ -111,7 +111,7 @@ function AlbumContent({ album }: { album: AlbumDetail }) {
         </div>
       </div>
 
-      <div className="grid items-start gap-6 md:grid-cols-2">
+      <div className="grid items-start gap-8 md:grid-cols-2">
         <AlbumTracks album={album} />
         <ReviewPreview
           target="albums"

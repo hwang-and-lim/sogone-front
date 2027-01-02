@@ -49,7 +49,7 @@ function Like({ liked, count, onToggle, errorMessage }: LikeButtonProps) {
         aria-pressed={like.liked}
         aria-label={`좋아요 ${like.count}개`}
         className={`inline-flex h-12 min-w-12 items-center gap-2 text-[13px] ${
-          like.liked ? "font-semibold text-accent-strong" : "text-muted hover:text-ink"
+          like.liked ? "font-semibold text-accent-strong" : "text-ink-sub hover:text-ink"
         }`}
       >
         <HeartIcon filled={like.liked} className="size-4" />

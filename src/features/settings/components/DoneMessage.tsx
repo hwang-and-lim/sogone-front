@@ -17,7 +17,7 @@ export function DoneMessage({ title, description, action }: DoneMessageProps) {
   return (
     <>
       <div ref={ref} tabIndex={-1} className="flex flex-col gap-2 outline-none">
-        <p className="text-base font-bold">{title}</p>
+        <p className="text-[15px] font-bold">{title}</p>
         <p className="text-[15px] text-ink-sub">{description}</p>
       </div>
       <Button

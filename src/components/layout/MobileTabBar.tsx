@@ -41,7 +41,7 @@ function Tabs({ pathname }: { pathname: string | null }) {
                 href={href}
                 prefetch={false}
                 aria-current={active ? "page" : undefined}
-                className={`flex h-[60px] flex-col items-center justify-center text-[11px] ${
+                className={`flex h-[60px] flex-col items-center justify-center text-[13px] ${
                   active ? "font-semibold text-ink" : "font-medium text-ink-sub"
                 }`}
               >

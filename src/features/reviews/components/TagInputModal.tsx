@@ -59,12 +59,12 @@ function TagInput({ onAdd }: { onAdd: (name: string) => void }) {
         error={tooLong ? `태그는 ${MAX_TAG_LENGTH}자까지 쓸 수 있어요.` : null}
       />
       {searching && (
-        <p role="status" className="flex h-12 items-center gap-2 text-[13px] text-muted">
+        <p role="status" className="flex h-12 items-center gap-2 text-[13px] text-ink-sub">
           <Spinner className="size-4" />
           비슷한 태그를 찾는 중
         </p>
       )}
-      <ul className="divide-y divide-line">
+      <ul className="flex flex-col gap-0.5 divide-y divide-line">
         {matches.map((tag) => (
           <li key={tag.id}>
             <button

@@ -33,7 +33,7 @@ export function TodayHero({ item, inWishlist, onToggleWishlist }: TodayHeroProps
       aria-labelledby="today-title"
       className="grid items-center gap-6 md:grid-cols-[minmax(0,366px)_1fr]"
     >
-      <p className="text-lg font-bold md:hidden">오늘의 추천</p>
+      <p className="-mb-3 text-lg font-bold md:hidden">오늘의 추천</p>
       <Link
         href={`/tracks/${track.appleId}`}
         prefetch={false}
@@ -53,33 +53,33 @@ export function TodayHero({ item, inWishlist, onToggleWishlist }: TodayHeroProps
       </Link>
 
       <div>
-        <p className="hidden text-sm font-semibold text-muted md:block">오늘의 추천</p>
-        <h1 id="today-title" className="text-[22px] font-bold leading-tight tracking-tight text-ink md:mt-2 md:text-5xl md:font-extrabold md:leading-tight">
+        <p className="hidden text-[13px] font-semibold text-ink-sub md:block">오늘의 추천</p>
+        <h1 id="today-title" className="text-[22px] font-bold leading-tight tracking-tight text-ink md:mt-3 md:text-5xl md:font-extrabold md:leading-tight">
           <Link
             href={`/tracks/${track.appleId}`}
             prefetch={false}
             onClick={() => reportImpression(item.impressionId, "CLICK")}
-            className="hover:underline hover:decoration-2 hover:underline-offset-8"
+            className="tap-target inline-block hover:underline hover:decoration-2 hover:underline-offset-8"
           >
             {track.title}
           </Link>
         </h1>
-        <p className="mt-2 text-[15px] font-medium text-ink-sub md:text-lg">{track.artistName}</p>
+        <p className="mt-3 text-[15px] font-medium text-ink-sub md:text-lg">{track.artistName}</p>
 
         {rating?.average != null && (
           <p className="mt-6 flex items-center gap-2">
             <StarIcon className="size-5 text-accent" />
-            <span className="text-[22px] font-bold text-accent-strong">
+            <span className="text-[22px] font-bold text-ink">
               <span className="sr-only">평균 별점 </span>
               {rating.average.toFixed(1)}
             </span>
-            <span className="text-sm font-medium text-muted">
+            <span className="text-[13px] font-medium text-ink-sub">
               평균 별점 · {rating.count.toLocaleString("ko-KR")}명 평가
             </span>
           </p>
         )}
 
-        <p className="mt-2 text-[15px] text-ink md:text-[17px]">{reason}</p>
+        <p className="mt-2 text-[15px] text-ink">{reason}</p>
 
         <div className="mt-6 flex gap-2">
           <button
@@ -87,7 +87,7 @@ export function TodayHero({ item, inWishlist, onToggleWishlist }: TodayHeroProps
             onClick={handlePreview}
             disabled={!track.previewUrl}
             title={track.previewUrl ? undefined : "미리듣기를 제공하지 않는 곡이에요"}
-            className="inline-flex h-[52px] flex-1 items-center justify-center gap-2 rounded-full bg-accent px-6 text-[15px] md:flex-none md:text-base font-semibold text-white shadow-[0_6px_18px_rgb(222_66_33/0.25),inset_0_1px_0_rgb(255_255_255/0.35)] transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex h-[52px] flex-1 items-center justify-center gap-2 rounded-full bg-accent px-6 text-[15px] md:flex-none font-semibold text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.35)] transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {playing ? <PauseIcon className="size-[18px]" /> : <PlayIcon className="size-[18px]" />}
             {playing ? "일시정지" : "미리듣기"}
@@ -96,7 +96,7 @@ export function TodayHero({ item, inWishlist, onToggleWishlist }: TodayHeroProps
             type="button"
             onClick={onToggleWishlist}
             aria-pressed={inWishlist}
-            className="inline-flex size-[52px] items-center justify-center gap-2 glass rounded-full text-base md:w-auto md:px-6 font-semibold text-ink transition hover:bg-white/70 aria-pressed:text-accent-strong"
+            className="inline-flex size-[52px] items-center justify-center gap-2 glass rounded-full text-[15px] md:w-auto md:px-6 font-semibold text-ink transition hover:bg-white/70 aria-pressed:text-accent-strong"
           >
             <BookmarkIcon filled={inWishlist} className="size-[18px]" />
             <span className="sr-only md:not-sr-only">들어볼래요</span>

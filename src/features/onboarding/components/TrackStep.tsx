@@ -53,35 +53,35 @@ export function TrackStep({ artists, picked, onToggle, onComplete, onBack, submi
         backDisabled={submitting}
       />
 
-      <div className="mt-6 grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_260px]">
+      <div className="mt-8 grid items-start gap-8 md:grid-cols-[minmax(0,1fr)_260px]">
         <div>
           <SearchField label="좋아하는 곡이나 아티스트 검색" value={query} onChange={(e) => setQuery(e.target.value)} />
 
-          <p className="mt-6 text-[13px] font-bold">
+          <p className="mt-8 text-[13px] font-bold">
             {searching ? (
               "검색 결과"
             ) : (
               <>
                 고른 아티스트의 인기곡
                 {artists.length > 0 && (
-                  <span className="font-medium text-muted"> · {artists.map((a) => a.name).join(" · ")}</span>
+                  <span className="font-medium text-ink-sub"> · {artists.map((a) => a.name).join(" · ")}</span>
                 )}
               </>
             )}
           </p>
 
-          <div className="mt-2">
+          <div className="mt-3">
             {list.status === "loading" && <RowsSkeleton label="곡을 불러오는 중" />}
             {list.status === "error" && (
-              <p className="py-6 text-center text-sm text-accent-strong">곡을 불러오지 못했어요.</p>
+              <p className="py-6 text-center text-[15px] text-accent-strong">곡을 불러오지 못했어요.</p>
             )}
             {list.status === "success" && list.data.length === 0 && (
-              <p className="py-6 text-center text-sm text-muted">
+              <p className="py-6 text-center text-[13px] text-ink-sub">
                 {searching ? "검색 결과가 없어요." : "좋아하는 곡을 검색해서 담아 주세요."}
               </p>
             )}
             {list.status === "success" && (
-              <ul>
+              <ul className="flex flex-col gap-0.5">
                 {list.data.map((track) => {
                   const on = picked.some((p) => p.appleId === track.appleId);
                   return (
@@ -96,7 +96,7 @@ export function TrackStep({ artists, picked, onToggle, onComplete, onBack, submi
                       />
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-[15px] font-semibold">{track.title}</p>
-                        <p className="truncate text-[13px] text-muted">{track.artistName}</p>
+                        <p className="truncate text-[13px] text-ink-sub">{track.artistName}</p>
                       </div>
                       <button
                         type="button"
@@ -120,17 +120,17 @@ export function TrackStep({ artists, picked, onToggle, onComplete, onBack, submi
           </div>
         </div>
 
-        <aside className="order-first md:glass md:sticky md:top-24 md:order-none md:rounded-3xl md:p-6">
+        <aside className="order-first md:glass md:sticky md:top-24 md:order-none md:card-24 md:card-p-4">
           <p className="text-[13px] font-bold">
             담은 곡{" "}
-            <span className="font-medium text-muted">
+            <span className="font-medium text-ink-sub">
               {picked.length} / {MAX_TRACKS}
             </span>
           </p>
           {picked.length > 0 && (
-            <ul className="mt-4 flex flex-col gap-4">
+            <ul className="mt-3 flex flex-col gap-0.5">
               {picked.map((track) => (
-                <li key={track.appleId} className="flex items-center gap-2">
+                <li key={track.appleId} className="flex items-center gap-2 py-2">
                   <Artwork
                     seed={track.appleId}
                     artworkUrl={track.artworkUrl}
@@ -140,14 +140,14 @@ export function TrackStep({ artists, picked, onToggle, onComplete, onBack, submi
                     className="w-10 shrink-0"
                   />
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-semibold">{track.title}</p>
-                    <p className="truncate text-xs text-muted">{track.artistName}</p>
+                    <p className="truncate text-[15px] font-semibold">{track.title}</p>
+                    <p className="truncate text-[13px] text-ink-sub">{track.artistName}</p>
                   </div>
                   <button
                     type="button"
                     aria-label={`${track.title} 빼기`}
                     onClick={() => onToggle(track, track.source)}
-                    className="tap-target grid size-7 shrink-0 place-items-center rounded-full text-muted hover:bg-ink/5 hover:text-ink"
+                    className="tap-target grid size-7 shrink-0 place-items-center rounded-full text-ink-sub hover:bg-ink/5 hover:text-ink"
                   >
                     <CloseIcon className="size-4" />
                   </button>
@@ -155,14 +155,14 @@ export function TrackStep({ artists, picked, onToggle, onComplete, onBack, submi
               ))}
             </ul>
           )}
-          <p className="mt-2 text-[13px] text-muted">담은 곡은 마이 페이지의 인생곡이 되고, 비슷한 곡을 바로 추천해 드려요.</p>
+          <p className="mt-2 text-[13px] text-ink-sub">담은 곡은 마이 페이지의 인생곡이 되고, 비슷한 곡을 바로 추천해 드려요.</p>
           {error && (
             <p role="alert" className="mt-2 text-[13px] font-semibold text-accent-strong">
               {error}
             </p>
           )}
           {remaining > 0 ? (
-            <p className="mt-6 grid h-[52px] place-items-center rounded-full bg-ink/6 text-[15px] font-bold text-muted">
+            <p className="mt-6 grid h-[52px] place-items-center rounded-btn bg-ink/6 text-[15px] font-bold text-ink-sub">
               {remaining}곡 더 담으면 시작할 수 있어요
             </p>
           ) : (

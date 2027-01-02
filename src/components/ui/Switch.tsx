@@ -11,8 +11,8 @@ export function Switch({ label, description, checked, disabled = false, onChange
   return (
     <label className={`flex min-h-16 items-center justify-between gap-4 py-2 ${disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer"}`}>
       <span className="min-w-0">
-        <span className="block text-base font-medium">{label}</span>
-        {description && <span className="block text-[13px] text-muted">{description}</span>}
+        <span className="block text-[15px] font-medium">{label}</span>
+        {description && <span className="block text-[13px] text-ink-sub">{description}</span>}
       </span>
       <input type="checkbox" role="switch" className="peer sr-only" checked={checked} disabled={disabled} onChange={(event) => onChange(event.target.checked)} />
       <span

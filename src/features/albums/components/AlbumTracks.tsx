@@ -11,20 +11,20 @@ export function AlbumTracks({ album }: { album: AlbumDetail }) {
   const discs = [...new Set(tracks.map((track) => track.discNumber ?? 1))];
 
   return (
-    <section aria-labelledby="album-tracks" className="flex min-w-0 flex-col gap-2">
+    <section aria-labelledby="album-tracks" className="flex min-w-0 flex-col gap-3">
       <h2 id="album-tracks" className="text-lg font-bold sm:text-[22px]">
         수록곡
       </h2>
       {trackCount !== null && trackCount > tracks.length && tracks.length > 0 && (
-        <p className="text-[13px] text-muted">
+        <p className="text-[13px] text-ink-sub">
           {trackCount}곡 중 {tracks.length}곡 표시
         </p>
       )}
-      {tracks.length === 0 && <p className="text-sm text-muted">수록곡 정보가 아직 없어요.</p>}
+      {tracks.length === 0 && <p className="text-[13px] text-ink-sub">수록곡 정보가 아직 없어요.</p>}
       {discs.map((disc) => (
         <div key={disc}>
           {discs.length > 1 && <h3 className="pt-2 text-[13px] font-semibold text-ink-sub">디스크 {disc}</h3>}
-          <ol className="divide-y divide-line">
+          <ol className="flex flex-col gap-0.5 divide-y divide-line">
             {tracks
               .filter((track) => (track.discNumber ?? 1) === disc)
               .map((track) => (
@@ -33,7 +33,7 @@ export function AlbumTracks({ album }: { album: AlbumDetail }) {
           </ol>
         </div>
       ))}
-      {copyright && <p className="pt-2 text-[13px] text-muted">{copyright}</p>}
+      {copyright && <p className="pt-2 text-[13px] text-ink-sub">{copyright}</p>}
     </section>
   );
 }
@@ -44,7 +44,7 @@ function AlbumTrackRow({ track, albumArtist }: { track: AlbumTrack; albumArtist:
   return (
     <li>
       <Link href={`/tracks/${track.appleId}`} prefetch={false} className="group flex min-h-14 items-center gap-2 py-2">
-        <span className="w-6 shrink-0 text-[13px] text-muted tabular-nums">{track.trackNumber}</span>
+        <span className="w-6 shrink-0 text-[13px] text-ink-sub tabular-nums">{track.trackNumber}</span>
         <span className="min-w-0 flex-1">
           <span
             className={`block truncate text-[15px] group-hover:underline ${playing ? "font-bold text-accent-strong" : "font-medium"}`}
@@ -52,10 +52,10 @@ function AlbumTrackRow({ track, albumArtist }: { track: AlbumTrack; albumArtist:
             {track.title}
           </span>
           {track.artistDisplayName !== albumArtist && (
-            <span className="block truncate text-[13px] text-muted">{track.artistDisplayName}</span>
+            <span className="block truncate text-[13px] text-ink-sub">{track.artistDisplayName}</span>
           )}
         </span>
-        <span className="shrink-0 text-[13px] text-muted tabular-nums">{duration(track.durationMs)}</span>
+        <span className="shrink-0 text-[13px] text-ink-sub tabular-nums">{duration(track.durationMs)}</span>
         <span className="w-12 shrink-0 text-right">
           <RatingBadge rating={track.rating} className="text-[13px]" />
         </span>

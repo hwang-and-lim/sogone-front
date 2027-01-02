@@ -23,8 +23,8 @@ export function FollowListView({ user, kind }: { user: UserRef; kind: FollowKind
   const { label, empty } = TABS.find((tab) => tab.kind === kind)!;
 
   return (
-    <section className="glass-card mx-auto flex w-full max-w-[640px] flex-col gap-4 rounded-[20px] p-4 sm:p-6">
-      <h1 className="text-2xl font-extrabold">{label}</h1>
+    <section className="glass-card mx-auto flex w-full max-w-[640px] flex-col gap-3 card-20 card-p-4">
+      <h1 className="text-[22px] font-extrabold">{label}</h1>
       <nav aria-label="팔로우 목록" className="flex gap-2">
         {TABS.map((tab) => (
           <Link
@@ -33,7 +33,7 @@ export function FollowListView({ user, kind }: { user: UserRef; kind: FollowKind
             replace
             prefetch={false}
             aria-current={tab.kind === kind ? "page" : undefined}
-            className={`inline-flex h-12 items-center rounded-full px-4 text-sm font-semibold ${tab.kind === kind ? "bg-ink text-white" : "glass text-ink hover:bg-white/70"}`}
+            className={`inline-flex h-12 items-center rounded-btn px-4 text-[15px] font-semibold ${tab.kind === kind ? "bg-ink text-white" : "glass text-ink hover:bg-white/70"}`}
           >
             {tab.label}
           </Link>
@@ -56,7 +56,7 @@ export function FollowListView({ user, kind }: { user: UserRef; kind: FollowKind
         errorMessage={(error) =>
           error instanceof ApiError && error.code === "USER_NOT_FOUND" ? "사용자를 찾을 수 없어요." : "목록을 불러오지 못했어요. 다시 시도해 주세요."
         }
-        header={(first) => <p className="text-[13px] text-muted">{first.totalElements.toLocaleString("ko-KR")}명</p>}
+        header={(first) => <p className="text-[13px] text-ink-sub">{first.totalElements.toLocaleString("ko-KR")}명</p>}
       />
     </section>
   );

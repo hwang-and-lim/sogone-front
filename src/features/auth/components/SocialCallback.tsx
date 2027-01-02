@@ -35,8 +35,8 @@ export function SocialCallback({ provider }: { provider: string }) {
   if (error) {
     return (
       <div className="mx-auto flex min-h-80 max-w-[400px] flex-col items-center justify-center gap-2 text-center">
-        <h1 className="text-xl font-bold">로그인하지 못했어요</h1>
-        <p role="alert" className="text-sm text-ink-sub">
+        <h1 className="text-[22px] font-bold">로그인하지 못했어요</h1>
+        <p role="alert" className="text-[15px] text-ink-sub">
           {error}
         </p>
         <Link

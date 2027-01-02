@@ -41,11 +41,11 @@ export function ProfileView({ user }: { user: UserRef }) {
   const { userId, nickname, stats, isMe, isBlocked, isFollowing } = profile.data;
   const ratingsHref = isMe ? "/me/ratings" : `/users/${userId}/ratings`;
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-8">
       {/* 다시 불러온 값이 달라지면 눌러 둔 상태 대신 그 값을 보여 줘요 */}
       <ProfileHeader key={`${isFollowing}:${stats.followerCount}`} profile={profile.data} ratingsHref={ratingsHref} onChanged={profile.reload} />
       {isBlocked ? (
-        <p className="glass rounded-[20px] p-6 text-[15px] text-ink-sub">차단한 사용자예요. 차단을 해제하면 평가와 인생곡을 볼 수 있어요.</p>
+        <p className="glass card-20 card-p-4 text-[15px] text-ink-sub">차단한 사용자예요. 차단을 해제하면 평가와 인생곡을 볼 수 있어요.</p>
       ) : (
         <>
           <FavoriteTracks userId={userId} title={`${nickname}님의 인생곡`} isMe={isMe} />
@@ -59,7 +59,7 @@ export function ProfileView({ user }: { user: UserRef }) {
         <Link
           href="/me/settings"
           prefetch={false}
-          className="glass inline-flex h-[52px] items-center self-center rounded-full px-6 text-[15px] font-semibold hover:bg-white/70"
+          className="glass inline-flex h-[52px] items-center self-center rounded-btn px-6 text-[15px] font-semibold hover:bg-white/70"
         >
           설정
         </Link>
@@ -78,13 +78,13 @@ function ProfileHeader({ profile, ratingsHref, onChanged }: ProfileHeaderProps) 
   const followers = Math.max(0, stats.followerCount + Number(following) - Number(profile.isFollowing));
 
   return (
-    <header className="flex flex-col gap-6">
+    <header className="flex flex-col gap-8">
       <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
         <div className="flex min-w-0 flex-1 basis-60 items-center gap-4">
-          <UserAvatar user={profile} className="size-16 text-[22px] sm:size-[88px] sm:text-[30px]" />
+          <UserAvatar user={profile} className="size-16 text-[22px] sm:size-[88px]" />
           <div className="min-w-0">
-            <h1 className="text-[22px] leading-tight font-extrabold tracking-tight break-words sm:text-[32px]">{nickname}</h1>
-            {bio && <p className="mt-2 text-[15px] break-words whitespace-pre-line text-muted">{bio}</p>}
+            <h1 className="text-[22px] leading-tight font-extrabold tracking-tight break-words">{nickname}</h1>
+            {bio && <p className="mt-3 text-[15px] break-words whitespace-pre-line text-ink-sub">{bio}</p>}
           </div>
         </div>
         {isMe && (
@@ -104,7 +104,7 @@ function ProfileHeader({ profile, ratingsHref, onChanged }: ProfileHeaderProps) 
         )}
       </div>
 
-      <ul className="glass grid grid-cols-4 rounded-[20px] p-2 sm:max-w-[480px]">
+      <ul className="glass grid grid-cols-4 gap-2 card-20 card-p-4 sm:max-w-[480px]">
         <Stat href={isBlocked ? undefined : ratingsHref} label="평가" value={stats.ratingCount} />
         <Stat href={isBlocked ? undefined : ratingsHref} label="리뷰" value={stats.reviewCount} />
         <Stat href={`/users/${userId}/followers`} label="팔로워" value={followers} />
@@ -115,13 +115,13 @@ function ProfileHeader({ profile, ratingsHref, onChanged }: ProfileHeaderProps) 
         <Link
           href="/me/wishlist"
           prefetch={false}
-          className="glass flex h-14 items-center justify-between gap-4 rounded-[20px] px-6 text-[15px] font-semibold hover:bg-white/70 sm:max-w-[480px]"
+          className="glass flex h-14 items-center justify-between gap-4 rounded-[20px] px-4 text-[15px] font-semibold hover:bg-white/70 sm:max-w-[480px]"
         >
           <span className="flex items-center gap-2">
             <BookmarkIcon filled className="size-[18px] text-accent" />
             들어볼래요
           </span>
-          <span aria-hidden className="text-muted">
+          <span aria-hidden className="text-ink-sub">
             →
           </span>
         </Link>
@@ -137,15 +137,15 @@ function ProfileHeader({ profile, ratingsHref, onChanged }: ProfileHeaderProps) 
 function Stat({ href, label, value }: { href?: string; label: string; value: number }) {
   const content = (
     <>
-      <span className="text-lg font-extrabold sm:text-2xl">{value.toLocaleString("ko-KR", { notation: "compact" })}</span>
-      <span className="text-[13px] text-muted">{label}</span>
+      <span className="text-lg font-extrabold sm:text-[22px]">{value.toLocaleString("ko-KR", { notation: "compact" })}</span>
+      <span className="text-[13px] text-ink-sub">{label}</span>
     </>
   );
   const className = "flex min-h-14 flex-col items-center justify-center";
   return (
     <li>
       {href ? (
-        <Link href={href} prefetch={false} className={`${className} rounded-[14px] hover:bg-white/40`}>
+        <Link href={href} prefetch={false} className={`${className} rounded-btn hover:bg-white/40`}>
           {content}
         </Link>
       ) : (
@@ -175,7 +175,7 @@ function FavoriteTracks({ userId, title, isMe }: { userId: number; title: string
             type="button"
             onClick={() => setEditing(true)}
             aria-label="인생곡 편집"
-            className="-my-2 flex h-12 min-w-12 shrink-0 items-center justify-end text-[13px] text-muted hover:text-ink"
+            className="-my-2 flex h-12 min-w-12 shrink-0 items-center justify-end text-[13px] text-ink-sub hover:text-ink"
           >
             {favorites.data.length > 0 ? "편집" : "고르기"}
           </button>
@@ -202,7 +202,7 @@ function FavoriteTracks({ userId, title, isMe }: { userId: number; title: string
               <Link href={`/tracks/${track.appleId}`} prefetch={false} className="group block">
                 <Artwork seed={track.appleId} artworkUrl={track.artworkUrl} alt="" sizes="140px" />
                 <p className="mt-2 truncate text-[13px] font-semibold group-hover:underline">{track.title}</p>
-                <p className="truncate text-xs text-muted">{track.artistName}</p>
+                <p className="truncate text-[13px] text-ink-sub">{track.artistName}</p>
               </Link>
             </li>
           ))}
@@ -214,7 +214,7 @@ function FavoriteTracks({ userId, title, isMe }: { userId: number; title: string
 
 function RecentRatings({ user, moreHref }: { user: UserRef; moreHref: string }) {
   const recent = useAsync(useCallback(() => getUserRatings(user, { type: "TRACK", sort: "LATEST" }, 0, RECENT_SHOWN), [user]));
-  const grid = "grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 lg:grid-cols-6";
+  const grid = "grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6";
   const hasMore = recent.status === "success" && recent.data.totalElements > 0;
 
   return (
@@ -235,12 +235,12 @@ function RecentRatings({ user, moreHref }: { user: UserRef; moreHref: string }) 
 
 function HitRate({ value, isMe }: { value: number; isMe: boolean }) {
   return (
-    <section aria-labelledby="hit-rate" className="glass flex items-center justify-between gap-4 rounded-[20px] p-6">
+    <section aria-labelledby="hit-rate" className="glass flex items-center justify-between gap-4 card-20 card-p-4">
       <div>
-        <h2 id="hit-rate" className="text-base font-bold">
+        <h2 id="hit-rate" className="text-[15px] font-bold">
           추천 적중률
         </h2>
-        <p className="text-[13px] text-muted">{isMe ? "내가" : "이 사용자가"} 추천한 곡에 다른 사람들이 준 평균 별점</p>
+        <p className="text-[13px] text-ink-sub">{isMe ? "내가" : "이 사용자가"} 추천한 곡에 다른 사람들이 준 평균 별점</p>
       </div>
       <p className="flex shrink-0 items-center gap-2 text-[22px] font-extrabold">
         <StarIcon className="size-4 text-accent" />
@@ -252,7 +252,7 @@ function HitRate({ value, isMe }: { value: number; isMe: boolean }) {
 
 export function ProfileSkeleton() {
   return (
-    <SkeletonGroup label="프로필을 불러오는 중" className="flex flex-col gap-6">
+    <SkeletonGroup label="프로필을 불러오는 중" className="flex flex-col gap-8">
       <div className="flex items-center gap-4">
         <SkeletonBox className="size-16 shrink-0 rounded-full sm:size-[88px]" />
         <SkeletonBox className="h-8 w-40 rounded" />

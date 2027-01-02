@@ -20,13 +20,18 @@ export function TrackHero({ track }: { track: TrackDetail }) {
         />
       </div>
       <div className="min-w-0">
-        <h1 className="text-[22px] font-bold leading-tight tracking-tight sm:text-4xl sm:font-extrabold">{track.title}</h1>
-        <p className="mt-2 text-[15px] font-medium sm:text-[17px] text-ink-sub">
+        <h1 className="text-[22px] font-bold leading-tight tracking-tight sm:text-5xl sm:leading-tight sm:font-extrabold">{track.title}</h1>
+        <p className="text-[15px] leading-8 font-medium text-ink-sub">
           <ArtistLinks displayName={track.artistName} artists={track.artists} />
         </p>
-        <p className="mt-2 text-[13px] text-muted">
+        <p className="text-[13px] leading-8 text-ink-sub">
           {year && `${year}년 · `}
-          <Link href={`/albums/${track.album.appleId}`} prefetch={false} className="hover:underline">
+          {/* 누르는 영역은 아티스트 이름과 겹치지 않게 아래로 넓혀요 */}
+          <Link
+            href={`/albums/${track.album.appleId}`}
+            prefetch={false}
+            className="relative inline-block before:absolute before:top-0 before:left-0 before:h-12 before:w-full before:min-w-12 hover:underline"
+          >
             「{track.album.title}」
           </Link>
         </p>

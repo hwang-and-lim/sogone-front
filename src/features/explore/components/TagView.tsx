@@ -21,10 +21,10 @@ export function TagView({ tagId }: { tagId: string }) {
   }
 
   return (
-    <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-2">
-        <h1 className="text-[28px] font-extrabold tracking-tight break-all sm:text-4xl">#{tag.data.name}</h1>
-        <p className="text-[13px] text-muted">이 태그를 단 사람이 많은 곡부터 보여 드려요</p>
+    <div className="flex flex-col gap-8">
+      <div className="flex flex-col gap-3">
+        <h1 className="text-[22px] font-extrabold tracking-tight break-all sm:text-5xl sm:leading-tight">#{tag.data.name}</h1>
+        <p className="text-[13px] text-ink-sub">이 태그를 단 사람이 많은 곡부터 보여 드려요</p>
       </div>
       <PagedList<TagTrack>
         fetchPage={fetchPage}
@@ -32,7 +32,7 @@ export function TagView({ tagId }: { tagId: string }) {
         renderItem={({ track, rating, tagCount }) => (
           <TrackRow key={track.appleId} track={track} rating={rating} note={`${tagCount.toLocaleString("ko-KR")}명이 태그`} />
         )}
-        listClassName="divide-y divide-line"
+        listClassName="flex flex-col gap-0.5 divide-y divide-line"
         errorMessage={() => "곡을 불러오지 못했어요. 잠시 후 다시 시도해 주세요."}
         empty={<p className="py-4 text-[15px] text-ink-sub">이 태그가 붙은 곡이 아직 없어요.</p>}
       />

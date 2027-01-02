@@ -17,7 +17,7 @@ export function Checkbox({ children, className = "", ...inputProps }: CheckboxPr
           <path d="M5 12.5l4.5 4.5L19 7.5" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </span>
-      <span className="text-sm font-semibold text-ink">{children}</span>
+      <span className="text-[15px] font-semibold text-ink">{children}</span>
     </label>
   );
 }

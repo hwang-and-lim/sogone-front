@@ -39,7 +39,7 @@ export function PushSection({ initial }: { initial: PushSettings }) {
       <Switch label="댓글" description="내 글과 댓글에 달린 댓글" checked={settings.comment} disabled={!settings.enabled} onChange={(comment) => change({ comment })} />
       <Switch label="팔로우" description="나를 새로 팔로우한 사람" checked={settings.follow} disabled={!settings.enabled} onChange={(follow) => change({ follow })} />
       {error && (
-        <p role="alert" className="py-4 text-sm font-semibold text-accent-strong">
+        <p role="alert" className="py-4 text-[15px] font-semibold text-accent-strong">
           {error}
         </p>
       )}

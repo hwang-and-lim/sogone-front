@@ -14,7 +14,7 @@ export function ForYouSection({ section }: { section: RecommendationSection }) {
   return (
     <section aria-labelledby={headingId}>
       <SectionHeader id={headingId} title={section.title} />
-      <ul className="grid gap-x-6 md:grid-cols-2">
+      <ul className="grid gap-x-6 gap-y-0.5 md:grid-cols-2">
         {section.items.map((item) => (
           <li key={item.impressionId} className="border-t border-dashed border-line md:border-solid">
             <Link
@@ -37,7 +37,7 @@ export function ForYouSection({ section }: { section: RecommendationSection }) {
               </div>
               <div className="min-w-0 flex-1">
                 <p className="truncate text-[15px] font-medium text-ink group-hover:underline">{item.track.title}</p>
-                <p className="truncate text-[13px] text-muted">{item.track.artistName}</p>
+                <p className="truncate text-[13px] text-ink-sub">{item.track.artistName}</p>
               </div>
               <RatingBadge rating={item.rating} className="text-[15px] text-ink" />
             </Link>

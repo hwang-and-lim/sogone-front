@@ -40,7 +40,7 @@ export function CollectionForm({ initial, note, submitLabel, onSubmit }: Collect
   };
 
   return (
-    <form onSubmit={submit} noValidate className="flex flex-col gap-6">
+    <form onSubmit={submit} noValidate className="flex flex-col gap-8">
       <TextField
         label="이름"
         value={title}
@@ -64,7 +64,7 @@ export function CollectionForm({ initial, note, submitLabel, onSubmit }: Collect
           rows={3}
           className="glass resize-none rounded-[14px] p-4 text-[15px] outline-none focus-visible:outline-2 focus-visible:outline-accent/50"
         />
-        <p className="text-right text-xs text-muted">
+        <p className="text-right text-[13px] text-ink-sub">
           {description.length} / {MAX_DESCRIPTION}
         </p>
       </div>
@@ -76,9 +76,9 @@ export function CollectionForm({ initial, note, submitLabel, onSubmit }: Collect
           onChange={setIsPublic}
         />
       </div>
-      {note && <p className="text-[13px] break-words text-muted">{note}</p>}
+      {note && <p className="text-[13px] break-words text-ink-sub">{note}</p>}
       {error && (
-        <p role="alert" className="text-sm font-semibold text-accent-strong">
+        <p role="alert" className="text-[15px] font-semibold text-accent-strong">
           {error}
         </p>
       )}

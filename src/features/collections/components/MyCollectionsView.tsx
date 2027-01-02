@@ -19,15 +19,15 @@ export function MyCollectionsView() {
   const collections = useAsync(useCallback(() => getMyCollections(), []));
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-8">
       <div className="flex flex-col gap-2">
-        <Link href="/me" prefetch={false} className="flex h-12 items-center self-start text-sm text-ink-sub hover:text-ink">
+        <Link href="/me" prefetch={false} className="flex h-12 min-w-12 items-center self-start text-[15px] text-ink-sub hover:text-ink">
           ← 마이
         </Link>
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
-          <div className="flex flex-col gap-2">
-            <h1 className="text-[28px] font-extrabold tracking-tight sm:text-4xl">내 컬렉션</h1>
-            <p className="text-[13px] text-muted">곡을 내 기준으로 묶어 두고 공유할 수 있어요</p>
+          <div className="flex flex-col gap-3">
+            <h1 className="text-[22px] font-extrabold tracking-tight sm:text-5xl sm:leading-tight">내 컬렉션</h1>
+            <p className="text-[13px] text-ink-sub">곡을 내 기준으로 묶어 두고 공유할 수 있어요</p>
           </div>
           <Button onClick={() => setCreating(true)}>
             <PlusIcon className="size-[18px]" />새 컬렉션 만들기

@@ -14,15 +14,15 @@ export function TrackOrderList({ tracks, onChange, disabled = false }: TrackOrde
     onChange(next);
   };
 
-  const button = "grid size-12 shrink-0 place-items-center rounded-full text-muted hover:bg-ink/5 hover:text-ink disabled:opacity-30";
+  const button = "grid size-12 shrink-0 place-items-center rounded-full text-ink-sub hover:bg-ink/5 hover:text-ink disabled:opacity-30";
   return (
-    <ol className="divide-y divide-line">
+    <ol className="flex flex-col gap-0.5 divide-y divide-line">
       {tracks.map(({ appleId, title, artistName, artworkUrl }, index) => (
         <li key={appleId} className="flex items-center gap-2 py-2">
           <Artwork seed={appleId} artworkUrl={artworkUrl} alt="" sizes="48px" className="w-12 shrink-0" />
           <div className="min-w-0 flex-1">
             <p className="truncate text-[15px] font-medium">{title}</p>
-            <p className="truncate text-[13px] text-muted">{artistName}</p>
+            <p className="truncate text-[13px] text-ink-sub">{artistName}</p>
           </div>
           <div className="flex shrink-0">
             <button type="button" disabled={disabled || index === 0} onClick={() => move(index, -1)} aria-label={`${title} 위로 옮기기`} className={button}>

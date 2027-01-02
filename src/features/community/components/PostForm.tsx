@@ -97,8 +97,8 @@ function PostForm({ post, initialType, onSaved }: PostFormProps) {
 
   return (
     // 안에 태그 입력 form이 있어서(form은 겹칠 수 없어요) form 없이 버튼으로 저장해요
-    <div className="mx-auto flex w-full max-w-[760px] flex-col gap-6">
-      <h1 className="text-[28px] font-extrabold tracking-tight sm:text-4xl">{post ? "글 고치기" : isRecommend ? "추천 글 쓰기" : "글쓰기"}</h1>
+    <div className="mx-auto flex w-full max-w-[760px] flex-col gap-8">
+      <h1 className="text-[22px] font-extrabold tracking-tight sm:text-5xl sm:leading-tight">{post ? "글 고치기" : isRecommend ? "추천 글 쓰기" : "글쓰기"}</h1>
 
       <div className="flex flex-col gap-2">
         <h2 className="text-[13px] font-bold">글 종류</h2>
@@ -108,7 +108,7 @@ function PostForm({ post, initialType, onSaved }: PostFormProps) {
       <div className="flex flex-col gap-2">
         <h2 className="flex flex-wrap items-baseline gap-x-2 text-[13px] font-bold">
           {isRecommend ? "추천할 곡" : "곡 첨부"}
-          <span className="font-normal text-muted">
+          <span className="font-normal text-ink-sub">
             {!isRecommend && "선택, "}최대 {MAX_ATTACHMENTS}곡
           </span>
         </h2>
@@ -166,9 +166,9 @@ function PostForm({ post, initialType, onSaved }: PostFormProps) {
           maxLength={MAX_BODY}
           rows={7}
           placeholder={isRecommend ? "어떤 순간에 듣기 좋은지, 왜 좋아하는지 들려주세요." : "내용을 입력해 주세요."}
-          className="glass w-full resize-y rounded-[14px] p-4 text-base leading-relaxed outline-none placeholder:text-muted focus:outline-2 focus:outline-accent/50"
+          className="glass w-full resize-y rounded-[14px] p-4 text-[15px] leading-relaxed outline-none placeholder:text-ink-sub focus:outline-2 focus:outline-accent/50"
         />
-        <p className="text-right text-xs text-muted">
+        <p className="text-right text-[13px] text-ink-sub">
           {body.length.toLocaleString("ko-KR")} / {MAX_BODY.toLocaleString("ko-KR")}
         </p>
       </div>
@@ -176,18 +176,18 @@ function PostForm({ post, initialType, onSaved }: PostFormProps) {
       <div className="flex flex-col gap-2">
         <h2 id="post-tags" className="flex flex-wrap items-baseline gap-x-2 text-[13px] font-bold">
           분위기 태그
-          <span className="font-normal text-muted">선택, {MAX_TAGS}개까지</span>
+          <span className="font-normal text-ink-sub">선택, {MAX_TAGS}개까지</span>
         </h2>
         <TagPicker appleId={picked.find((item) => item.kind === "TRACK")?.track.appleId ?? null} labelledBy="post-tags" selected={tags} onChange={setTags} />
       </div>
 
       {error && (
-        <p role="alert" className="text-sm font-semibold text-accent-strong">
+        <p role="alert" className="text-[15px] font-semibold text-accent-strong">
           {error}
         </p>
       )}
       <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-2 border-t border-line pt-6">
-        {missing.length > 0 && <p className="text-[13px] text-muted">채워 주세요: {missing.join(", ")}</p>}
+        {missing.length > 0 && <p className="text-[13px] text-ink-sub">채워 주세요: {missing.join(", ")}</p>}
         <div className="flex gap-2">
           <Button variant="glass" onClick={() => router.back()} disabled={saving}>
             취소

@@ -44,7 +44,7 @@ function UserMenuView({ me, loading = false }: { me: Me; loading?: boolean }) {
           <span aria-hidden className="absolute right-3 top-3 size-2 rounded-full bg-accent ring-2 ring-white" />
         )}
       </Link>
-      <ProfileMenu user={me} unread={unread} loading={loading} />
+      <ProfileMenu user={me} loading={loading} />
     </div>
   );
 }

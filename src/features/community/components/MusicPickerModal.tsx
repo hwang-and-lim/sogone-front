@@ -77,7 +77,7 @@ function MusicPicker({ picked, onChange, max, tracksOnly = false, countLabel = "
 
   return (
     <>
-      <div className="flex flex-col gap-2">
+      <div className="flex flex-col gap-3">
         <SearchField label="곡, 앨범, 아티스트 검색" value={text} onChange={(event) => setText(event.target.value)} data-autofocus />
         {!tracksOnly && <Chips label="종류" options={KINDS} value={kind} onChange={setKind} />}
       </div>
@@ -87,14 +87,14 @@ function MusicPicker({ picked, onChange, max, tracksOnly = false, countLabel = "
         <div className="h-[min(360px,40dvh)] overflow-y-auto overscroll-contain">
           {list.status === "loading" && <RowsSkeleton label="불러오는 중" />}
           {list.status === "error" && (
-            <p role="alert" className="py-6 text-sm text-accent-strong">
+            <p role="alert" className="py-6 text-[15px] text-accent-strong">
               불러오지 못했어요. 잠시 후 다시 검색해 주세요.
             </p>
           )}
           {list.data?.length === 0 && (
-            <p className="py-6 text-sm text-muted">{q ? "검색 결과가 없어요." : "두 글자 이상 입력해 검색해 주세요."}</p>
+            <p className="py-6 text-[13px] text-ink-sub">{q ? "검색 결과가 없어요." : "두 글자 이상 입력해 검색해 주세요."}</p>
           )}
-          <ul>
+          <ul className="flex flex-col gap-0.5">
             {list.data?.map((item) => {
               const music = pickedItem(item);
               const on = picked.some((other) => pickedKey(other) === pickedKey(item));
@@ -103,7 +103,7 @@ function MusicPicker({ picked, onChange, max, tracksOnly = false, countLabel = "
                   <Artwork seed={music.appleId} artworkUrl={music.artworkUrl} alt="" sizes="48px" className="w-12 shrink-0" />
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-[15px] font-medium">{music.title}</p>
-                    <p className="truncate text-[13px] text-muted">{music.artistName}</p>
+                    <p className="truncate text-[13px] text-ink-sub">{music.artistName}</p>
                   </div>
                   <button
                     type="button"
@@ -125,12 +125,12 @@ function MusicPicker({ picked, onChange, max, tracksOnly = false, countLabel = "
       </div>
 
       {error && (
-        <p role="alert" className="text-sm font-semibold text-accent-strong">
+        <p role="alert" className="text-[15px] font-semibold text-accent-strong">
           {error}
         </p>
       )}
       <div className="flex items-center justify-between gap-4">
-        <p aria-live="polite" className="text-[13px] text-muted">
+        <p aria-live="polite" className="text-[13px] text-ink-sub">
           {countLabel} {picked.length} / {max}
         </p>
         <Button onClick={onDone}>완료</Button>

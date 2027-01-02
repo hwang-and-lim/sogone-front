@@ -22,14 +22,14 @@ export function RatingPanel(props: RatingPanelProps) {
   const { rating, myScore, hasReview, inWishlist, busy, error, onRate, onDeleteRating, onToggleWishlist, onWriteReview, onAddToCollection } = props;
 
   return (
-    <section aria-label="평가" className="glass-card rounded-[20px] p-6">
+    <section aria-label="평가" className="glass-card card-20 card-p-4">
       <div>
-        <p className="text-[13px] text-muted">평균 별점</p>
-        <p className="mt-2 flex items-center gap-2 text-[28px] font-extrabold">
+        <p className="text-[13px] text-ink-sub">평균 별점</p>
+        <p className="mt-2 flex items-center gap-2 text-[22px] font-extrabold">
           <StarIcon className="size-[22px] text-accent" />
           {rating.average == null ? "-" : rating.average.toFixed(1)}
         </p>
-        <p className="text-[13px] text-muted">{rating.count.toLocaleString("ko-KR")}명 평가</p>
+        <p className="text-[13px] text-ink-sub">{rating.count.toLocaleString("ko-KR")}명 평가</p>
       </div>
 
       <div className="mt-2">
