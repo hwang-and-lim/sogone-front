@@ -1,6 +1,6 @@
 import { mockArtistTracks } from "@/features/onboarding/mock";
 import { ApiError } from "@/lib/api/client";
-import type { Page, UserSummary } from "@/lib/api/types";
+import type { Page, UserSummary, Track } from "@/lib/api/types";
 import type { FavoriteTrack, FollowUser, RatingsQuery, TasteReport, UserProfile, UserRating, UserRatingsPage, UserRef } from "./types";
 
 const me = { nickname: "민지", bio: "새벽에 듣는 인디", profileImageUrl: "" };
@@ -59,9 +59,14 @@ export function mockFollowUsers(page: number): Page<FollowUser> {
 }
 
 const tracks = mockArtistTracks(["온정원", "무드살롱", "이서하"]);
+let favorites = tracks.slice(0, 7);
 
 export function mockFavoriteTracks(): FavoriteTrack[] {
-  return tracks.slice(0, 7).map((track, index) => ({ position: index + 1, track }));
+  return favorites.map((track, index) => ({ position: index + 1, track }));
+}
+
+export function mockSaveFavoriteTracks(next: Track[]) {
+  favorites = next;
 }
 
 const ratings: UserRating[] = Array.from({ length: 30 }, (_, index) => ({

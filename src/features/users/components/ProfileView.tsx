@@ -15,6 +15,7 @@ import { UnblockButton } from "@/features/moderation/components/UnblockButton";
 import { useAsync } from "@/hooks/useAsync";
 import { getFavoriteTracks, getUserProfile, getUserRatings } from "../api";
 import type { UserProfile, UserRef } from "../types";
+import { FavoriteTracksEditor } from "./FavoriteTracksEditor";
 import { FollowButton, ProfileSection, RatedCover } from "./parts";
 import { ProfileEditModal } from "./ProfileEditModal";
 import { TasteSection } from "./TasteSection";
@@ -47,7 +48,7 @@ export function ProfileView({ user }: { user: UserRef }) {
         <p className="glass rounded-[20px] p-6 text-[15px] text-ink-sub">차단한 사용자예요. 차단을 해제하면 평가와 인생곡을 볼 수 있어요.</p>
       ) : (
         <>
-          <FavoriteTracks userId={userId} title={`${nickname}님의 인생곡`} />
+          <FavoriteTracks userId={userId} title={`${nickname}님의 인생곡`} isMe={isMe} />
           <ProfileCollections userId={userId} isMe={isMe} />
           {isMe && <TasteSection nickname={nickname} />}
           <RecentRatings user={isMe ? "me" : String(userId)} moreHref={ratingsHref} />
@@ -154,17 +155,43 @@ function Stat({ href, label, value }: { href?: string; label: string; value: num
   );
 }
 
-function FavoriteTracks({ userId, title }: { userId: number; title: string }) {
+function FavoriteTracks({ userId, title, isMe }: { userId: number; title: string; isMe: boolean }) {
+  const [editing, setEditing] = useState(false);
   const favorites = useAsync(useCallback(() => getFavoriteTracks(userId), [userId]));
   const row = "flex gap-4 overflow-x-auto pb-2";
   const card = "w-[108px] shrink-0 sm:w-[140px]";
 
   return (
-    <ProfileSection id="favorite-tracks" title={title}>
+    <ProfileSection
+      id="favorite-tracks"
+      title={title}
+      action={
+        isMe && favorites.status === "success" && !editing ? (
+          <button
+            type="button"
+            onClick={() => setEditing(true)}
+            aria-label="인생곡 편집"
+            className="-my-2 flex h-12 min-w-12 shrink-0 items-center justify-end text-[13px] text-muted hover:text-ink"
+          >
+            {favorites.data.length > 0 ? "편집" : "고르기"}
+          </button>
+        ) : undefined
+      }
+    >
+      {editing && favorites.status === "success" && (
+        <FavoriteTracksEditor
+          initial={favorites.data.map(({ track }) => track)}
+          onCancel={() => setEditing(false)}
+          onSaved={() => {
+            setEditing(false);
+            favorites.reload();
+          }}
+        />
+      )}
       {favorites.status === "loading" && <CoverSkeletons label="인생곡을 불러오는 중" count={5} className="flex gap-4 overflow-hidden pb-2" itemClassName={card} />}
       {favorites.status === "error" && <LoadError message="인생곡을 불러오지 못했어요." onRetry={favorites.reload} />}
-      {favorites.status === "success" && favorites.data.length === 0 && <p className="py-4 text-[15px] text-ink-sub">아직 고른 인생곡이 없어요.</p>}
-      {favorites.status === "success" && favorites.data.length > 0 && (
+      {!editing && favorites.status === "success" && favorites.data.length === 0 && <p className="py-4 text-[15px] text-ink-sub">아직 고른 인생곡이 없어요.</p>}
+      {!editing && favorites.status === "success" && favorites.data.length > 0 && (
         <ol className={row}>
           {favorites.data.map(({ track }) => (
             <li key={track.appleId} className={card}>
