@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useState } from "react";
-import { Chips } from "@/components/ui/Chips";
+import { SelectMenu } from "@/components/ui/SelectMenu";
 import { SectionHeader } from "@/features/home/components/SectionHeader";
 import { PagedList } from "@/features/explore/components/PagedList";
 import { ProfileSection } from "@/features/users/components/parts";
@@ -22,8 +22,10 @@ export function CollectionsView() {
   const [sort, setSort] = useState<CollectionSort>("POPULAR");
   return (
     <div className="flex flex-col gap-8">
-      <h1 className="text-[22px] font-extrabold tracking-tight sm:text-5xl sm:leading-tight">컬렉션</h1>
-      <Chips label="정렬" options={SORTS} value={sort} onChange={setSort} />
+      <div className="flex items-center justify-between gap-4">
+        <h1 className="text-[22px] font-extrabold tracking-tight sm:text-5xl sm:leading-tight">컬렉션</h1>
+        <SelectMenu label="정렬" options={SORTS} value={sort} onChange={setSort} />
+      </div>
       <CollectionPages key={sort} fetchPage={useCallback((page: number) => getCollections(sort, page), [sort])} empty="아직 공개된 컬렉션이 없어요." />
     </div>
   );

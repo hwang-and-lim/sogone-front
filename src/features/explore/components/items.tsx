@@ -101,7 +101,7 @@ export function RowsSkeleton({ label, rows = 5 }: { label: string; rows?: number
     <SkeletonGroup label={label} className="flex flex-col gap-0.5">
       {Array.from({ length: rows }, (_, row) => (
         <div key={row} className="flex items-center gap-4 py-2">
-          <SkeletonBox className="size-12 shrink-0 rounded-[2px] sm:size-14" />
+          <SkeletonBox className="size-12 shrink-0 rounded-cover sm:size-14" />
           <div className="flex min-w-0 flex-1 flex-col gap-2">
             <SkeletonBox className="h-4 w-2/5 rounded" />
             <SkeletonBox className="h-3 w-1/4 rounded" />

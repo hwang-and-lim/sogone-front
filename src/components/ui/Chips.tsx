@@ -17,7 +17,7 @@ export function Chips<T extends string | number | boolean | null>({ label, optio
             type="button"
             aria-pressed={active}
             onClick={() => onChange(option.value)}
-            className={`h-12 min-w-12 rounded-btn px-4 text-[15px] font-semibold whitespace-nowrap transition ${active ? "bg-ink text-white" : "glass text-ink hover:bg-white/70"}`}
+            className={`h-12 min-w-12 rounded-btn px-4 text-[15px] font-semibold whitespace-nowrap transition ${active ? "bg-ink text-white" : "btn-quiet"}`}
           >
             {option.label}
             {option.note !== undefined && <span className={`ml-2 font-normal ${active ? "text-white/70" : "text-ink-sub"}`}>{option.note}</span>}

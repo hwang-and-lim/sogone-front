@@ -15,7 +15,7 @@ export function GenreCover({ genre, className }: GenreCoverProps) {
   return (
     <span
       aria-hidden
-      className={`absolute rotate-[10deg] overflow-hidden rounded-[2px] shadow-[1px_2px_0_rgb(0_0_0/0.12)] ${className}`}
+      className={`absolute rotate-[10deg] overflow-hidden rounded-cover shadow-[1px_2px_0_rgb(0_0_0/0.12)] ${className}`}
       // 표지가 없거나 불러오지 못하면 그라데이션이 보여요
       style={{ background: fallbackGradient(genre.slug) }}
     >

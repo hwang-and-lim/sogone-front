@@ -24,7 +24,7 @@ export function AlbumTracks({ album }: { album: AlbumDetail }) {
       {discs.map((disc) => (
         <div key={disc}>
           {discs.length > 1 && <h3 className="pt-2 text-[13px] font-semibold text-ink-sub">디스크 {disc}</h3>}
-          <ol className="flex flex-col gap-0.5 divide-y divide-line">
+          <ol className="flex flex-col gap-0.5">
             {tracks
               .filter((track) => (track.discNumber ?? 1) === disc)
               .map((track) => (

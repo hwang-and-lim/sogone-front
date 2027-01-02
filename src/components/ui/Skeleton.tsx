@@ -24,7 +24,7 @@ export function CoverSkeletons({ label, count, className, itemClassName = "" }: 
     <SkeletonGroup label={label} className={className}>
       {Array.from({ length: count }, (_, index) => (
         <div key={index} className={itemClassName}>
-          <SkeletonBox className="mr-[13.8%] aspect-square rounded-[2px]" />
+          <SkeletonBox className="mr-[13.8%] aspect-square rounded-cover" />
           <SkeletonBox className="mt-2 h-4 w-3/4 rounded" />
           <SkeletonBox className="mt-2 h-3 w-1/2 rounded" />
         </div>

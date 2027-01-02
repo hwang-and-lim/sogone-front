@@ -59,7 +59,7 @@ export function TagPicker({ appleId, labelledBy, selected, onChange }: TagPicker
               disabled={full && !active}
               onClick={() => toggle(name)}
               className={`h-12 min-w-12 rounded-btn px-4 text-[15px] font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 ${
-                active ? "bg-ink text-white" : "glass text-ink hover:bg-white/70"
+                active ? "bg-ink text-white" : "btn-quiet"
               }`}
             >
               #{name}

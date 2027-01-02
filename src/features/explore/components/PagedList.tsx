@@ -2,6 +2,7 @@
 
 import { type ReactNode, useCallback, useState } from "react";
 import { Button } from "@/components/ui/Button";
+import { ChevronDownIcon } from "@/components/ui/icons";
 import { useAsync } from "@/hooks/useAsync";
 import type { Page } from "@/lib/api/types";
 import { RowsSkeleton } from "./items";
@@ -72,8 +73,9 @@ export function PagedList<T, P extends Page<T> = Page<T>>({
         </p>
       )}
       {last.hasNext && (
-        <Button variant="glass" onClick={loadMore} loading={loading} className="mt-2 self-center">
+        <Button variant="quiet" onClick={loadMore} loading={loading} className="mt-2 self-center">
           {loading ? "불러오는 중" : "더 보기"}
+          {!loading && <ChevronDownIcon className="size-[18px]" />}
         </Button>
       )}
     </div>
@@ -84,7 +86,7 @@ export function LoadError({ message, onRetry }: { message: string; onRetry: () =
   return (
     <div role="alert" className="flex flex-col items-start gap-4 py-4">
       <p className="text-[15px] text-ink-sub">{message}</p>
-      <Button variant="glass" onClick={onRetry}>
+      <Button variant="paper" onClick={onRetry}>
         다시 시도
       </Button>
     </div>

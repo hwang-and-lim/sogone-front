@@ -65,7 +65,7 @@ function WithdrawForm({ nickname, onDone }: { nickname: string; onDone: () => vo
     <form onSubmit={submit} noValidate className="flex flex-col gap-8">
       <div className="flex flex-col gap-4">
         <p className="text-[22px] leading-snug font-bold break-words">{nickname}님, 정말 떠나시나요?</p>
-        <div className="glass flex flex-col gap-2 card-20 card-p-4 text-[15px]">
+        <div className="glass flex flex-col gap-2 rounded-card p-4 text-[15px]">
           <p className="font-bold">탈퇴하면</p>
           <ul className="flex list-disc flex-col gap-2 pl-4 marker:text-ink-sub">
             {NOTICES.map((notice) => (

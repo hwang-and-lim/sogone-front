@@ -91,7 +91,6 @@ export function TrackStep({ artists, picked, onToggle, onComplete, onBack, submi
                         artworkUrl={track.artworkUrl}
                         alt=""
                         sizes="48px"
-                        rounded
                         className="w-12 shrink-0"
                       />
                       <div className="min-w-0 flex-1">
@@ -106,8 +105,8 @@ export function TrackStep({ artists, picked, onToggle, onComplete, onBack, submi
                         onClick={() => onToggle(track, source)}
                         className={`tap-target grid size-9 shrink-0 place-items-center rounded-full transition disabled:opacity-40 ${
                           on
-                            ? "bg-accent text-white"
-                            : "text-ink shadow-[inset_0_0_0_1.5px_rgb(21_25_26/0.22)] hover:bg-white/60"
+                            ? "bg-ink text-white"
+                            : "btn-press btn-paper"
                         }`}
                       >
                         {on ? <CheckIcon className="size-4" /> : <PlusIcon className="size-3.5" />}
@@ -120,7 +119,7 @@ export function TrackStep({ artists, picked, onToggle, onComplete, onBack, submi
           </div>
         </div>
 
-        <aside className="order-first md:glass md:sticky md:top-24 md:order-none md:card-24 md:card-p-4">
+        <aside className="order-first md:glass md:sticky md:top-24 md:order-none md:rounded-card md:p-4">
           <p className="text-[13px] font-bold">
             담은 곡{" "}
             <span className="font-medium text-ink-sub">
@@ -136,7 +135,6 @@ export function TrackStep({ artists, picked, onToggle, onComplete, onBack, submi
                     artworkUrl={track.artworkUrl}
                     alt=""
                     sizes="40px"
-                    rounded
                     className="w-10 shrink-0"
                   />
                   <div className="min-w-0 flex-1">
@@ -162,7 +160,7 @@ export function TrackStep({ artists, picked, onToggle, onComplete, onBack, submi
             </p>
           )}
           {remaining > 0 ? (
-            <p className="mt-6 grid h-[52px] place-items-center rounded-btn bg-ink/6 text-[15px] font-bold text-ink-sub">
+            <p className="mt-6 grid h-12 place-items-center rounded-btn bg-ink/10 text-[15px] font-semibold text-ink-sub">
               {remaining}곡 더 담으면 시작할 수 있어요
             </p>
           ) : (

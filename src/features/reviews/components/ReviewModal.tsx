@@ -130,7 +130,7 @@ function ReviewForm({ subject, myRating, onSaved, onCancel }: ReviewFormProps) {
           rows={4}
           placeholder={isAlbum ? "이 앨범을 어떻게 들었나요?" : "이 곡을 어떻게 들었나요?"}
           aria-describedby="review-hint"
-          className="glass w-full resize-y rounded-[14px] p-4 text-[15px] leading-relaxed outline-none placeholder:text-ink-sub focus:outline-2 focus:outline-accent/50"
+          className="glass w-full resize-y rounded-btn p-4 text-[15px] leading-relaxed outline-none placeholder:text-ink-sub focus:outline-2 focus:outline-accent/50"
         />
         <div className="flex justify-between gap-2 text-[13px] text-ink-sub">
           <p id="review-hint">{hadReview && !text && tags.length === 0 ? "비운 채로 저장하면 리뷰가 지워져요. 별점은 남아요." : ""}</p>
@@ -178,7 +178,7 @@ function ReviewForm({ subject, myRating, onSaved, onCancel }: ReviewFormProps) {
       )}
 
       <div className="flex justify-end gap-2">
-        <Button variant="glass" onClick={onCancel} disabled={saving}>
+        <Button variant="quiet" onClick={onCancel} disabled={saving}>
           취소
         </Button>
         <Button onClick={save} disabled={!canSave} loading={saving}>

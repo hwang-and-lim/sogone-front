@@ -1,5 +1,6 @@
 "use client";
 
+import { buttonClass } from "@/components/ui/Button";
 import Link from "next/link";
 import { useCallback, useState } from "react";
 import { ApiError } from "@/lib/api/client";
@@ -90,7 +91,7 @@ function useWishlist(data: HomeResponse) {
 
 function PreparingNotice() {
   return (
-    <section className="glass-card card-20 card-p-4 text-center">
+    <section className="glass-card rounded-card p-4 text-center">
       <p className="text-lg font-bold text-ink">취향 분석 중...</p>
       <p className="mt-3 text-[15px] text-ink-sub">평가한 곡을 바탕으로 추천을 준비하고 있어요. 잠시 후 다시 확인해 주세요.</p>
     </section>
@@ -105,7 +106,7 @@ function HomeError({ error }: { error: unknown }) {
         <p className="mt-3 text-[15px] text-ink-sub">몇 곡만 고르면 취향에 맞는 곡을 추천해 드려요.</p>
         <Link
           href="/onboarding"
-          className="mt-6 inline-flex h-12 items-center rounded-btn bg-accent px-6 text-[15px] font-bold text-white"
+          className={`${buttonClass()} mt-6`}
         >
           취향 고르러 가기
         </Link>
@@ -120,7 +121,7 @@ function HomeError({ error }: { error: unknown }) {
       <button
         type="button"
         onClick={() => window.location.reload()}
-        className="mt-6 inline-flex h-12 items-center rounded-btn bg-accent px-6 text-[15px] font-bold text-white"
+        className={`${buttonClass()} mt-6`}
       >
         다시 시도
       </button>

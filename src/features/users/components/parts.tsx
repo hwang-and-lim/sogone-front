@@ -4,7 +4,7 @@ import Link from "next/link";
 import { type ReactNode, useState } from "react";
 import { Artwork } from "@/components/ui/Artwork";
 import { Button } from "@/components/ui/Button";
-import { CheckIcon, StarIcon } from "@/components/ui/icons";
+import { CheckIcon, PlusIcon, StarIcon } from "@/components/ui/icons";
 import { scoreLabel } from "@/features/tracks/rating";
 import { ApiError } from "@/lib/api/client";
 import { setUserFollow } from "../api";
@@ -54,10 +54,12 @@ type FollowButtonProps = {
   following: boolean;
   /** 화면의 팔로워 수를 함께 고칠 때 */
   onChange?: (following: boolean) => void;
+  /** 줄마다 버튼이 있는 목록에서는 포인트 색을 쓰지 않아요 */
+  quiet?: boolean;
 };
 
 /** 화면을 먼저 바꾸고, 실패하면 되돌려요 */
-export function FollowButton({ userId, nickname, following: initial, onChange }: FollowButtonProps) {
+export function FollowButton({ userId, nickname, following: initial, onChange, quiet = false }: FollowButtonProps) {
   const [following, setFollowing] = useState(initial);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -86,14 +88,13 @@ export function FollowButton({ userId, nickname, following: initial, onChange }:
   return (
     <div className="flex shrink-0 flex-col items-end gap-2">
       <Button
-        variant={following ? "glass" : "primary"}
+        variant={following ? "on" : quiet ? "paper" : "primary"}
         aria-pressed={following}
         aria-label={`${nickname} ${following ? "팔로잉" : "팔로우"}`}
         onClick={toggle}
         disabled={busy}
-        className="font-semibold"
       >
-        {following && <CheckIcon className="size-[18px] text-accent" />}
+        {following ? <CheckIcon className="size-[18px]" /> : <PlusIcon className="size-[18px]" />}
         {following ? "팔로잉" : "팔로우"}
       </Button>
       {error && (

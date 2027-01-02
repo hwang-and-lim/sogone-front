@@ -1,11 +1,13 @@
 "use client";
 
+import { tabClass } from "@/components/ui/Tabs";
 import Form from "next/form";
 import Link from "next/link";
 import { type ReactNode, useCallback, useEffect, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { SearchField } from "@/components/ui/SearchField";
 import { CoverSkeletons } from "@/components/ui/Skeleton";
+import { ChevronDownIcon } from "@/components/ui/icons";
 import { SectionHeader } from "@/features/home/components/SectionHeader";
 import { useAsync } from "@/hooks/useAsync";
 import { searchAll, searchByType, searchLatestAlbums } from "../api";
@@ -41,8 +43,8 @@ export function SearchView({ q, type }: { q: string; type: SearchType }) {
           {q ? `‘${q}’ 검색 결과` : "검색"}
         </h1>
         {valid && (
-          <nav aria-label="검색 결과 종류" className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
-            <ul className="flex gap-2">
+          <nav aria-label="검색 결과 종류" className="-mx-4 overflow-x-auto [scrollbar-width:none] px-4 sm:mx-0 sm:px-0">
+            <ul className="flex gap-6">
               {SEARCH_TABS.map((tab) => (
                 <li key={tab.type} className="shrink-0">
                   <Link
@@ -51,9 +53,7 @@ export function SearchView({ q, type }: { q: string; type: SearchType }) {
                     replace
                     prefetch={false}
                     aria-current={tab.type === type ? "page" : undefined}
-                    className={`flex h-12 min-w-12 items-center justify-center rounded-btn px-4 text-[15px] font-semibold transition ${
-                      tab.type === type ? "bg-ink text-white" : "glass text-ink hover:bg-white/70"
-                    }`}
+                    className={tabClass(tab.type === type)}
                   >
                     {tab.label}
                   </Link>
@@ -98,7 +98,7 @@ function AllResults({ q }: { q: string }) {
       )}
       {tracks.length > 0 && (
         <ResultSection q={q} type="TRACK" title="곡">
-          <ul className="flex flex-col gap-0.5 divide-y divide-line">{tracks.map(renderers.TRACK)}</ul>
+          <ul className="flex flex-col gap-0.5">{tracks.map(renderers.TRACK)}</ul>
         </ResultSection>
       )}
       {albums.length > 0 && (
@@ -148,7 +148,7 @@ function albumSubtitle(album: AlbumItem) {
 }
 
 const LIST_CLASS: Record<ListType, string> = {
-  TRACK: "flex flex-col gap-0.5 divide-y divide-line",
+  TRACK: "flex flex-col gap-0.5",
   ARTIST: "grid gap-x-6 gap-y-0.5 sm:grid-cols-2",
   USER: "grid gap-x-6 gap-y-0.5 sm:grid-cols-2",
 };
@@ -170,8 +170,9 @@ function AlbumResults({ q }: { q: string }) {
       {albums.length === 0 && <Notice>검색 결과가 없어요. 다른 검색어로 찾아보세요.</Notice>}
       <ul className={COVER_GRID}>{albums.slice(0, count).map(renderers.ALBUM)}</ul>
       {albums.length > count && (
-        <Button variant="glass" onClick={() => setCount((prev) => prev + ALBUM_STEP)} className="mt-2 self-center">
+        <Button variant="quiet" onClick={() => setCount((prev) => prev + ALBUM_STEP)} className="mt-2 self-center">
           더 보기
+          <ChevronDownIcon className="size-[18px]" />
         </Button>
       )}
     </div>

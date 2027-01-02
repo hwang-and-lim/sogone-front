@@ -45,7 +45,7 @@ export function PostItem({ post }: { post: CommunityPost }) {
       </Link>
 
       {post.attachments.length > 0 && (
-        <div className="glass card-20 [--card-p:16px] px-4 py-2">
+        <div className="glass rounded-card px-4 py-2">
           <AttachmentList attachments={post.attachments.slice(0, SHOWN)} />
           {hidden > 0 && (
             <Link href={href} prefetch={false} className="flex h-12 items-center text-[13px] font-semibold text-ink-sub hover:text-ink">
@@ -88,7 +88,7 @@ function BestAnswer({ post }: { post: CommunityPost }) {
     return post.commentCount === 0 ? <p className="text-[13px] font-semibold text-accent-strong">답변 기다리는 중</p> : null;
   }
   return (
-    <div className="glass flex flex-col gap-2 card-20 card-p-4">
+    <div className="glass flex flex-col gap-2 rounded-card p-4">
       <p className="text-[13px] font-semibold text-accent-strong">가장 공감받은 답변</p>
       {best.body && <p className="line-clamp-2 text-[15px] break-words">{best.body}</p>}
       {best.tracks.length > 0 && (
@@ -113,7 +113,7 @@ export function PostsSkeleton() {
           </div>
           <SkeletonBox className="h-6 w-3/4 rounded" />
           <SkeletonBox className="h-4 w-full rounded" />
-          <SkeletonBox className="h-32 w-full rounded-[20px]" />
+          <SkeletonBox className="h-32 w-full rounded-card" />
         </div>
       ))}
     </SkeletonGroup>

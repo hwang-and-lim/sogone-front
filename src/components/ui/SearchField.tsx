@@ -3,24 +3,26 @@ import { SearchIcon } from "./icons";
 
 type SearchFieldProps = InputHTMLAttributes<HTMLInputElement> & {
   label: string;
-  /** 탐색 화면의 큰 검색창 */
+  /** 탐색 화면의 큰 검색창. 상자 없이 밑줄만 있어요 */
   large?: boolean;
 };
 
-/** 유리 효과 검색창 */
+/** 검색창 */
 export function SearchField({ label, large = false, ...props }: SearchFieldProps) {
   return (
     <label
-      className={`glass flex h-12 items-center gap-2 rounded-full px-4 focus-within:outline-2 focus-within:outline-accent/50 ${
-        large ? "sm:h-[60px] sm:rounded-[20px]" : ""
-      }`}
+      className={
+        large
+          ? "flex h-14 items-center gap-3 border-b-2 border-ink focus-within:border-accent"
+          : "glass flex h-12 items-center gap-2 rounded-btn px-4 focus-within:outline-2 focus-within:outline-accent/50"
+      }
     >
-      <SearchIcon className="size-[18px] shrink-0 text-ink-sub" />
+      <SearchIcon className={`shrink-0 ${large ? "size-[22px] text-ink" : "size-[18px] text-ink-sub"}`} />
       <span className="sr-only">{label}</span>
       <input
         type="search"
         placeholder={label}
-        className={`min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-ink-sub ${large ? "sm:text-[15px]" : ""}`}
+        className={`min-w-0 flex-1 bg-transparent outline-none placeholder:text-ink-sub ${large ? "text-lg sm:text-[22px]" : "text-[15px]"}`}
         {...props}
       />
     </label>

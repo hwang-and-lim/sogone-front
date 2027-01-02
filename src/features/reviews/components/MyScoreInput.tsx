@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
 import { StarRatingInput } from "@/components/ui/StarRatingInput";
+import { TrashIcon } from "@/components/ui/icons";
 import { scoreLabel } from "@/features/tracks/rating";
 import type { RatingTarget } from "../api";
 
@@ -37,6 +38,7 @@ export function MyScoreInput({ target, myScore, busy, error, onRate, onDelete }:
             disabled={busy}
             className="ml-auto flex h-12 min-w-12 items-center justify-end text-[13px] text-ink-sub underline-offset-2 hover:text-ink hover:underline"
           >
+            <TrashIcon className="size-[18px]" />
             지우기
           </button>
         )}
@@ -53,7 +55,7 @@ export function MyScoreInput({ target, myScore, busy, error, onRate, onDelete }:
           {isAlbum ? "이 앨범에 남긴 리뷰도 함께 지워져요." : "이 곡에 남긴 리뷰와 태그도 함께 지워져요."}
         </p>
         <div className="flex justify-end gap-2">
-          <Button variant="glass" onClick={() => setConfirming(false)}>
+          <Button variant="quiet" onClick={() => setConfirming(false)}>
             취소
           </Button>
           <Button
@@ -62,6 +64,7 @@ export function MyScoreInput({ target, myScore, busy, error, onRate, onDelete }:
               onDelete();
             }}
           >
+            <TrashIcon className="size-[18px]" />
             지우기
           </Button>
         </div>

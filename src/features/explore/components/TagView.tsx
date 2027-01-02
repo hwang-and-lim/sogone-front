@@ -32,7 +32,7 @@ export function TagView({ tagId }: { tagId: string }) {
         renderItem={({ track, rating, tagCount }) => (
           <TrackRow key={track.appleId} track={track} rating={rating} note={`${tagCount.toLocaleString("ko-KR")}명이 태그`} />
         )}
-        listClassName="flex flex-col gap-0.5 divide-y divide-line"
+        listClassName="flex flex-col gap-0.5"
         errorMessage={() => "곡을 불러오지 못했어요. 잠시 후 다시 시도해 주세요."}
         empty={<p className="py-4 text-[15px] text-ink-sub">이 태그가 붙은 곡이 아직 없어요.</p>}
       />

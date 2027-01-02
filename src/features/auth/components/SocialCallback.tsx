@@ -1,5 +1,6 @@
 "use client";
 
+import { buttonClass } from "@/components/ui/Button";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -41,7 +42,7 @@ export function SocialCallback({ provider }: { provider: string }) {
         </p>
         <Link
           href="/login"
-          className="mt-4 inline-flex h-[52px] items-center rounded-full bg-accent px-6 text-[15px] font-bold text-white"
+          className={`${buttonClass()} mt-4`}
         >
           로그인 화면으로
         </Link>

@@ -25,13 +25,13 @@ export function PreviewCard({ appleId, previewUrl }: { appleId: string; previewU
   };
 
   return (
-    <section aria-label="미리듣기" className="glass flex items-center gap-4 card-22 card-p-4">
+    <section aria-label="미리듣기" className="glass flex items-center gap-4 rounded-card p-4">
       <button
         type="button"
         disabled={!previewUrl}
         onClick={handleToggle}
         aria-label={playing ? "미리듣기 멈추기" : "미리듣기 재생"}
-        className="grid size-[52px] shrink-0 place-items-center rounded-full bg-accent text-white transition hover:brightness-105 disabled:opacity-40"
+        className="grid size-[52px] shrink-0 place-items-center rounded-full bg-accent text-white transition-colors hover:bg-accent-strong disabled:bg-ink/10 disabled:text-ink-sub"
       >
         {playing ? <PauseIcon className="size-5" /> : <PlayIcon className="size-5" />}
       </button>

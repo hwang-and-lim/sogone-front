@@ -159,7 +159,7 @@ export function EmailSignupForm({ onSuccess, onSwitch }: EmailSignupFormProps) {
         error={errors.nickname}
       />
 
-      <fieldset className="glass-card flex flex-col rounded-2xl px-4 py-2">
+      <fieldset className="glass-card flex flex-col rounded-card px-4 py-2">
         <legend className="sr-only">약관 동의</legend>
         <Checkbox
           checked={allRequired}
@@ -213,7 +213,7 @@ function InlineAction({
       disabled={disabled || loading}
       aria-busy={loading || undefined}
       onClick={onClick}
-      className="tap-target -mr-2 inline-flex h-8 items-center gap-2 shrink-0 rounded-full bg-ink px-4 text-[13px] font-bold text-white transition hover:bg-ink/85 disabled:bg-ink/25"
+      className="tap-target -mr-2 inline-flex h-8 items-center gap-2 shrink-0 rounded-btn bg-ink px-4 text-[13px] font-bold text-white transition hover:bg-ink/85 disabled:bg-ink/25"
     >
       {loading && <Spinner className="size-3" />}
       {children}

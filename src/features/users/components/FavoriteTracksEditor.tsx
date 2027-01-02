@@ -37,7 +37,7 @@ export function FavoriteTracksEditor({ initial, onCancel, onSaved }: FavoriteTra
         <p aria-live="polite" className="text-[13px] text-ink-sub">
           {tracks.length} / {MAX_FAVORITE_TRACKS}곡
         </p>
-        <Button variant="glass" onClick={() => setPicking(true)} disabled={saving} className="font-semibold">
+        <Button variant="paper" onClick={() => setPicking(true)} disabled={saving}>
           <PlusIcon className="size-4" />곡 추가
         </Button>
       </div>

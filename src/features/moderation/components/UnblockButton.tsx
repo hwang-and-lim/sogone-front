@@ -23,7 +23,7 @@ export function UnblockButton({ userId, nickname, onDone }: { userId: number; ni
 
   return (
     <div className="flex shrink-0 flex-col items-end gap-2">
-      <Button variant="glass" onClick={unblock} loading={busy} aria-label={`${nickname} 차단 해제`} className="font-semibold">
+      <Button variant="paper" onClick={unblock} loading={busy} aria-label={`${nickname} 차단 해제`}>
         차단 해제
       </Button>
       {failed && (

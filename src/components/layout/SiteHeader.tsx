@@ -1,6 +1,5 @@
-import Form from "next/form";
 import Link from "next/link";
-import { SearchField } from "@/components/ui/SearchField";
+import { HeaderSearch } from "./HeaderSearch";
 import { Logo } from "./Logo";
 import { MainNav } from "./MainNav";
 import { UserMenu } from "./UserMenu";
@@ -15,9 +14,7 @@ export function SiteHeader() {
 
         <MainNav />
 
-        <Form role="search" action="/search" prefetch={false} className="ml-auto hidden w-full max-w-[260px] md:block">
-          <SearchField label="곡, 앨범, 아티스트 검색" name="q" />
-        </Form>
+        <HeaderSearch />
 
         <UserMenu />
       </div>

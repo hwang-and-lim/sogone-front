@@ -10,7 +10,7 @@ type PickedListProps = { picked: Picked[]; onChange: (picked: Picked[]) => void;
 export function PickedList({ picked, onChange, sortable = false }: PickedListProps) {
   const moveUp = (index: number) => onChange([...picked.slice(0, index - 1), picked[index], picked[index - 1], ...picked.slice(index + 1)]);
   return (
-    <ul className="glass flex flex-col gap-0.5 card-20 [--card-p:16px] px-4 py-2">
+    <ul className="glass flex flex-col gap-0.5 rounded-card px-4 py-2">
       {picked.map((item, index) => {
         const { title } = pickedItem(item);
         return (

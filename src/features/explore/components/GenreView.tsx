@@ -1,5 +1,7 @@
 "use client";
 
+import { SelectMenu } from "@/components/ui/SelectMenu";
+import { TextLinks } from "@/components/ui/TextLinks";
 import Link from "next/link";
 import { useCallback, useState } from "react";
 import { Button } from "@/components/ui/Button";
@@ -50,40 +52,16 @@ export function GenreView({ slug }: { slug: string }) {
           <FavoriteButton genre={genre.data} />
         </div>
         {children.length > 0 && (
-          <ul aria-label="하위 장르" className="-mx-4 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:px-0">
-            {children.map((child) => (
-              <li key={child.id} className="shrink-0">
-                <Link
-                  href={`/genres/${child.slug}`}
-                  prefetch={false}
-                  className="glass flex h-12 min-w-12 items-center justify-center rounded-btn px-4 text-[15px] font-medium hover:bg-white/70"
-                >
-                  {child.name}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <TextLinks label="하위 장르" items={children.map((child) => ({ key: child.id, href: `/genres/${child.slug}`, label: child.name }))} />
         )}
       </div>
 
       <section aria-labelledby="genre-tracks" className="flex flex-col gap-3">
-        <h2 id="genre-tracks" className="text-lg font-bold tracking-tight sm:text-[22px]">
-          평가된 곡
-        </h2>
-        <div role="group" aria-label="정렬" className="flex gap-2">
-          {SORTS.map(({ value, label }) => (
-            <button
-              key={value}
-              type="button"
-              aria-pressed={sort === value}
-              onClick={() => setSort(value)}
-              className={`h-12 min-w-12 rounded-btn px-4 text-[15px] font-semibold transition ${
-                sort === value ? "bg-ink text-white" : "glass text-ink hover:bg-white/70"
-              }`}
-            >
-              {label}
-            </button>
-          ))}
+        <div className="flex items-center justify-between gap-4">
+          <h2 id="genre-tracks" className="text-lg font-bold tracking-tight sm:text-[22px]">
+            평가된 곡
+          </h2>
+          <SelectMenu label="정렬" options={SORTS} value={sort} onChange={setSort} />
         </div>
         <GenreTracks key={sort} slug={slug} sort={sort} />
       </section>
@@ -99,7 +77,7 @@ function GenreTracks({ slug, sort }: { slug: string; sort: GenreTrackSort }) {
       renderItem={({ track, rating }) => (
         <TrackRow key={track.appleId} track={track} rating={rating} note={`${rating.count.toLocaleString("ko-KR")}명 평가`} />
       )}
-      listClassName="flex flex-col gap-0.5 divide-y divide-line"
+      listClassName="flex flex-col gap-0.5"
       errorMessage={() => "곡을 불러오지 못했어요. 잠시 후 다시 시도해 주세요."}
       empty={
         <p className="py-4 text-[15px] text-ink-sub">
@@ -139,9 +117,9 @@ function FavoriteButton({ genre }: { genre: GenreDetail }) {
           {error}
         </p>
       )}
-      <Button variant="glass" aria-pressed={favorite} onClick={toggle} disabled={busy} className="font-semibold">
-        {favorite ? <CheckIcon className="size-[18px] text-accent" /> : <PlusIcon className="size-[18px]" />}
-        즐겨찾는 장르
+      <Button variant={favorite ? "on" : "primary"} aria-pressed={favorite} onClick={toggle} disabled={busy}>
+        {favorite ? <CheckIcon className="size-[18px]" /> : <PlusIcon className="size-[18px]" />}
+        {favorite ? "즐겨찾는 장르" : "즐겨찾기에 추가"}
       </Button>
     </div>
   );

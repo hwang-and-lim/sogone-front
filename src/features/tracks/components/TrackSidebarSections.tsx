@@ -1,3 +1,4 @@
+import { TextLinks } from "@/components/ui/TextLinks";
 import Image from "next/image";
 import Link from "next/link";
 import { Artwork } from "@/components/ui/Artwork";
@@ -48,28 +49,16 @@ export function TopTags({ tags }: { tags: TrackDetail["topTags"] }) {
   return (
     <section>
       <SideHeading>많이 붙은 태그</SideHeading>
-      <ul className="mt-3 flex flex-wrap gap-2">
-        {tags.map((tag) => (
-          <li key={tag.id}>
-            <Link
-              href={`/tags/${tag.id}`}
-              prefetch={false}
-              className="glass inline-flex h-12 items-center rounded-btn px-4 text-[13px] font-medium ring-1 ring-line ring-inset hover:bg-white/60"
-            >
-              #{tag.name}
-            </Link>
-          </li>
-        ))}
-      </ul>
+      <TextLinks label="많이 붙은 태그" items={tags.map((tag) => ({ key: tag.id, href: `/tags/${tag.id}`, label: `#${tag.name}` }))} />
     </section>
   );
 }
 
-const SERVICES: { key: keyof StreamingLinks; service: ListenService; label: string; icon: string; className: string }[] = [
-  { key: "youtubeMusic", service: "YOUTUBE_MUSIC", label: "유튜브 뮤직", icon: "/services/youtube-music.webp", className: "bg-white shadow-[inset_0_0_0_1.5px_rgb(255_0_0/0.45)]" },
-  { key: "melon", service: "MELON", label: "멜론", icon: "/services/melon.svg", className: "bg-[#ddf7e4] shadow-[inset_0_0_0_1px_rgb(0_205_60/0.45)]" },
-  { key: "appleMusic", service: "APPLE_MUSIC", label: "애플 뮤직", icon: "/services/apple-music.webp", className: "bg-[#ffe8eb] shadow-[inset_0_0_0_1px_rgb(250_36_60/0.4)]" },
-  { key: "spotify", service: "SPOTIFY", label: "스포티파이", icon: "/services/spotify.svg", className: "bg-[#121212] text-white" },
+const SERVICES: { key: keyof StreamingLinks; service: ListenService; label: string; icon: string }[] = [
+  { key: "youtubeMusic", service: "YOUTUBE_MUSIC", label: "유튜브 뮤직", icon: "/services/youtube-music.webp" },
+  { key: "melon", service: "MELON", label: "멜론", icon: "/services/melon.svg" },
+  { key: "appleMusic", service: "APPLE_MUSIC", label: "애플 뮤직", icon: "/services/apple-music.webp" },
+  { key: "spotify", service: "SPOTIFY", label: "스포티파이", icon: "/services/spotify.svg" },
 ];
 
 /** 다른 앱에서 듣기. 서버가 만든 링크를 그대로 써요. 듣기 기록은 곡에만 남길 수 있어서, 앨범이면 trackId를 비워요 */
@@ -79,7 +68,7 @@ export function ListenLinks({ trackId, links }: { trackId?: string; links: Strea
       <SideHeading>다른 앱에서 듣기</SideHeading>
       {links ? (
         <ul className="mt-3 grid grid-cols-2 gap-2">
-          {SERVICES.map(({ key, service, label, icon, className }) =>
+          {SERVICES.map(({ key, service, label, icon }) =>
             links[key] ? (
               <li key={key}>
                 <a
@@ -89,11 +78,11 @@ export function ListenLinks({ trackId, links }: { trackId?: string; links: Strea
                   onClick={() => {
                     if (trackId) reportListen({ appleId: trackId, eventType: "OUTBOUND_CLICK", service, screen: "TRACK" });
                   }}
-                  className={`tap-target flex h-11 items-center gap-2 rounded-btn px-2 text-[15px] font-bold whitespace-nowrap transition hover:scale-[1.02] min-[360px]:px-4 ${className}`}
+                  className="btn-press btn-paper flex h-12 items-center gap-2 rounded-btn px-2 text-[15px] font-semibold whitespace-nowrap transition min-[360px]:px-4"
                 >
                   <Image src={icon} alt="" width={22} height={22} unoptimized className="size-[22px] shrink-0" />
                   <span className="min-w-0 flex-1 truncate">{label}</span>
-                  <ExternalIcon strokeWidth={2.8} className="size-3 shrink-0 opacity-70" />
+                  <ExternalIcon className="size-3 shrink-0 text-ink-sub" />
                 </a>
               </li>
             ) : null,

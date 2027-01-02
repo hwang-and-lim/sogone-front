@@ -55,7 +55,7 @@ function AlbumContent({ album }: { album: AlbumDetail }) {
 
   return (
     <div className="flex flex-col gap-8">
-      <div className="grid items-start gap-6 md:grid-cols-2">
+      <div className="grid items-start gap-8 md:grid-cols-2">
         <Artwork
           seed={appleId}
           artworkUrl={album.artworkUrl}
@@ -101,7 +101,7 @@ function AlbumContent({ album }: { album: AlbumDetail }) {
 
           <div className="flex flex-wrap gap-2">
             <FirstPreviewButton tracks={album.tracks} />
-            <Button variant="glass" onClick={() => setWriting(true)} disabled={busy} className="font-semibold">
+            <Button variant="paper" onClick={() => setWriting(true)} disabled={busy}>
               <PencilIcon className="size-[18px]" />
               {hasReview(myRating) ? "리뷰 고치기" : "리뷰 남기기"}
             </Button>
@@ -160,7 +160,7 @@ function FirstPreviewButton({ tracks }: { tracks: AlbumTrack[] }) {
   };
 
   return (
-    <Button onClick={toggle} className="font-semibold">
+    <Button onClick={toggle}>
       {playing ? <PauseIcon className="size-[18px]" /> : <PlayIcon className="size-[18px]" />}
       {playing ? "미리듣기 멈추기" : first === tracks[0] ? "첫 곡 미리듣기" : "미리듣기"}
     </Button>

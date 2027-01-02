@@ -1,9 +1,10 @@
 "use client";
 
+import { TextLinks } from "@/components/ui/TextLinks";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useState } from "react";
-import { Button } from "@/components/ui/Button";
+import { Button, buttonClass } from "@/components/ui/Button";
 import { DetailError } from "@/components/ui/DetailError";
 import { LikeButton } from "@/components/ui/LikeButton";
 import { ShareButton } from "@/components/ui/ShareButton";
@@ -41,11 +42,11 @@ function HiddenPost({ post, by }: { post: PostDetail; by: "REPORT" | "BLOCK" }) 
       <p className="text-[22px] font-bold">{by === "REPORT" ? "신고해서 숨긴 글이에요" : "차단한 사용자의 글이에요"}</p>
       <div className="flex flex-wrap justify-center gap-2">
         {by === "REPORT" && (
-          <Button variant="glass" onClick={() => showReported("POST", post.postId)}>
+          <Button variant="paper" onClick={() => showReported("POST", post.postId)}>
             다시 보기
           </Button>
         )}
-        <Link href={`/community?type=${post.type}`} prefetch={false} className="inline-flex h-[52px] items-center rounded-btn bg-accent px-6 text-[15px] font-bold text-white">
+        <Link href={`/community?type=${post.type}`} prefetch={false} className={buttonClass()}>
           커뮤니티로
         </Link>
       </div>
@@ -68,7 +69,7 @@ function Post({ post }: { post: PostDetail }) {
       </Link>
 
       {post.status === "BLINDED" && (
-        <p className="glass rounded-[20px] p-4 text-[15px]">신고가 쌓여 가려진 글이에요. 확인이 끝날 때까지 다른 사람에게 보이지 않아요.</p>
+        <p className="glass rounded-card p-4 text-[15px]">신고가 쌓여 가려진 글이에요. 확인이 끝날 때까지 다른 사람에게 보이지 않아요.</p>
       )}
 
       <article className="flex flex-col gap-8">
@@ -106,23 +107,18 @@ function Post({ post }: { post: PostDetail }) {
         <p className="text-[15px] leading-relaxed break-words whitespace-pre-line">{post.body}</p>
 
         {tags.length > 0 && (
-          <ul aria-label="태그" className="flex flex-wrap gap-2">
-            {tags.map((tag) => (
-              <li key={tag.id} className="max-w-full">
-                <Link
-                  href={`/community?${new URLSearchParams({ type: post.type, sort: "LATEST", tag: tag.name })}`}
-                  prefetch={false}
-                  className="glass flex h-12 items-center rounded-btn px-4 text-[13px] font-semibold hover:bg-white/70"
-                >
-                  <span className="truncate">#{tag.name}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <TextLinks
+            label="태그"
+            items={tags.map((tag) => ({
+              key: tag.id,
+              href: `/community?${new URLSearchParams({ type: post.type, sort: "LATEST", tag: tag.name })}`,
+              label: `#${tag.name}`,
+            }))}
+          />
         )}
 
         {attachments.length > 0 && (
-          <section aria-labelledby="attachments-title" className="glass-card card-20 [--card-p:16px] px-4 py-2">
+          <section aria-labelledby="attachments-title" className="glass-card rounded-card px-4 py-2">
             <div className="flex flex-wrap items-center justify-between gap-x-4">
               <h2 id="attachments-title" className="flex h-12 items-center text-[15px] font-bold">
                 {post.type === "RECOMMEND" ? "추천 " : "첨부한 "}
@@ -172,7 +168,7 @@ export function PostSkeleton() {
       </div>
       <SkeletonBox className="h-9 w-3/4 rounded" />
       <SkeletonBox className="h-24 w-full rounded" />
-      <SkeletonBox className="h-56 w-full rounded-[20px]" />
+      <SkeletonBox className="h-56 w-full rounded-card" />
     </SkeletonGroup>
   );
 }

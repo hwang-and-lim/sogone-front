@@ -3,7 +3,7 @@
 import { useCallback, useState } from "react";
 import { Artwork } from "@/components/ui/Artwork";
 import { Button } from "@/components/ui/Button";
-import { Chips } from "@/components/ui/Chips";
+import { Tabs } from "@/components/ui/Tabs";
 import { CheckIcon, PlusIcon } from "@/components/ui/icons";
 import { Modal } from "@/components/ui/Modal";
 import { SearchField } from "@/components/ui/SearchField";
@@ -79,7 +79,7 @@ function MusicPicker({ picked, onChange, max, tracksOnly = false, countLabel = "
     <>
       <div className="flex flex-col gap-3">
         <SearchField label="곡, 앨범, 아티스트 검색" value={text} onChange={(event) => setText(event.target.value)} data-autofocus />
-        {!tracksOnly && <Chips label="종류" options={KINDS} value={kind} onChange={setKind} />}
+        {!tracksOnly && <Tabs label="종류" options={KINDS} value={kind} onChange={setKind} />}
       </div>
 
       <div>
@@ -112,7 +112,7 @@ function MusicPicker({ picked, onChange, max, tracksOnly = false, countLabel = "
                     disabled={!on && full}
                     onClick={() => toggle(item, on)}
                     className={`grid size-12 shrink-0 place-items-center rounded-full transition disabled:opacity-40 ${
-                      on ? "bg-accent text-white" : "glass hover:bg-white/70"
+                      on ? "bg-ink text-white" : "btn-press btn-paper"
                     }`}
                   >
                     {on ? <CheckIcon className="size-4" /> : <PlusIcon className="size-4" />}

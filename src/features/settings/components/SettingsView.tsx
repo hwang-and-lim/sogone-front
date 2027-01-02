@@ -17,17 +17,17 @@ import { WithdrawModal } from "./WithdrawModal";
 export function SettingsView() {
   const account = useAsync(getAccount);
   return (
-    <div className="glass-card mx-auto flex w-full max-w-[640px] flex-col gap-8 card-20 card-p-4">
+    <div className="mx-auto flex w-full max-w-[640px] flex-col gap-8">
       <div className="flex flex-col gap-3">
         <Link href="/me" prefetch={false} className="flex h-12 min-w-12 items-center self-start text-[15px] text-ink-sub hover:text-ink">
           ← 마이
         </Link>
-        <h1 className="text-[22px] font-extrabold">설정</h1>
+        <h1 className="text-[22px] font-extrabold tracking-tight sm:text-5xl sm:leading-tight">설정</h1>
       </div>
       {account.status === "loading" && (
         <SkeletonGroup label="설정을 불러오는 중" className="flex flex-col gap-4">
           {Array.from({ length: 6 }, (_, index) => (
-            <SkeletonBox key={index} className="h-12 rounded-[14px]" />
+            <SkeletonBox key={index} className="h-12 rounded-btn" />
           ))}
         </SkeletonGroup>
       )}
@@ -46,19 +46,21 @@ export function SettingsView() {
 function AccountSection({ account }: { account: Account }) {
   const [changing, setChanging] = useState(false);
   return (
-    <SettingsSection id="account" title="계정">
-      <InfoRow label="닉네임" value={account.nickname} />
-      <InfoRow label="이메일" value={account.email ?? "등록된 이메일이 없어요"} />
-      <button type="button" onClick={() => setChanging(true)} className={`${ROW_CLASS} hover:underline`}>
-        비밀번호 변경
-        <Arrow />
-      </button>
-      <Link href="/me/blocks" prefetch={false} className={`${ROW_CLASS} hover:underline`}>
-        차단 목록
-        <Arrow />
-      </Link>
+    <>
+      <SettingsSection id="account" title="계정">
+        <InfoRow label="닉네임" value={account.nickname} />
+        <InfoRow label="이메일" value={account.email ?? "등록된 이메일이 없어요"} />
+        <button type="button" onClick={() => setChanging(true)} className={`${ROW_CLASS} hover:underline`}>
+          비밀번호 변경
+          <Arrow />
+        </button>
+        <Link href="/me/blocks" prefetch={false} className={`${ROW_CLASS} hover:underline`}>
+          차단 목록
+          <Arrow />
+        </Link>
+      </SettingsSection>
       <PasswordModal open={changing} onClose={() => setChanging(false)} />
-    </SettingsSection>
+    </>
   );
 }
 
@@ -67,29 +69,29 @@ function LeaveSection({ nickname }: { nickname?: string }) {
   const [leaving, setLeaving] = useState(false);
   const [withdrawing, setWithdrawing] = useState(false);
   return (
-    <div className="flex flex-col gap-0.5 divide-y divide-line border-t border-line">
-      <button
-        type="button"
-        disabled={leaving}
-        aria-busy={leaving || undefined}
-        onClick={() => {
-          setLeaving(true);
-          leave();
-        }}
-        className={`${ROW_CLASS} hover:underline`}
-      >
-        로그아웃
-        {leaving && <Spinner className="size-4" />}
-      </button>
-      {nickname && (
-        <>
+    <>
+      <div className="flex flex-col gap-0.5 divide-y divide-line border-t border-line">
+        <button
+          type="button"
+          disabled={leaving}
+          aria-busy={leaving || undefined}
+          onClick={() => {
+            setLeaving(true);
+            leave();
+          }}
+          className={`${ROW_CLASS} hover:underline`}
+        >
+          로그아웃
+          {leaving && <Spinner className="size-4" />}
+        </button>
+        {nickname && (
           <button type="button" onClick={() => setWithdrawing(true)} className={`${ROW_CLASS} text-accent-strong hover:underline`}>
             회원 탈퇴
           </button>
-          <WithdrawModal open={withdrawing} nickname={nickname} onClose={() => setWithdrawing(false)} />
-        </>
-      )}
-    </div>
+        )}
+      </div>
+      {nickname && <WithdrawModal open={withdrawing} nickname={nickname} onClose={() => setWithdrawing(false)} />}
+    </>
   );
 }
 

@@ -1,9 +1,11 @@
 "use client";
 
+import { SelectMenu } from "@/components/ui/SelectMenu";
+import { Tabs } from "@/components/ui/Tabs";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useCallback, useState } from "react";
-import { Button } from "@/components/ui/Button";
+import { Button, buttonClass } from "@/components/ui/Button";
 import { CloseIcon, PencilIcon } from "@/components/ui/icons";
 import { PagedList } from "@/features/explore/components/PagedList";
 import { getGenres } from "@/features/onboarding/api";
@@ -64,7 +66,7 @@ export function CommunityView() {
         <Link
           href={`/community/write?type=${filter.type}`}
           prefetch={false}
-          className="inline-flex h-12 shrink-0 items-center gap-2 rounded-btn bg-accent px-6 text-[15px] font-semibold text-white hover:brightness-105"
+          className={`${buttonClass()} shrink-0`}
         >
           <PencilIcon className="size-[18px]" />
           {filter.type === "RECOMMEND" ? "추천 글 쓰기" : "글쓰기"}
@@ -76,36 +78,16 @@ export function CommunityView() {
 
         <div className="min-w-0 lg:max-w-[760px]">
           <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-            <div role="group" aria-label="글 종류" className="flex gap-6">
-              {POST_TYPES.map(({ value, label }) => (
-                <button
-                  key={value}
-                  type="button"
-                  aria-pressed={filter.type === value}
-                  onClick={() => change({ type: value })}
-                  className={`h-12 min-w-12 border-b-2 text-[15px] font-semibold ${
-                    filter.type === value ? "border-accent text-ink" : "border-transparent text-ink-sub hover:text-ink"
-                  }`}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
-            <select
-              aria-label="정렬"
+            <Tabs label="글 종류" options={POST_TYPES} value={filter.type} onChange={(type) => change({ type })} />
+            <SelectMenu
+              label="정렬"
+              options={SORTS.map((item) => ({ value: sortValue(item), label: item.label }))}
               value={sortValue(filter)}
-              onChange={(event) => {
-                const next = SORTS.find((item) => sortValue(item) === event.target.value) ?? DEFAULT_SORT;
+              onChange={(value) => {
+                const next = SORTS.find((item) => sortValue(item) === value) ?? DEFAULT_SORT;
                 change({ sort: next.sort, period: next.period });
               }}
-              className="h-12 cursor-pointer bg-transparent text-[15px] text-ink-sub hover:text-ink"
-            >
-              {SORTS.map((item) => (
-                <option key={sortValue(item)} value={sortValue(item)}>
-                  {item.label}
-                </option>
-              ))}
-            </select>
+            />
           </div>
 
           {filter.tag && (
@@ -149,7 +131,7 @@ function PostPages({ query, onShowLatest }: { query: string; onShowLatest: () =>
             {filter.sort === "HOT" ? "이 기간에 올라온 글이 없어요." : "아직 글이 없어요. 첫 글을 남겨 보세요."}
           </p>
           {filter.sort === "HOT" && (
-            <Button variant="glass" onClick={onShowLatest}>
+            <Button variant="paper" onClick={onShowLatest}>
               최신순으로 보기
             </Button>
           )}
@@ -171,7 +153,7 @@ function GenreFilter({ value, onChange }: { value: string | null; onChange: (gen
     <div
       role="group"
       aria-label="장르"
-      className="-mx-4 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:px-0 lg:sticky lg:top-24 lg:flex-col lg:self-start lg:overflow-visible"
+      className="-mx-2 flex overflow-x-auto [scrollbar-width:none] lg:sticky lg:top-24 lg:flex-col lg:self-start lg:overflow-visible"
     >
       {options.map(({ slug, name }) => {
         const active = value === slug;
@@ -181,9 +163,7 @@ function GenreFilter({ value, onChange }: { value: string | null; onChange: (gen
             type="button"
             aria-pressed={active}
             onClick={() => onChange(slug)}
-            className={`h-12 min-w-12 shrink-0 rounded-btn px-4 text-left text-[15px] whitespace-nowrap transition ${
-              active ? "font-bold max-lg:bg-ink max-lg:text-white lg:glass" : "font-medium max-lg:glass hover:bg-white/50"
-            }`}
+            className={`h-12 min-w-12 shrink-0 px-2 text-left text-[15px] whitespace-nowrap hover:text-ink ${active ? "font-bold text-ink" : "text-ink-sub"}`}
           >
             {name}
           </button>

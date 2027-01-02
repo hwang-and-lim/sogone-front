@@ -27,7 +27,7 @@ export function GenreStep({ genres, selected, onToggle, onNext }: GenreStepProps
       {!genres && (
         <SkeletonGroup label="장르를 불러오는 중" className={GENRE_GRID}>
           {Array.from({ length: 12 }, (_, index) => (
-            <SkeletonBox key={index} className="h-[88px] rounded-[14px]" />
+            <SkeletonBox key={index} className="h-[88px] rounded-card" />
           ))}
         </SkeletonGroup>
       )}
@@ -40,7 +40,7 @@ export function GenreStep({ genres, selected, onToggle, onNext }: GenreStepProps
                 type="button"
                 aria-pressed={on}
                 onClick={() => onToggle(genre.id)}
-                className={`glass relative block h-[88px] w-full overflow-hidden rounded-[14px] text-left transition hover:bg-white/60 ${
+                className={`glass relative block h-[88px] w-full overflow-hidden rounded-card text-left transition hover:bg-white/60 ${
                   // ring은 glass의 box-shadow에 덮여서 outline으로 그려요
                   on ? "outline-2 -outline-offset-2 outline-accent" : ""
                 }`}

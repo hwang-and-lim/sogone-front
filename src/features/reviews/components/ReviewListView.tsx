@@ -1,10 +1,11 @@
 "use client";
 
+import { SelectMenu } from "@/components/ui/SelectMenu";
 import Link from "next/link";
 import { useCallback, useState } from "react";
 import { Artwork } from "@/components/ui/Artwork";
 import { Button } from "@/components/ui/Button";
-import { PencilIcon } from "@/components/ui/icons";
+import { ChevronDownIcon, PencilIcon } from "@/components/ui/icons";
 import { hasReview } from "@/features/tracks/rating";
 import type { ReviewItem } from "@/features/tracks/types";
 import { SkeletonBox, SkeletonGroup } from "@/components/ui/Skeleton";
@@ -32,13 +33,13 @@ export function ReviewListView({ target, appleId }: { target: RatingTarget; appl
   const [version, setVersion] = useState(0);
 
   return (
-    <section className="glass-card flex flex-col gap-8 card-20 card-p-4">
-      <h1 className="-mb-5 text-[22px] font-extrabold">리뷰</h1>
+    <section className="flex flex-col gap-8">
+      <h1 className="-mb-5 text-[22px] font-extrabold tracking-tight sm:text-5xl sm:leading-tight">리뷰</h1>
 
       <div className="flex flex-wrap items-center gap-x-4 gap-y-6">
         {detail.status === "loading" ? (
           <SkeletonGroup label="정보를 불러오는 중" className="flex min-w-0 flex-1 basis-60 items-center gap-4">
-            <SkeletonBox className="size-[62px] shrink-0 rounded-[2px]" />
+            <SkeletonBox className="size-[62px] shrink-0 rounded-cover" />
             <div className="flex flex-col gap-2">
               <SkeletonBox className="h-5 w-32 rounded" />
               <SkeletonBox className="h-4 w-20 rounded" />
@@ -61,28 +62,14 @@ export function ReviewListView({ target, appleId }: { target: RatingTarget; appl
             </span>
           </Link>
         )}
-        <Button onClick={() => setWriting(true)} disabled={!subject} className="font-semibold">
+        <Button onClick={() => setWriting(true)} disabled={!subject}>
           <PencilIcon className="size-[18px]" />
           {hasReview(myRating) ? "리뷰 고치기" : "리뷰 남기기"}
         </Button>
       </div>
 
-      <div className="flex flex-col gap-2">
-        <div role="group" aria-label="정렬" className="flex gap-2">
-          {SORTS.map(({ value, label }) => (
-            <button
-              key={value}
-              type="button"
-              aria-pressed={sort === value}
-              onClick={() => setSort(value)}
-              className={`h-12 min-w-12 rounded-btn px-4 text-[15px] font-semibold transition ${
-                sort === value ? "bg-ink text-white" : "glass text-ink hover:bg-white/70"
-              }`}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
+      <div className="flex flex-col items-stretch gap-2 [&>select]:self-start">
+        <SelectMenu label="정렬" options={SORTS} value={sort} onChange={setSort} />
         <ReviewPages key={`${sort}:${version}`} target={target} appleId={appleId} sort={sort} />
       </div>
 
@@ -150,8 +137,9 @@ function ReviewPages({ target, appleId, sort }: { target: RatingTarget; appleId:
         </p>
       )}
       {last.hasNext && (
-        <Button variant="glass" onClick={loadMore} loading={loading} className="mt-2 self-center">
+        <Button variant="quiet" onClick={loadMore} loading={loading} className="mt-2 self-center">
           {loading ? "불러오는 중" : "더 보기"}
+          {!loading && <ChevronDownIcon className="size-[18px]" />}
         </Button>
       )}
     </>
@@ -160,8 +148,6 @@ function ReviewPages({ target, appleId, sort }: { target: RatingTarget; appleId:
 
 export function ReviewListSkeleton() {
   return (
-    <div className="glass-card card-20 card-p-4">
-      <ReviewRowsSkeleton />
-    </div>
+    <ReviewRowsSkeleton />
   );
 }
