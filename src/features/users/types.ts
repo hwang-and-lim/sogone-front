@@ -22,6 +22,8 @@ export type UserProfile = UserSummary & {
 export type FollowUser = UserSummary & { isFollowing: boolean };
 export type FollowKind = "followers" | "following";
 
+export const MAX_FAVORITE_TRACKS = 10;
+
 /** 8-2 인생곡 */
 export type FavoriteTrack = { position: number; track: Track };
 

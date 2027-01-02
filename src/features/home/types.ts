@@ -62,6 +62,7 @@ export type HomeResponse = {
   greeting: { nickname: string; ratingCount: number };
   today: { date: string; items: RecommendationItem[] };
   sections: RecommendationSection[];
+  /** 서버는 보내 주지만 홈에는 보여 주지 않아요 */
   community: { section?: "COMMUNITY"; title: string; posts: PostCard[] };
   /** 추천 후보 계산이 아직 안 끝났으면 true (sections는 빈 배열) */
   preparing?: boolean;

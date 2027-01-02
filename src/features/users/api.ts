@@ -1,7 +1,7 @@
 import { getMe, notifyMeChanged } from "@/features/me/api";
 import { apiFetch, USE_MOCK } from "@/lib/api/client";
-import type { Page } from "@/lib/api/types";
-import { mockFavoriteTracks, mockFollowUsers, mockProfile, mockRatings, mockSetFollow, mockTasteReport, mockUpdateProfile } from "./mock";
+import type { Page, Track } from "@/lib/api/types";
+import { mockFavoriteTracks, mockFollowUsers, mockProfile, mockRatings, mockSaveFavoriteTracks, mockSetFollow, mockTasteReport, mockUpdateProfile } from "./mock";
 import type { FavoriteTrack, FollowKind, FollowUser, RatingsQuery, TasteReport, UserProfile, UserRatingsPage, UserRef } from "./types";
 
 /** 4장 프로필. 없거나 나를 차단한 사용자면 404 USER_NOT_FOUND */
@@ -45,6 +45,12 @@ export async function getFollowUsers(user: UserRef, kind: FollowKind, page: numb
 export async function getFavoriteTracks(userId: number): Promise<FavoriteTrack[]> {
   if (USE_MOCK) return mockFavoriteTracks();
   return apiFetch<FavoriteTrack[]>(`/api/users/${userId}/favorite-tracks`);
+}
+
+/** 8-2 내 인생곡을 통째로 바꿔요. 보낸 순서가 인생곡 순서예요 */
+export async function saveFavoriteTracks(tracks: Track[]) {
+  if (USE_MOCK) return mockSaveFavoriteTracks(tracks);
+  await apiFetch<unknown>("/api/me/favorite-tracks", { method: "PUT", body: { appleIds: tracks.map(({ appleId }) => appleId) } });
 }
 
 /** 6-5 내 평가 목록, 4-3 다른 사람의 평가 목록 */

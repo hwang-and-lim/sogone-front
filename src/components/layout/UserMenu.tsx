@@ -3,10 +3,10 @@
 import Link from "next/link";
 import { useEffect } from "react";
 import { BellIcon } from "@/components/ui/icons";
-import { UserAvatar } from "@/components/ui/UserAvatar";
 import { getMe, onMeChanged } from "@/features/me/api";
 import { useAsync } from "@/hooks/useAsync";
 import { useAuthReady } from "./AuthGuard";
+import { ProfileMenu } from "./ProfileMenu";
 
 type Me = { nickname: string; profileImageUrl: string | null; unreadNotificationCount: number } | null;
 
@@ -44,14 +44,7 @@ function UserMenuView({ me, loading = false }: { me: Me; loading?: boolean }) {
           <span aria-hidden className="absolute right-3 top-3 size-2 rounded-full bg-accent ring-2 ring-white" />
         )}
       </Link>
-      <Link
-        href="/me"
-        prefetch={false}
-        aria-label="내 프로필"
-        className="hidden size-12 items-center justify-end sm:flex"
-      >
-        <UserAvatar user={me ?? { nickname: "" }} className={`size-10 text-sm text-ink ${loading ? "animate-pulse" : ""}`} />
-      </Link>
+      <ProfileMenu user={me} unread={unread} loading={loading} />
     </div>
   );
 }

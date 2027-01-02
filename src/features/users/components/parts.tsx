@@ -105,13 +105,20 @@ export function FollowButton({ userId, nickname, following: initial, onChange }:
   );
 }
 
-type SectionProps = { id: string; title: string; moreHref?: string; children: ReactNode };
+type SectionProps = {
+  id: string;
+  title: string;
+  moreHref?: string;
+  /** 제목 오른쪽의 버튼 */
+  action?: ReactNode;
+  children: ReactNode;
+};
 
-export function ProfileSection({ id, title, moreHref, children }: SectionProps) {
+export function ProfileSection({ id, title, moreHref, action, children }: SectionProps) {
   return (
     <section aria-labelledby={id} className="flex min-w-0 flex-col gap-2">
       <div className="flex items-center justify-between gap-4">
-        <h2 id={id} className="min-w-0 text-lg font-bold tracking-tight break-words sm:text-[22px]">
+        <h2 id={id} className="min-w-0 scroll-mt-24 text-lg font-bold tracking-tight break-words sm:text-[22px]">
           {title}
         </h2>
         {moreHref && (
@@ -119,6 +126,7 @@ export function ProfileSection({ id, title, moreHref, children }: SectionProps) 
             더보기
           </Link>
         )}
+        {action}
       </div>
       {children}
     </section>
