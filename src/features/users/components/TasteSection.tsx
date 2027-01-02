@@ -19,13 +19,13 @@ export function TasteSection({ nickname }: { nickname: string }) {
   if (report.status === "loading") {
     return (
       <SkeletonGroup label="취향을 불러오는 중">
-        <SkeletonBox className="h-72 rounded-[20px]" />
+        <SkeletonBox className="h-72 rounded-card" />
       </SkeletonGroup>
     );
   }
 
   return (
-    <section aria-labelledby="taste" className="glass-card flex flex-col gap-8 card-20 card-p-4">
+    <section aria-labelledby="taste" className="glass-card flex flex-col gap-8 rounded-card p-4">
       <h2 id="taste" className="text-[13px] text-ink-sub">
         {nickname}님의 취향
       </h2>

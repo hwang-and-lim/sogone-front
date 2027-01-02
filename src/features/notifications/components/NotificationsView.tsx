@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/Button";
-import { BellIcon } from "@/components/ui/icons";
+import { BellIcon, CheckIcon } from "@/components/ui/icons";
 import { UserAvatar } from "@/components/ui/UserAvatar";
 import { PagedList } from "@/features/explore/components/PagedList";
 import { getMe, notifyMeChanged, onMeChanged } from "@/features/me/api";
@@ -59,10 +59,11 @@ export function NotificationsView() {
   return (
     <div className="mx-auto flex w-full max-w-[720px] flex-col gap-8">
       <div className="flex flex-col gap-3">
-        <div className="flex min-h-[52px] items-center justify-between gap-4">
+        <div className="flex min-h-12 items-center justify-between gap-4">
           <h1 className="text-[22px] font-extrabold sm:text-5xl sm:leading-tight">알림</h1>
           {(me.data?.unreadNotificationCount ?? 0) > 0 && (
-            <Button variant="glass" onClick={readAll} loading={saving} className="font-semibold">
+            <Button variant="paper" onClick={readAll} loading={saving}>
+              <CheckIcon className="size-[18px]" />
               모두 읽음
             </Button>
           )}
@@ -101,7 +102,7 @@ type RowProps = { item: NotificationItem; read: boolean; onOpen: () => void };
 
 function NotificationRow({ item, read, onOpen }: RowProps) {
   const href = notificationHref(item);
-  const className = "flex min-h-[72px] w-full items-center gap-4 rounded-2xl py-2 text-left";
+  const className = "flex min-h-[72px] w-full items-center gap-4 rounded-card py-2 text-left";
   const content = (
     <>
       {item.actor ? (

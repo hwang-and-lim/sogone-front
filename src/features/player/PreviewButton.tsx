@@ -19,7 +19,7 @@ export function PreviewButton({ track, screen }: { track: Track; screen: ListenS
         if (!playing) reportListen({ appleId, eventType: "PREVIEW_PLAY", screen });
         player.toggle(appleId, previewUrl);
       }}
-      className="glass grid size-12 shrink-0 place-items-center rounded-full hover:bg-white/70"
+      className="btn-press btn-paper grid size-12 shrink-0 place-items-center rounded-full"
     >
       {playing ? <PauseIcon className="size-4" /> : <PlayIcon className="size-4" />}
     </button>

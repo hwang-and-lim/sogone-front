@@ -6,7 +6,7 @@ import { useCallback, useState } from "react";
 import { Artwork } from "@/components/ui/Artwork";
 import { Button } from "@/components/ui/Button";
 import { DetailError } from "@/components/ui/DetailError";
-import { PlusIcon } from "@/components/ui/icons";
+import { PlusIcon, SortIcon } from "@/components/ui/icons";
 import { Modal } from "@/components/ui/Modal";
 import { ShareButton } from "@/components/ui/ShareButton";
 import { SkeletonBox, SkeletonGroup } from "@/components/ui/Skeleton";
@@ -46,7 +46,7 @@ export function CollectionDetailView({ id }: { id: string }) {
       <section className="flex min-h-80 flex-col items-center justify-center gap-6 text-center">
         <p className="text-[22px] font-bold">{by === "REPORT" ? "신고해서 숨긴 컬렉션이에요" : "차단한 사용자의 컬렉션이에요"}</p>
         {by === "REPORT" && (
-          <Button variant="glass" onClick={() => showReported("COLLECTION", Number(id))}>
+          <Button variant="paper" onClick={() => showReported("COLLECTION", Number(id))}>
             다시 보기
           </Button>
         )}
@@ -92,7 +92,8 @@ function Collection({ collection, onChanged }: { collection: CollectionDetail; o
                 <PlusIcon className="size-[18px]" />곡 추가
               </Button>
               {items.length > 0 && (
-                <Button variant="glass" onClick={() => setArranging(true)}>
+                <Button variant="paper" onClick={() => setArranging(true)}>
+                  <SortIcon className="size-[18px]" />
                   곡 정리
                 </Button>
               )}
@@ -123,7 +124,7 @@ function Collection({ collection, onChanged }: { collection: CollectionDetail; o
           {items.length === 0 ? (
             <p className="py-4 text-[15px] text-ink-sub">{isMine ? "아직 담은 곡이 없어요. 곡 추가를 눌러 담아 보세요." : "아직 담긴 곡이 없어요."}</p>
           ) : (
-            <ol className="flex flex-col gap-0.5 divide-y divide-line">
+            <ol className="flex flex-col gap-0.5">
               {items.map((item) => (
                 <ItemRow key={item.track.appleId} item={item} />
               ))}
@@ -170,7 +171,7 @@ function Collection({ collection, onChanged }: { collection: CollectionDetail; o
 
 function TextButton({ onClick, children }: { onClick: () => void; children: string }) {
   return (
-    <button type="button" onClick={onClick} className="h-12 min-w-12 px-2 text-[15px] text-ink-sub hover:text-ink">
+    <button type="button" onClick={onClick} className="h-12 min-w-12 px-2 text-[13px] text-ink-sub hover:text-ink">
       {children}
     </button>
   );
@@ -200,7 +201,7 @@ export function CollectionSkeleton() {
   return (
     <div className="mx-auto flex w-full max-w-[760px] flex-col gap-8">
       <SkeletonGroup label="컬렉션을 불러오는 중" className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
-        <SkeletonBox className="aspect-square w-[140px] shrink-0 rounded-md sm:w-[180px]" />
+        <SkeletonBox className="aspect-square w-[140px] shrink-0 rounded-cover sm:w-[180px]" />
         <div className="flex flex-1 flex-col gap-2">
           <SkeletonBox className="h-9 w-3/4 rounded" />
           <SkeletonBox className="h-4 w-1/2 rounded" />

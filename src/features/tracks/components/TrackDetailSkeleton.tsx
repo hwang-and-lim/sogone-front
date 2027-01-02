@@ -8,15 +8,15 @@ export function TrackDetailSkeleton() {
     >
       <div className="flex flex-col gap-4 md:pt-4">
         <div className="flex items-center gap-4">
-          <div className="size-[110px] rounded-sm bg-ink/10" />
+          <div className="size-[110px] rounded-cover bg-ink/10" />
           <div className="flex flex-col gap-2">
             <div className="h-9 w-56 rounded bg-ink/10" />
             <div className="h-5 w-24 rounded bg-ink/10" />
           </div>
         </div>
-        <div className="h-[88px] rounded-[22px] bg-ink/10" />
+        <div className="h-[88px] rounded-card bg-ink/10" />
       </div>
-      <div className="h-80 rounded-[20px] bg-ink/10" />
+      <div className="h-80 rounded-card bg-ink/10" />
     </div>
   );
 }

@@ -23,7 +23,7 @@ export function TextField({ label, hint, counter, error, trailing, className = "
         {label}
       </label>
       <div
-        className={`glass flex h-12 items-center gap-2 rounded-[14px] px-4 focus-within:outline-2 focus-within:outline-accent/50 ${
+        className={`glass flex h-12 items-center gap-2 rounded-btn px-4 focus-within:outline-2 focus-within:outline-accent/50 ${
           error ? "outline-2 outline-accent-strong/60" : ""
         }`}
       >

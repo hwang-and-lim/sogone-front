@@ -48,7 +48,7 @@ function CollectionPicker({ track, onCreate, onDone }: CollectionPickerProps) {
     <>
       <div>
         <button type="button" onClick={onCreate} className="flex w-full items-center gap-4 py-2 text-left text-[15px] font-bold text-accent-strong hover:underline">
-          <span className="glass grid size-[52px] shrink-0 place-items-center rounded-[10px]">
+          <span className="glass grid size-[52px] shrink-0 place-items-center rounded-cover">
             <PlusIcon className="size-5" />
           </span>
           새 컬렉션 만들기
@@ -102,7 +102,7 @@ function PickerRow({ collection, track }: { collection: CollectionCard; track: T
         </span>
         <span
           aria-hidden
-          className={`mr-2 grid size-[26px] shrink-0 place-items-center rounded-full ${on ? "bg-accent text-white" : "border-[1.5px] border-ink/30"}`}
+          className={`mr-2 grid size-[26px] shrink-0 place-items-center rounded-full ${on ? "bg-ink text-white" : "border-[1.5px] border-ink/30"}`}
         >
           {on && <CheckIcon className="size-3.5" />}
         </span>

@@ -62,13 +62,13 @@ export function CollectionForm({ initial, note, submitLabel, onSubmit }: Collect
           onChange={(event) => setDescription(event.target.value)}
           maxLength={MAX_DESCRIPTION}
           rows={3}
-          className="glass resize-none rounded-[14px] p-4 text-[15px] outline-none focus-visible:outline-2 focus-visible:outline-accent/50"
+          className="glass resize-none rounded-btn p-4 text-[15px] outline-none focus-visible:outline-2 focus-visible:outline-accent/50"
         />
         <p className="text-right text-[13px] text-ink-sub">
           {description.length} / {MAX_DESCRIPTION}
         </p>
       </div>
-      <div className="glass rounded-[14px] px-4">
+      <div className="glass rounded-btn px-4">
         <Switch
           label="공개 컬렉션"
           description={isPublic ? "내 프로필에 보이고, 3곡부터 탐색에도 나와요" : "나만 볼 수 있어요"}

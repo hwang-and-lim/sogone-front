@@ -30,7 +30,7 @@ function Tabs({ pathname }: { pathname: string | null }) {
   return (
     <nav
       aria-label="주요 메뉴"
-      className="glass-bar fixed inset-x-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-30 rounded-[30px] sm:hidden"
+      className="glass-bar fixed inset-x-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-30 rounded-card sm:hidden"
     >
       <ul className="grid grid-cols-4">
         {TABS.map(({ href, label, Icon }) => {

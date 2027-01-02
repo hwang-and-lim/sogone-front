@@ -10,19 +10,19 @@ import { UnblockButton } from "./UnblockButton";
 /** 차단 목록 (디자인: dm-10-blocked) */
 export function BlockedListView() {
   return (
-    <section className="glass-card mx-auto flex w-full max-w-[640px] flex-col gap-3 card-20 card-p-4">
+    <section className="mx-auto flex w-full max-w-[640px] flex-col gap-8">
       <div className="flex flex-col gap-3">
         <Link href="/me/settings" prefetch={false} className="flex h-12 min-w-12 items-center self-start text-[15px] text-ink-sub hover:text-ink">
           ← 설정
         </Link>
-        <h1 className="text-[22px] font-extrabold">차단 목록</h1>
+        <h1 className="text-[22px] font-extrabold tracking-tight sm:text-5xl sm:leading-tight">차단 목록</h1>
         <p className="text-[13px] text-ink-sub">차단한 사람의 글·댓글·리뷰는 보이지 않고, 알림도 오지 않아요. 상대에게는 차단 사실을 알리지 않아요.</p>
       </div>
       <PagedList<BlockedUser>
         fetchPage={getBlockedUsers}
         getKey={(user) => user.userId}
         renderItem={(user) => <BlockedRow key={user.userId} user={user} />}
-        listClassName="flex flex-col gap-0.5 divide-y divide-line"
+        listClassName="flex flex-col gap-0.5"
         empty={<p className="py-4 text-[15px] text-ink-sub">차단한 사람이 없어요.</p>}
         errorMessage={() => "차단 목록을 불러오지 못했어요. 다시 시도해 주세요."}
       />

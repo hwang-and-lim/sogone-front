@@ -18,7 +18,7 @@ export function CollectionCover({ seed, urls, sizes, className = "" }: Collectio
   return (
     <div
       aria-hidden
-      className={`grid aspect-square overflow-hidden rounded-md ${shown.length === 4 ? "grid-cols-2" : ""} ${className}`}
+      className={`grid aspect-square overflow-hidden rounded-cover ${shown.length === 4 ? "grid-cols-2" : ""} ${className}`}
       style={shown.length === 0 ? { background: fallbackGradient(`collection:${seed}`) } : undefined}
     >
       {shown.map((url, index) => {

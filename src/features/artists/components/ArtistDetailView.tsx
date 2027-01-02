@@ -5,7 +5,7 @@ import { type ReactNode, useCallback, useState } from "react";
 import { ArtistAvatar } from "@/components/ui/ArtistAvatar";
 import { Button } from "@/components/ui/Button";
 import { DetailError } from "@/components/ui/DetailError";
-import { CheckIcon, StarIcon } from "@/components/ui/icons";
+import { CheckIcon, ChevronDownIcon, PlusIcon, StarIcon } from "@/components/ui/icons";
 import { CoverCard, TrackRow } from "@/features/explore/components/items";
 import { useAsync } from "@/hooks/useAsync";
 import { albumKind } from "@/lib/albumKind";
@@ -88,8 +88,8 @@ function ArtistHeader({ artist }: { artist: ArtistDetail }) {
             )}
           </div>
         </div>
-        <Button variant={following ? "glass" : "primary"} aria-pressed={following} onClick={toggle} disabled={busy} className="font-semibold">
-          {following && <CheckIcon className="size-[18px] text-accent" />}
+        <Button variant={following ? "on" : "primary"} aria-pressed={following} onClick={toggle} disabled={busy}>
+          {following ? <CheckIcon className="size-[18px]" /> : <PlusIcon className="size-[18px]" />}
           {following ? "팔로잉" : "팔로우"}
         </Button>
       </div>
@@ -98,7 +98,7 @@ function ArtistHeader({ artist }: { artist: ArtistDetail }) {
           {error}
         </p>
       )}
-      <dl className="glass flex gap-6 card-20 card-p-4">
+      <dl className="flex gap-8">
         <Stat label="평균 별점">
           <StarIcon className="size-4 text-accent" />
           {stats.rating.average == null ? "-" : stats.rating.average.toFixed(1)}
@@ -143,7 +143,7 @@ function TopTracks({ items }: { items: ArtistDetail["topTracks"] }) {
   const [all, setAll] = useState(false);
   return (
     <Section id="top-tracks" title="인기 곡" onMore={!all && items.length > TRACKS_SHOWN ? () => setAll(true) : undefined}>
-      <ul className="flex flex-col gap-0.5 divide-y divide-line">
+      <ul className="flex flex-col gap-0.5">
         {(all ? items : items.slice(0, TRACKS_SHOWN)).map(({ track, rating }) => (
           <TrackRow key={track.appleId} track={track} rating={rating} subtitle={track.albumTitle} />
         ))}
@@ -201,8 +201,9 @@ function Discography({ artist }: { artist: ArtistDetail }) {
         </p>
       )}
       {all && more.cursor && (
-        <Button variant="glass" onClick={loadMore} loading={loading} className="mt-2 self-center">
+        <Button variant="quiet" onClick={loadMore} loading={loading} className="mt-2 self-center">
           {loading ? "불러오는 중" : "더 보기"}
+          {!loading && <ChevronDownIcon className="size-[18px]" />}
         </Button>
       )}
     </Section>
@@ -234,10 +235,10 @@ export function ArtistDetailSkeleton() {
         <div className="size-24 shrink-0 rounded-full bg-ink/10 sm:size-[120px]" />
         <div className="h-10 w-48 rounded bg-ink/10" />
       </div>
-      <div className="h-[84px] rounded-[20px] bg-ink/10" />
+      <div className="h-[52px] w-56 rounded bg-ink/10" />
       <div className="grid gap-8 md:grid-cols-2">
-        <div className="h-80 rounded-[20px] bg-ink/10" />
-        <div className="h-80 rounded-[20px] bg-ink/10" />
+        <div className="h-80 rounded-card bg-ink/10" />
+        <div className="h-80 rounded-card bg-ink/10" />
       </div>
     </div>
   );

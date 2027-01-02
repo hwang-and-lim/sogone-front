@@ -124,7 +124,7 @@ export function MoreMenu({ target, isBlocked = false, onBlocked }: MoreMenuProps
 
 function MenuButton({ label, onClick }: { label: string; onClick: () => void }) {
   return (
-    <button type="button" onClick={onClick} className="glass min-h-12 w-full rounded-btn px-4 py-2 text-left text-[15px] font-semibold break-words hover:bg-white/70">
+    <button type="button" onClick={onClick} className="btn-quiet min-h-12 w-full rounded-btn px-4 py-2 text-left text-[15px] font-semibold break-words">
       {label}
     </button>
   );
@@ -156,7 +156,7 @@ function ReportForm({ target, onCancel, onDone }: StepProps) {
 
   return (
     <>
-      <p className="glass line-clamp-3 rounded-2xl p-4 text-[15px] font-semibold break-words">
+      <p className="glass line-clamp-3 rounded-card p-4 text-[15px] font-semibold break-words">
         {target.user.nickname}님의 {TARGET_LABELS[target.type]}
         {target.preview && `: ${target.preview}`}
       </p>
@@ -165,7 +165,7 @@ function ReportForm({ target, onCancel, onDone }: StepProps) {
         {REASONS.map(({ value, label }) => (
           <label
             key={value}
-            className="glass flex h-12 cursor-pointer items-center justify-between rounded-btn px-4 text-[15px] font-semibold has-checked:outline-2 has-checked:outline-accent has-focus-visible:outline-2 has-focus-visible:outline-accent/50"
+            className="btn-quiet flex h-12 cursor-pointer items-center justify-between rounded-btn px-4 text-[15px] font-semibold has-checked:outline-2 has-checked:outline-accent has-focus-visible:outline-2 has-focus-visible:outline-accent/50"
           >
             {label}
             <input type="radio" name={id} value={value} checked={reason === value} onChange={() => setReason(value)} className="sr-only" />
@@ -183,7 +183,7 @@ function ReportForm({ target, onCancel, onDone }: StepProps) {
           onChange={(event) => setDetail(event.target.value)}
           maxLength={MAX_DETAIL}
           rows={3}
-          className="glass w-full resize-y rounded-2xl p-4 text-[15px] leading-relaxed outline-none focus:outline-2 focus:outline-accent/50"
+          className="glass w-full resize-y rounded-btn p-4 text-[15px] leading-relaxed outline-none focus:outline-2 focus:outline-accent/50"
         />
         <div className="flex justify-between gap-2 text-[13px] text-ink-sub">
           <p>신고한 사람은 상대에게 알리지 않아요.</p>
@@ -235,7 +235,7 @@ function Actions({ error, saving, disabled, label, onCancel, onConfirm }: Action
         </p>
       )}
       <div className="flex justify-end gap-2">
-        <Button variant="glass" onClick={onCancel} disabled={saving}>
+        <Button variant="quiet" onClick={onCancel} disabled={saving}>
           취소
         </Button>
         <Button onClick={onConfirm} disabled={disabled} loading={saving}>

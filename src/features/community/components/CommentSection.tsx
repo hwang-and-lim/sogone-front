@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useId, useState } from "react";
 import { Button } from "@/components/ui/Button";
-import { PlusIcon } from "@/components/ui/icons";
+import { ChevronDownIcon, PlusIcon } from "@/components/ui/icons";
 import { LikeButton } from "@/components/ui/LikeButton";
 import { UserAvatar } from "@/components/ui/UserAvatar";
 import { RowsSkeleton } from "@/features/explore/components/items";
@@ -153,8 +153,9 @@ export function CommentSection({ post }: { post: PostDetail }) {
         </p>
       )}
       {list?.hasNext && (
-        <Button variant="glass" onClick={loadMore} loading={loadingMore} className="self-center">
+        <Button variant="quiet" onClick={loadMore} loading={loadingMore} className="self-center">
           {loadingMore ? "불러오는 중" : "더 보기"}
+          {!loadingMore && <ChevronDownIcon className="size-[18px]" />}
         </Button>
       )}
 
@@ -227,7 +228,7 @@ function CommentRow({ item, isAuthor, onDelete, onReply, replying = false }: Com
           <p className="text-[15px] leading-relaxed break-words whitespace-pre-line">{item.body}</p>
         )}
         {item.tracks.length > 0 && (
-          <ul className="glass mt-2 card-20 [--card-p:16px] px-4">
+          <ul className="glass mt-2 rounded-card px-4">
             {item.tracks.map((track) => (
               <MusicRow key={track.appleId} item={{ kind: "TRACK", track }} />
             ))}
@@ -302,7 +303,7 @@ function CommentForm({ postId, parentId, label, placeholder, onCreated, autoFocu
         rows={2}
         placeholder={placeholder}
         autoFocus={autoFocus}
-        className="glass w-full resize-y rounded-[20px] p-4 text-[15px] leading-relaxed outline-none placeholder:text-ink-sub focus:outline-2 focus:outline-accent/50"
+        className="glass w-full resize-y rounded-btn p-4 text-[15px] leading-relaxed outline-none placeholder:text-ink-sub focus:outline-2 focus:outline-accent/50"
       />
       {tracks.length > 0 && <PickedList picked={tracks} onChange={setTracks} />}
       {error && (
@@ -311,7 +312,7 @@ function CommentForm({ postId, parentId, label, placeholder, onCreated, autoFocu
         </p>
       )}
       <div className="flex justify-between gap-2">
-        <Button variant="glass" onClick={() => setPicking(true)} disabled={saving} className="font-semibold">
+        <Button variant="paper" onClick={() => setPicking(true)} disabled={saving}>
           <PlusIcon className="size-4" />곡 첨부
         </Button>
         <Button onClick={save} disabled={body.trim() === ""} loading={saving}>

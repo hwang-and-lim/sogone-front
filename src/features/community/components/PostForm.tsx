@@ -113,7 +113,7 @@ function PostForm({ post, initialType, onSaved }: PostFormProps) {
           </span>
         </h2>
         {picked.length > 0 && <PickedList picked={picked} onChange={setPicked} sortable />}
-        <Button variant="glass" onClick={() => setPicking(true)} disabled={saving} className="text-accent-strong">
+        <Button variant="paper" onClick={() => setPicking(true)} disabled={saving}>
           <PlusIcon className="size-4" />곡 검색해서 추가
         </Button>
       </div>
@@ -122,7 +122,7 @@ function PostForm({ post, initialType, onSaved }: PostFormProps) {
         <label htmlFor="post-genre" className="text-[13px] font-bold">
           장르
         </label>
-        <div className="glass h-12 rounded-[14px] px-4 focus-within:outline-2 focus-within:outline-accent/50">
+        <div className="glass h-12 rounded-btn px-4 focus-within:outline-2 focus-within:outline-accent/50">
           <select
             id="post-genre"
             value={genreId ?? ""}
@@ -166,7 +166,7 @@ function PostForm({ post, initialType, onSaved }: PostFormProps) {
           maxLength={MAX_BODY}
           rows={7}
           placeholder={isRecommend ? "어떤 순간에 듣기 좋은지, 왜 좋아하는지 들려주세요." : "내용을 입력해 주세요."}
-          className="glass w-full resize-y rounded-[14px] p-4 text-[15px] leading-relaxed outline-none placeholder:text-ink-sub focus:outline-2 focus:outline-accent/50"
+          className="glass w-full resize-y rounded-btn p-4 text-[15px] leading-relaxed outline-none placeholder:text-ink-sub focus:outline-2 focus:outline-accent/50"
         />
         <p className="text-right text-[13px] text-ink-sub">
           {body.length.toLocaleString("ko-KR")} / {MAX_BODY.toLocaleString("ko-KR")}
@@ -189,7 +189,7 @@ function PostForm({ post, initialType, onSaved }: PostFormProps) {
       <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-2 border-t border-line pt-6">
         {missing.length > 0 && <p className="text-[13px] text-ink-sub">채워 주세요: {missing.join(", ")}</p>}
         <div className="flex gap-2">
-          <Button variant="glass" onClick={() => router.back()} disabled={saving}>
+          <Button variant="quiet" onClick={() => router.back()} disabled={saving}>
             취소
           </Button>
           <Button onClick={save} disabled={missing.length > 0} loading={saving}>

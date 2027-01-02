@@ -1,3 +1,4 @@
+import { buttonClass } from "@/components/ui/Button";
 import Link from "next/link";
 import { ApiError } from "@/lib/api/client";
 
@@ -16,7 +17,7 @@ export function DetailError({ error, notFoundCode, notFoundTitle, failedTitle }:
     <section className="flex min-h-80 flex-col items-center justify-center text-center">
       <p className="text-[22px] font-bold">{notFound ? notFoundTitle : failedTitle}</p>
       <p className="mt-3 text-[15px] text-ink-sub">{notFound ? "주소가 맞는지 확인해 주세요." : "잠시 후 다시 시도해 주세요."}</p>
-      <Link href="/" className="mt-6 inline-flex h-12 items-center rounded-btn bg-accent px-6 text-[15px] font-bold text-white">
+      <Link href="/" className={`${buttonClass()} mt-6`}>
         홈으로
       </Link>
     </section>

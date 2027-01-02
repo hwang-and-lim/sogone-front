@@ -1,5 +1,6 @@
 "use client";
 
+import { buttonClass } from "@/components/ui/Button";
 import Link from "next/link";
 import { Artwork } from "@/components/ui/Artwork";
 import { BookmarkIcon, PauseIcon, PlayIcon, StarIcon } from "@/components/ui/icons";
@@ -87,7 +88,7 @@ export function TodayHero({ item, inWishlist, onToggleWishlist }: TodayHeroProps
             onClick={handlePreview}
             disabled={!track.previewUrl}
             title={track.previewUrl ? undefined : "미리듣기를 제공하지 않는 곡이에요"}
-            className="inline-flex h-[52px] flex-1 items-center justify-center gap-2 rounded-full bg-accent px-6 text-[15px] md:flex-none font-semibold text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.35)] transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-60"
+            className={`${buttonClass()} flex-1 md:flex-none`}
           >
             {playing ? <PauseIcon className="size-[18px]" /> : <PlayIcon className="size-[18px]" />}
             {playing ? "일시정지" : "미리듣기"}
@@ -96,10 +97,10 @@ export function TodayHero({ item, inWishlist, onToggleWishlist }: TodayHeroProps
             type="button"
             onClick={onToggleWishlist}
             aria-pressed={inWishlist}
-            className="inline-flex size-[52px] items-center justify-center gap-2 glass rounded-full text-[15px] md:w-auto md:px-6 font-semibold text-ink transition hover:bg-white/70 aria-pressed:text-accent-strong"
+            className={`${buttonClass(inWishlist ? "on" : "paper")} w-12 px-0! md:w-auto md:px-5!`}
           >
             <BookmarkIcon filled={inWishlist} className="size-[18px]" />
-            <span className="sr-only md:not-sr-only">들어볼래요</span>
+            <span className="sr-only md:not-sr-only">{inWishlist ? "담았어요" : "들어볼래요"}</span>
           </button>
         </div>
       </div>

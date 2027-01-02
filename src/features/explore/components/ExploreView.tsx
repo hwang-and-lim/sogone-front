@@ -1,5 +1,6 @@
 "use client";
 
+import { TextLinks } from "@/components/ui/TextLinks";
 import Form from "next/form";
 import Link from "next/link";
 import { useState } from "react";
@@ -20,8 +21,8 @@ export function ExploreView() {
   return (
     <div className="flex flex-col gap-8">
       <div className="flex flex-col gap-3">
-        <h1 className="text-[22px] font-extrabold tracking-tight sm:text-5xl sm:leading-tight">무엇을 찾고 있나요?</h1>
-        <Form role="search" action="/search" prefetch={false} className="max-w-[760px]">
+        <h1 className="text-[22px] font-extrabold tracking-tight sm:text-5xl sm:leading-tight">탐색</h1>
+        <Form role="search" action="/search" prefetch={false}>
           <SearchField label="곡, 앨범, 아티스트, 사용자 검색" name="q" large />
         </Form>
         <RecentSearches />
@@ -39,24 +40,16 @@ function RecentSearches() {
   if (recent.length === 0) return null;
 
   return (
-    <section aria-labelledby="recent-searches" className="flex items-center gap-2">
+    <section aria-labelledby="recent-searches" className="flex items-center gap-4">
       <h2 id="recent-searches" className="shrink-0 text-[13px] text-ink-sub">
         최근 검색
       </h2>
-      <ul className="flex min-w-0 flex-1 gap-2 overflow-x-auto">
-        {recent.map((q) => (
-          <li key={q} className="shrink-0">
-            <Link
-              href={`/search?${new URLSearchParams({ q })}`}
-              prefetch={false}
-              className="glass flex h-12 max-w-[200px] items-center rounded-btn px-4 text-[15px] font-medium hover:bg-white/70"
-            >
-              <span className="truncate">{q}</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-      <button type="button" onClick={clearRecentSearches} className="h-12 min-w-12 shrink-0 text-[13px] text-ink-sub hover:text-ink">
+      <TextLinks
+        label="최근 검색어"
+        items={recent.map((q) => ({ key: q, href: `/search?${new URLSearchParams({ q })}`, label: q }))}
+        className="overflow-x-auto [scrollbar-width:none]"
+      />
+      <button type="button" onClick={clearRecentSearches} className="h-12 min-w-12 shrink-0 text-left text-[13px] text-ink-sub hover:text-ink">
         지우기
       </button>
     </section>
@@ -72,7 +65,7 @@ function GenreSection() {
       {genres.status === "loading" && (
         <div role="status" aria-label="장르를 불러오는 중" className="grid animate-pulse grid-cols-2 gap-4 sm:grid-cols-4">
           {Array.from({ length: 8 }, (_, index) => (
-            <div key={index} className="h-[88px] rounded-[20px] bg-ink/10 sm:h-[120px]" />
+            <div key={index} className="h-[88px] rounded-card bg-ink/10 sm:h-[120px]" />
           ))}
         </div>
       )}
@@ -84,7 +77,7 @@ function GenreSection() {
               <Link
                 href={`/genres/${genre.slug}`}
                 prefetch={false}
-                className="glass relative block h-[88px] overflow-hidden rounded-[20px] p-4 text-[15px] font-bold transition hover:bg-white/60 sm:h-[120px] sm:text-lg"
+                className="glass relative block h-[88px] overflow-hidden rounded-card p-4 text-[15px] font-bold transition hover:bg-white/60 sm:h-[120px] sm:text-lg"
               >
                 {genre.name}
                 <GenreCover genre={genre} className="-right-2 -bottom-2 size-14 sm:size-[76px]" />
@@ -137,7 +130,7 @@ function WeeklyChartSection() {
       {chart.status === "success" && items.length === 0 && (
         <p className="py-4 text-[15px] text-ink-sub">이번 주에 평가된 곡이 아직 없어요.</p>
       )}
-      <ol className="flex flex-col gap-0.5 divide-y divide-line">
+      <ol className="flex flex-col gap-0.5">
         {items.slice(0, expanded ? undefined : CHART_PREVIEW).map((item) => (
           <TrackRow
             key={item.track.appleId}
@@ -174,7 +167,7 @@ function NewReleaseSection() {
         />
       )}
       {/* relative: 별점의 sr-only 글자가 가로 스크롤 밖으로 나가 화면이 넓어지지 않게 */}
-      <ul className="relative -mx-4 flex snap-x scroll-px-4 gap-4 overflow-x-auto px-4 pb-2 sm:-mx-6 sm:scroll-px-6 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-6 lg:overflow-visible lg:px-0">
+      <ul className="relative -mx-4 flex snap-x scroll-px-4 gap-4 overflow-x-auto [scrollbar-width:none] px-4 pb-2 sm:-mx-6 sm:scroll-px-6 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-6 lg:overflow-visible lg:px-0">
         {releases.data?.items.map(({ album, rating }) => (
           <li key={album.appleId} className="w-[150px] shrink-0 snap-start lg:w-auto">
             <CoverCard

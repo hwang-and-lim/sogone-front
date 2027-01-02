@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
+import { TrashIcon } from "@/components/ui/icons";
 import { communityErrorMessage } from "../errors";
 
 type DeleteModalProps = { open: boolean; title: string; message: string; onClose: () => void; onDelete: () => Promise<void> };
@@ -40,10 +41,11 @@ function DeleteConfirm({ message, onClose, onDelete }: Omit<DeleteModalProps, "o
         </p>
       )}
       <div className="flex justify-end gap-2">
-        <Button variant="glass" onClick={onClose} disabled={busy}>
+        <Button variant="quiet" onClick={onClose} disabled={busy}>
           취소
         </Button>
         <Button onClick={confirm} loading={busy}>
+          <TrashIcon className="size-[18px]" />
           지우기
         </Button>
       </div>

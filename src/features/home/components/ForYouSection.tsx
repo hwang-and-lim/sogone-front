@@ -16,7 +16,7 @@ export function ForYouSection({ section }: { section: RecommendationSection }) {
       <SectionHeader id={headingId} title={section.title} />
       <ul className="grid gap-x-6 gap-y-0.5 md:grid-cols-2">
         {section.items.map((item) => (
-          <li key={item.impressionId} className="border-t border-dashed border-line md:border-solid">
+          <li key={item.impressionId}>
             <Link
               href={`/tracks/${item.track.appleId}`}
               prefetch={false}

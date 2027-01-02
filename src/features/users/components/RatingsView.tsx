@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useCallback, useState } from "react";
 import { Artwork } from "@/components/ui/Artwork";
-import { Chips } from "@/components/ui/Chips";
+import { SelectMenu } from "@/components/ui/SelectMenu";
+import { Tabs } from "@/components/ui/Tabs";
 import { DetailError } from "@/components/ui/DetailError";
 import { CoverSkeletons } from "@/components/ui/Skeleton";
 import { COVER_GRID, RowsSkeleton } from "@/features/explore/components/items";
@@ -65,9 +66,9 @@ export function RatingsView({ user }: { user: UserRef }) {
         </p>
       </div>
 
-      <section aria-label="평가 목록" className="glass-card flex flex-col gap-4 card-20 card-p-4">
-        <div className="flex flex-wrap justify-between gap-x-6 gap-y-2">
-          <Chips
+      <section aria-label="평가 목록" className="flex flex-col gap-4">
+        <div className="flex flex-wrap items-center justify-between gap-x-6">
+          <Tabs
             label="종류"
             options={TYPES}
             value={type}
@@ -76,29 +77,34 @@ export function RatingsView({ user }: { user: UserRef }) {
               setScore(null);
             }}
           />
-          <Chips label="보기 방식" options={LAYOUTS} value={layout} onChange={setLayout} />
+          <div className="flex flex-wrap gap-x-4">
+            {isMine ? (
+              total > 0 && (
+                <SelectMenu
+                  label="별점"
+                  options={[
+                    { value: null, label: "모든 별점" },
+                    ...counts.map((item) => ({ value: item.score, label: `★ ${item.score / 2} (${item.count})` })),
+                  ]}
+                  value={score}
+                  onChange={setScore}
+                />
+              )
+            ) : (
+              <SelectMenu
+                label="리뷰"
+                options={[
+                  { value: false, label: "모든 평가" },
+                  { value: true, label: "리뷰만" },
+                ]}
+                value={reviewOnly}
+                onChange={setReviewOnly}
+              />
+            )}
+            <SelectMenu label="정렬" options={SORTS} value={sort} onChange={setSort} />
+            <SelectMenu label="보기 방식" options={LAYOUTS} value={layout} onChange={setLayout} />
+          </div>
         </div>
-        {isMine ? (
-          total > 0 && (
-            <Chips
-              label="별점"
-              options={[{ value: null, label: "전체" }, ...counts.map((item) => ({ value: item.score, label: `★ ${item.score / 2}`, note: item.count }))]}
-              value={score}
-              onChange={setScore}
-            />
-          )
-        ) : (
-          <Chips
-            label="리뷰"
-            options={[
-              { value: false, label: "전체" },
-              { value: true, label: "리뷰만" },
-            ]}
-            value={reviewOnly}
-            onChange={setReviewOnly}
-          />
-        )}
-        <Chips label="정렬" options={SORTS} value={sort} onChange={setSort} />
         <RatingPages key={`${type}:${sort}:${score}:${reviewOnly}`} user={user} type={type} sort={sort} score={score} reviewOnly={reviewOnly} layout={layout} />
       </section>
     </div>

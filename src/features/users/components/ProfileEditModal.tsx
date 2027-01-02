@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
 import { TextField } from "@/components/ui/TextField";
 import { UserAvatar } from "@/components/ui/UserAvatar";
+import { TrashIcon } from "@/components/ui/icons";
 import { ApiError } from "@/lib/api/client";
 import { updateProfile, uploadProfileImage } from "../api";
 import { checkImage, IMAGE_TYPES, uploadErrorMessage } from "../profileImage";
@@ -101,7 +102,7 @@ function EditForm({ profile, onClose, onSaved }: Omit<ProfileEditModalProps, "op
           rows={3}
           placeholder="어떤 음악을 좋아하는지 적어 보세요"
           aria-describedby={`${bioId}-count`}
-          className="glass resize-none rounded-[14px] p-4 text-[15px] outline-none placeholder:text-ink-sub focus-visible:outline-2 focus-visible:outline-accent/50"
+          className="glass resize-none rounded-btn p-4 text-[15px] outline-none placeholder:text-ink-sub focus-visible:outline-2 focus-visible:outline-accent/50"
         />
         <p id={`${bioId}-count`} className={`text-right text-[13px] ${bioLength > MAX_BIO ? "font-semibold text-accent-strong" : "text-ink-sub"}`}>
           {bioLength}/{MAX_BIO}
@@ -159,11 +160,12 @@ function PhotoField({ profile, photo, error, disabled, onChange, onError }: Phot
       <div className="flex min-w-0 flex-col gap-3">
         <div className="flex flex-wrap gap-2">
           <input ref={inputRef} type="file" accept={IMAGE_TYPES.join(",")} onChange={pick} hidden />
-          <Button variant="glass" disabled={disabled} aria-describedby={hintId} onClick={() => inputRef.current?.click()} className="px-4! font-semibold">
+          <Button variant="paper" disabled={disabled} aria-describedby={hintId} onClick={() => inputRef.current?.click()} className="px-4! font-semibold">
             {shownUrl ? "사진 바꾸기" : "사진 고르기"}
           </Button>
           {shownUrl && (
-            <Button variant="glass" disabled={disabled} onClick={remove} className="px-4! font-semibold">
+            <Button variant="paper" disabled={disabled} onClick={remove} className="px-4!">
+              <TrashIcon className="size-[18px]" />
               지우기
             </Button>
           )}

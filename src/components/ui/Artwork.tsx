@@ -11,8 +11,6 @@ type ArtworkProps = {
   /** 오른쪽 뒤로 LP가 살짝 보이게 */
   vinyl?: boolean;
   priority?: boolean;
-  /** 모서리를 6px 둥글게 (작은 목록 표지) */
-  rounded?: boolean;
   className?: string;
 };
 
@@ -24,7 +22,6 @@ export function Artwork({
   sizes,
   vinyl = false,
   priority = false,
-  rounded = false,
   className = "",
 }: ArtworkProps) {
   const src = artworkSrc(artworkUrl);
@@ -39,9 +36,7 @@ export function Artwork({
         />
       )}
       <div
-        className={`relative size-full overflow-hidden bg-artwork ${
-          rounded ? "rounded-md" : "rounded-[2px] shadow-[1px_2px_0_rgb(0_0_0/0.12)]"
-        }`}
+        className="relative size-full overflow-hidden rounded-cover bg-artwork shadow-[1px_2px_0_rgb(0_0_0/0.12)]"
         style={src ? undefined : { background: fallbackGradient(seed) }}
       >
         {src && (

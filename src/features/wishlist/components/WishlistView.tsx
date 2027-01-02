@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useCallback, useState } from "react";
 import { Artwork } from "@/components/ui/Artwork";
-import { Chips } from "@/components/ui/Chips";
+import { Tabs } from "@/components/ui/Tabs";
 import { BookmarkIcon } from "@/components/ui/icons";
 import { PagedList } from "@/features/explore/components/PagedList";
 import { PreviewButton } from "@/features/player/PreviewButton";
@@ -39,7 +39,7 @@ export function WishlistView() {
         <h1 className="text-[22px] font-extrabold tracking-tight sm:text-5xl sm:leading-tight">들어볼래요</h1>
         <p className="text-[15px] text-ink-sub">들어 본 곡에 별점을 남기면 평가 전 목록에서 빠져요.</p>
       </div>
-      <Chips label="평가 여부" options={FILTERS} value={filter} onChange={setFilter} />
+      <Tabs label="평가 여부" options={FILTERS} value={filter} onChange={setFilter} />
       <WishlistPages key={filter} filter={filter} />
     </div>
   );
@@ -69,6 +69,7 @@ function WishlistPages({ filter }: { filter: WishlistFilter }) {
           onChange={(inWishlist) => change(item.track.appleId, inWishlist)}
         />
       )}
+      listClassName="flex flex-col gap-0.5"
       empty={<p className="py-4 text-[15px] text-ink-sub">{EMPTY[filter]}</p>}
       errorMessage={() => "담은 곡을 불러오지 못했어요. 다시 시도해 주세요."}
       header={(first) =>

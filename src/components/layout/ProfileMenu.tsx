@@ -78,7 +78,7 @@ export function ProfileMenu({ user, loading }: ProfileMenuProps) {
       </button>
       {open && (
         // 유리 효과의 헤더 안에서는 뒤를 흐리게 할 수 없어서, 뒤 글자가 비치지 않게 흰색으로 채워요
-        <div id={panelId} className="absolute top-full right-0 w-72 card-20 card-p-2 border border-line bg-white [--card-b:1px] shadow-[0_10px_30px_rgb(21_25_26/0.16)]">
+        <div id={panelId} className="absolute top-full right-0 w-72 rounded-card p-2 border border-line bg-white shadow-[0_10px_30px_rgb(21_25_26/0.16)]">
           <Link href="/me" prefetch={false} onClick={close} className="flex items-center gap-4 rounded-btn p-4 hover:bg-ink/5">
             <UserAvatar user={avatar} className="size-12 text-[15px]" />
             <span className="min-w-0 flex-1">

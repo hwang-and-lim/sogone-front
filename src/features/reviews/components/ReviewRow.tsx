@@ -45,13 +45,7 @@ export function ReviewRow({ target, review, showDate = false }: ReviewRowProps) 
         <p className="mt-2 text-[15px] leading-relaxed break-words whitespace-pre-line">{review.review}</p>
       )}
       {review.tags.length > 0 && (
-        <ul aria-label="태그" className="mt-2 flex flex-wrap gap-2">
-          {review.tags.map((tag) => (
-            <li key={tag.id} className="glass rounded-full px-4 py-2 text-[13px] font-semibold break-all">
-              #{tag.name}
-            </li>
-          ))}
-        </ul>
+        <p className="mt-2 text-[13px] font-semibold break-words text-ink-sub">{review.tags.map((tag) => `#${tag.name}`).join(" ")}</p>
       )}
       <LikeButton
         liked={review.likedByMe}

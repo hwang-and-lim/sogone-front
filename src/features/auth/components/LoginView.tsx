@@ -65,13 +65,13 @@ export function LoginView({ cover }: { cover: React.ReactNode }) {
         <SocialButton onClick={() => startSocial("kakao")} disabled={pending !== null} loading={pending === "kakao"} icon={<KakaoIcon />} className="bg-[#fee500] text-[#191919]">
           카카오로 시작하기
         </SocialButton>
-        <SocialButton onClick={() => startSocial("google")} disabled={pending !== null} loading={pending === "google"} icon={<GoogleIcon />} className="bg-white text-ink shadow-[inset_0_0_0_1px_var(--color-line)]">
+        <SocialButton onClick={() => startSocial("google")} disabled={pending !== null} loading={pending === "google"} icon={<GoogleIcon />} className="bg-white text-ink">
           Google로 시작하기
         </SocialButton>
         <SocialButton onClick={() => startSocial("apple")} disabled={pending !== null} loading={pending === "apple"} icon={<AppleIcon />} className="bg-black text-[#f8f8f3]">
           Apple로 시작하기
         </SocialButton>
-        <SocialButton onClick={() => setMode("signup")} icon={<MailIcon className="size-5" />} className="glass text-ink">
+        <SocialButton onClick={() => setMode("signup")} icon={<MailIcon className="size-5" />} className="btn-quiet">
           이메일로 시작하기
         </SocialButton>
       </div>
@@ -127,7 +127,7 @@ function SocialButton({
       onClick={onClick}
       disabled={disabled}
       aria-busy={loading || undefined}
-      className={`flex h-[52px] w-full items-center justify-center rounded-md px-6 text-[15px] font-bold transition hover:brightness-[1.03] disabled:cursor-wait disabled:opacity-60 ${className}`}
+      className={`flex h-[52px] w-full items-center justify-center rounded-btn px-6 text-[15px] font-bold transition hover:brightness-[1.03] disabled:cursor-wait disabled:opacity-60 ${className}`}
     >
       {/* 아이콘 시작점을 버튼끼리 맞추려고 가장 긴 문구 너비로 고정해요 */}
       <span className="flex w-[148px] items-center gap-2">
