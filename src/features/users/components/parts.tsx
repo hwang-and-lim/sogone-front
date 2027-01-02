@@ -118,7 +118,7 @@ export function ProfileSection({ id, title, moreHref, action, children }: Sectio
   return (
     <section aria-labelledby={id} className="flex min-w-0 flex-col gap-2">
       <div className="flex items-center justify-between gap-4">
-        <h2 id={id} className="min-w-0 text-lg font-bold tracking-tight break-words sm:text-[22px]">
+        <h2 id={id} className="min-w-0 scroll-mt-24 text-lg font-bold tracking-tight break-words sm:text-[22px]">
           {title}
         </h2>
         {moreHref && (

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Artwork } from "@/components/ui/Artwork";
 import { Button } from "@/components/ui/Button";
 import { DetailError } from "@/components/ui/DetailError";
@@ -158,6 +158,10 @@ function Stat({ href, label, value }: { href?: string; label: string; value: num
 function FavoriteTracks({ userId, title, isMe }: { userId: number; title: string; isMe: boolean }) {
   const [editing, setEditing] = useState(false);
   const favorites = useAsync(useCallback(() => getFavoriteTracks(userId), [userId]));
+  // 프로필을 불러온 뒤에야 이 칸이 생겨서, 헤더 메뉴의 "인생곡"으로 왔으면 직접 옮겨 줘요
+  useEffect(() => {
+    if (window.location.hash === "#favorite-tracks") document.getElementById("favorite-tracks")?.scrollIntoView();
+  }, []);
   const row = "flex gap-4 overflow-x-auto pb-2";
   const card = "w-[108px] shrink-0 sm:w-[140px]";
 
