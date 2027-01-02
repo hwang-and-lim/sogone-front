@@ -33,7 +33,7 @@ export function EmailLoginForm({ onSuccess, onSwitch }: EmailLoginFormProps) {
   };
 
   return (
-    <form onSubmit={submit} className="flex flex-col gap-6">
+    <form onSubmit={submit} className="flex flex-col gap-8">
       <TextField
         label="이메일"
         type="email"
@@ -53,7 +53,7 @@ export function EmailLoginForm({ onSuccess, onSwitch }: EmailLoginFormProps) {
         trailing={<PasswordToggle shown={showPassword} onToggle={() => setShowPassword((v) => !v)} />}
       />
       {error && (
-        <p role="alert" className="text-sm font-semibold text-accent-strong">
+        <p role="alert" className="text-[15px] font-semibold text-accent-strong">
           {error}
         </p>
       )}

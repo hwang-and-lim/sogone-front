@@ -15,12 +15,12 @@ export function SearchField({ label, large = false, ...props }: SearchFieldProps
         large ? "sm:h-[60px] sm:rounded-[20px]" : ""
       }`}
     >
-      <SearchIcon className="size-[18px] shrink-0 text-muted" />
+      <SearchIcon className="size-[18px] shrink-0 text-ink-sub" />
       <span className="sr-only">{label}</span>
       <input
         type="search"
         placeholder={label}
-        className={`min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-muted ${large ? "sm:text-[17px]" : ""}`}
+        className={`min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-ink-sub ${large ? "sm:text-[15px]" : ""}`}
         {...props}
       />
     </label>

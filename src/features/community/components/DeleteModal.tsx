@@ -35,7 +35,7 @@ function DeleteConfirm({ message, onClose, onDelete }: Omit<DeleteModalProps, "o
     <>
       <p className="text-[15px] text-ink-sub">{message}</p>
       {error && (
-        <p role="alert" className="text-sm font-semibold text-accent-strong">
+        <p role="alert" className="text-[15px] font-semibold text-accent-strong">
           {error}
         </p>
       )}

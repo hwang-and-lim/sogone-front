@@ -17,12 +17,12 @@ import { WithdrawModal } from "./WithdrawModal";
 export function SettingsView() {
   const account = useAsync(getAccount);
   return (
-    <div className="glass-card mx-auto flex w-full max-w-[640px] flex-col gap-6 rounded-[20px] p-4 sm:p-6">
-      <div className="flex flex-col gap-2">
-        <Link href="/me" prefetch={false} className="flex h-12 items-center self-start text-sm text-ink-sub hover:text-ink">
+    <div className="glass-card mx-auto flex w-full max-w-[640px] flex-col gap-8 card-20 card-p-4">
+      <div className="flex flex-col gap-3">
+        <Link href="/me" prefetch={false} className="flex h-12 min-w-12 items-center self-start text-[15px] text-ink-sub hover:text-ink">
           ← 마이
         </Link>
-        <h1 className="text-2xl font-extrabold">설정</h1>
+        <h1 className="text-[22px] font-extrabold">설정</h1>
       </div>
       {account.status === "loading" && (
         <SkeletonGroup label="설정을 불러오는 중" className="flex flex-col gap-4">
@@ -67,7 +67,7 @@ function LeaveSection({ nickname }: { nickname?: string }) {
   const [leaving, setLeaving] = useState(false);
   const [withdrawing, setWithdrawing] = useState(false);
   return (
-    <div className="flex flex-col divide-y divide-line border-t border-line">
+    <div className="flex flex-col gap-0.5 divide-y divide-line border-t border-line">
       <button
         type="button"
         disabled={leaving}
@@ -97,14 +97,14 @@ function InfoRow({ label, value }: { label: string; value: string }) {
   return (
     <div className={ROW_CLASS}>
       <span className="shrink-0">{label}</span>
-      <span className="min-w-0 truncate text-sm text-muted">{value}</span>
+      <span className="min-w-0 truncate text-[13px] text-ink-sub">{value}</span>
     </div>
   );
 }
 
 function Arrow() {
   return (
-    <span aria-hidden className="text-muted">
+    <span aria-hidden className="text-ink-sub">
       →
     </span>
   );

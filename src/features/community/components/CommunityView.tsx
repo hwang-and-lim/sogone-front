@@ -58,20 +58,20 @@ export function CommunityView() {
   };
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-8">
       <div className="flex items-center justify-between gap-4">
-        <h1 className="text-[28px] font-extrabold tracking-tight sm:text-4xl">커뮤니티</h1>
+        <h1 className="text-[22px] font-extrabold tracking-tight sm:text-5xl sm:leading-tight">커뮤니티</h1>
         <Link
           href={`/community/write?type=${filter.type}`}
           prefetch={false}
-          className="inline-flex h-12 shrink-0 items-center gap-2 rounded-full bg-accent px-6 text-[15px] font-semibold text-white shadow-[0_6px_18px_rgb(222_66_33/0.25)] hover:brightness-105"
+          className="inline-flex h-12 shrink-0 items-center gap-2 rounded-btn bg-accent px-6 text-[15px] font-semibold text-white hover:brightness-105"
         >
           <PencilIcon className="size-[18px]" />
           {filter.type === "RECOMMEND" ? "추천 글 쓰기" : "글쓰기"}
         </Link>
       </div>
 
-      <div className="grid gap-x-10 gap-y-4 lg:grid-cols-[176px_minmax(0,1fr)]">
+      <div className="grid gap-x-8 gap-y-4 lg:grid-cols-[176px_minmax(0,1fr)]">
         <GenreFilter value={filter.genre} onChange={(genre) => change({ genre })} />
 
         <div className="min-w-0 lg:max-w-[760px]">
@@ -83,8 +83,8 @@ export function CommunityView() {
                   type="button"
                   aria-pressed={filter.type === value}
                   onClick={() => change({ type: value })}
-                  className={`h-12 border-b-2 text-base font-semibold ${
-                    filter.type === value ? "border-accent text-ink" : "border-transparent text-muted hover:text-ink"
+                  className={`h-12 min-w-12 border-b-2 text-[15px] font-semibold ${
+                    filter.type === value ? "border-accent text-ink" : "border-transparent text-ink-sub hover:text-ink"
                   }`}
                 >
                   {label}
@@ -98,7 +98,7 @@ export function CommunityView() {
                 const next = SORTS.find((item) => sortValue(item) === event.target.value) ?? DEFAULT_SORT;
                 change({ sort: next.sort, period: next.period });
               }}
-              className="h-12 cursor-pointer bg-transparent text-sm text-ink-sub hover:text-ink"
+              className="h-12 cursor-pointer bg-transparent text-[15px] text-ink-sub hover:text-ink"
             >
               {SORTS.map((item) => (
                 <option key={sortValue(item)} value={sortValue(item)}>
@@ -113,7 +113,7 @@ export function CommunityView() {
               type="button"
               onClick={() => change({ tag: null })}
               aria-label={`#${filter.tag} 태그 필터 지우기`}
-              className="mt-2 inline-flex h-12 max-w-full items-center gap-2 rounded-full bg-ink px-4 text-sm font-semibold text-white"
+              className="mt-2 inline-flex h-12 max-w-full items-center gap-2 rounded-btn bg-ink px-4 text-[15px] font-semibold text-white"
             >
               <span className="truncate">#{filter.tag}</span>
               <CloseIcon className="size-4 shrink-0" />
@@ -140,7 +140,7 @@ function PostPages({ query, onShowLatest }: { query: string; onShowLatest: () =>
       fetchPage={fetchPage}
       getKey={(post) => post.postId}
       renderItem={(post) => <PostItem key={post.postId} post={post} />}
-      listClassName="divide-y divide-line"
+      listClassName="flex flex-col gap-0.5 divide-y divide-line"
       skeleton={<PostsSkeleton />}
       errorMessage={() => "글을 불러오지 못했어요. 다시 시도해 주세요."}
       empty={
@@ -181,7 +181,7 @@ function GenreFilter({ value, onChange }: { value: string | null; onChange: (gen
             type="button"
             aria-pressed={active}
             onClick={() => onChange(slug)}
-            className={`h-12 shrink-0 rounded-full px-4 text-left text-[15px] whitespace-nowrap transition ${
+            className={`h-12 min-w-12 shrink-0 rounded-btn px-4 text-left text-[15px] whitespace-nowrap transition ${
               active ? "font-bold max-lg:bg-ink max-lg:text-white lg:glass" : "font-medium max-lg:glass hover:bg-white/50"
             }`}
           >

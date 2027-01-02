@@ -40,13 +40,13 @@ export function GenreView({ slug }: { slug: string }) {
   const { name, parent, children } = genre.data;
 
   return (
-    <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-2">
-        <Link href={parent ? `/genres/${parent.slug}` : "/explore"} prefetch={false} className="flex h-12 items-center self-start text-sm text-ink-sub hover:text-ink">
+    <div className="flex flex-col gap-8">
+      <div className="flex flex-col gap-3">
+        <Link href={parent ? `/genres/${parent.slug}` : "/explore"} prefetch={false} className="flex h-12 min-w-12 items-center self-start text-[15px] text-ink-sub hover:text-ink">
           ← {parent?.name ?? "탐색"}
         </Link>
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <h1 className="text-[28px] font-extrabold tracking-tight sm:text-4xl">{name}</h1>
+          <h1 className="text-[22px] font-extrabold tracking-tight sm:text-5xl sm:leading-tight">{name}</h1>
           <FavoriteButton genre={genre.data} />
         </div>
         {children.length > 0 && (
@@ -56,7 +56,7 @@ export function GenreView({ slug }: { slug: string }) {
                 <Link
                   href={`/genres/${child.slug}`}
                   prefetch={false}
-                  className="glass flex h-12 items-center rounded-full px-4 text-sm font-medium hover:bg-white/70"
+                  className="glass flex h-12 min-w-12 items-center justify-center rounded-btn px-4 text-[15px] font-medium hover:bg-white/70"
                 >
                   {child.name}
                 </Link>
@@ -66,7 +66,7 @@ export function GenreView({ slug }: { slug: string }) {
         )}
       </div>
 
-      <section aria-labelledby="genre-tracks" className="flex flex-col gap-2">
+      <section aria-labelledby="genre-tracks" className="flex flex-col gap-3">
         <h2 id="genre-tracks" className="text-lg font-bold tracking-tight sm:text-[22px]">
           평가된 곡
         </h2>
@@ -77,7 +77,7 @@ export function GenreView({ slug }: { slug: string }) {
               type="button"
               aria-pressed={sort === value}
               onClick={() => setSort(value)}
-              className={`h-12 rounded-full px-4 text-sm font-semibold transition ${
+              className={`h-12 min-w-12 rounded-btn px-4 text-[15px] font-semibold transition ${
                 sort === value ? "bg-ink text-white" : "glass text-ink hover:bg-white/70"
               }`}
             >
@@ -99,7 +99,7 @@ function GenreTracks({ slug, sort }: { slug: string; sort: GenreTrackSort }) {
       renderItem={({ track, rating }) => (
         <TrackRow key={track.appleId} track={track} rating={rating} note={`${rating.count.toLocaleString("ko-KR")}명 평가`} />
       )}
-      listClassName="divide-y divide-line"
+      listClassName="flex flex-col gap-0.5 divide-y divide-line"
       errorMessage={() => "곡을 불러오지 못했어요. 잠시 후 다시 시도해 주세요."}
       empty={
         <p className="py-4 text-[15px] text-ink-sub">
@@ -135,7 +135,7 @@ function FavoriteButton({ genre }: { genre: GenreDetail }) {
   return (
     <div className="flex flex-wrap items-center gap-2">
       {error && (
-        <p role="alert" className="text-sm font-semibold text-accent-strong">
+        <p role="alert" className="text-[15px] font-semibold text-accent-strong">
           {error}
         </p>
       )}

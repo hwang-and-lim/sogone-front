@@ -89,7 +89,7 @@ export function CommentSection({ post }: { post: PostDetail }) {
   const row = (item: CommentItem) => ({ item, isAuthor: item.user?.userId === post.user.userId, onDelete: () => setDeleting(item) });
 
   return (
-    <section id="comments" aria-labelledby="comments-title" className="flex scroll-mt-24 flex-col gap-4">
+    <section id="comments" aria-labelledby="comments-title" className="flex scroll-mt-24 flex-col gap-3">
       <div className="flex items-center justify-between gap-4">
         <h2 id="comments-title" className="text-lg font-bold">
           {word} {count.toLocaleString("ko-KR")}
@@ -102,7 +102,7 @@ export function CommentSection({ post }: { post: PostDetail }) {
             setFailed(false);
             setSort(event.target.value as CommentSort);
           }}
-          className="h-12 cursor-pointer bg-transparent text-sm text-ink-sub hover:text-ink"
+          className="h-12 cursor-pointer bg-transparent text-[15px] text-ink-sub hover:text-ink"
         >
           <option value="OLDEST">등록순</option>
           <option value="POPULAR">공감순</option>
@@ -123,14 +123,14 @@ export function CommentSection({ post }: { post: PostDetail }) {
       )}
       {list?.items.length === 0 && <p className="py-4 text-[15px] text-ink-sub">아직 {word}이 없어요.</p>}
       {list && list.items.length > 0 && (
-        <ul className="divide-y divide-line">
+        <ul className="flex flex-col gap-0.5 divide-y divide-line">
           {list.items.map((item) => (
             <li key={item.commentId} className="flex flex-col gap-2 py-4">
               <CommentRow {...row(item)} onReply={item.deleted ? undefined : () => setReplyTo(replyTo === item.commentId ? null : item.commentId)} replying={replyTo === item.commentId} />
               {((item.replies?.length ?? 0) > 0 || replyTo === item.commentId) && (
-                <div className="ml-4 flex flex-col gap-4 border-l border-line pl-4 sm:ml-10">
+                <div className="ml-4 flex flex-col gap-4 border-l border-line pl-4 sm:ml-6">
                   {(item.replies?.length ?? 0) > 0 && (
-                    <ul className="flex flex-col gap-2">
+                    <ul className="flex flex-col gap-0.5">
                       {item.replies?.map((reply) => (
                         <li key={reply.commentId}>
                           <CommentRow {...row(reply)} />
@@ -148,7 +148,7 @@ export function CommentSection({ post }: { post: PostDetail }) {
         </ul>
       )}
       {moreFailed && (
-        <p role="alert" className="text-center text-sm font-semibold text-accent-strong">
+        <p role="alert" className="text-center text-[15px] font-semibold text-accent-strong">
           불러오지 못했어요. 다시 눌러 주세요.
         </p>
       )}
@@ -186,10 +186,10 @@ type CommentRowProps = {
 
 function CommentRow({ item, isAuthor, onDelete, onReply, replying = false }: CommentRowProps) {
   const by = useHiddenBy()("COMMENT", item.commentId, item.user?.userId);
-  if (by === "BLOCK") return <p className="py-2 text-[15px] text-muted">차단한 사용자의 댓글이에요.</p>;
+  if (by === "BLOCK") return <p className="py-2 text-[15px] text-ink-sub">차단한 사용자의 댓글이에요.</p>;
   if (by === "REPORT") {
     return (
-      <p className="flex flex-wrap items-center gap-x-4 text-[15px] text-muted">
+      <p className="flex flex-wrap items-center gap-x-4 text-[15px] text-ink-sub">
         신고해서 숨긴 댓글이에요.
         <button type="button" onClick={() => showReported("COMMENT", item.commentId)} className="h-12 min-w-12 text-[13px] font-semibold hover:text-ink">
           다시 보기
@@ -197,7 +197,7 @@ function CommentRow({ item, isAuthor, onDelete, onReply, replying = false }: Com
       </p>
     );
   }
-  if (item.deleted) return <p className="py-2 text-[15px] text-muted">지워진 댓글이에요.</p>;
+  if (item.deleted) return <p className="py-2 text-[15px] text-ink-sub">지워진 댓글이에요.</p>;
   const nickname = item.user?.nickname ?? "알 수 없는 사용자";
   return (
     <div className="flex gap-2">
@@ -205,14 +205,14 @@ function CommentRow({ item, isAuthor, onDelete, onReply, replying = false }: Com
       <div className="min-w-0 flex-1">
         <div className="flex min-h-8 flex-wrap items-center gap-x-2">
           {item.user ? (
-            <Link href={`/users/${item.user.userId}`} prefetch={false} className="max-w-full truncate text-sm font-semibold hover:underline">
-              {nickname}
+            <Link href={`/users/${item.user.userId}`} prefetch={false} className="group -my-2 flex h-12 max-w-full min-w-12 items-center">
+              <span className="truncate text-[15px] font-semibold group-hover:underline">{nickname}</span>
             </Link>
           ) : (
-            <span className="text-sm font-semibold">{nickname}</span>
+            <span className="text-[15px] font-semibold">{nickname}</span>
           )}
           {isAuthor && <span className="text-[13px] font-semibold text-accent-strong">작성자</span>}
-          <time dateTime={item.createdAt} className="text-[13px] text-muted">
+          <time dateTime={item.createdAt} className="text-[13px] text-ink-sub">
             {timeAgo(item.createdAt)}
           </time>
           {item.user && !item.isMine && (
@@ -222,12 +222,12 @@ function CommentRow({ item, isAuthor, onDelete, onReply, replying = false }: Com
           )}
         </div>
         {item.body === null ? (
-          <p className="text-[15px] text-muted">가려진 댓글이에요.</p>
+          <p className="text-[15px] text-ink-sub">가려진 댓글이에요.</p>
         ) : (
           <p className="text-[15px] leading-relaxed break-words whitespace-pre-line">{item.body}</p>
         )}
         {item.tracks.length > 0 && (
-          <ul className="glass mt-2 rounded-[20px] px-4">
+          <ul className="glass mt-2 card-20 [--card-p:16px] px-4">
             {item.tracks.map((track) => (
               <MusicRow key={track.appleId} item={{ kind: "TRACK", track }} />
             ))}
@@ -241,12 +241,12 @@ function CommentRow({ item, isAuthor, onDelete, onReply, replying = false }: Com
             errorMessage={communityErrorMessage}
           />
           {onReply && (
-            <button type="button" onClick={onReply} aria-expanded={replying} className="h-12 min-w-12 text-[13px] text-muted hover:text-ink">
+            <button type="button" onClick={onReply} aria-expanded={replying} className="h-12 min-w-12 text-[13px] text-ink-sub hover:text-ink">
               {replying ? "답글 취소" : "답글"}
             </button>
           )}
           {item.isMine && (
-            <button type="button" onClick={onDelete} className="h-12 min-w-12 text-[13px] text-muted hover:text-ink">
+            <button type="button" onClick={onDelete} className="h-12 min-w-12 text-[13px] text-ink-sub hover:text-ink">
               지우기
             </button>
           )}
@@ -302,7 +302,7 @@ function CommentForm({ postId, parentId, label, placeholder, onCreated, autoFocu
         rows={2}
         placeholder={placeholder}
         autoFocus={autoFocus}
-        className="glass w-full resize-y rounded-[20px] p-4 text-[15px] leading-relaxed outline-none placeholder:text-muted focus:outline-2 focus:outline-accent/50"
+        className="glass w-full resize-y rounded-[20px] p-4 text-[15px] leading-relaxed outline-none placeholder:text-ink-sub focus:outline-2 focus:outline-accent/50"
       />
       {tracks.length > 0 && <PickedList picked={tracks} onChange={setTracks} />}
       {error && (

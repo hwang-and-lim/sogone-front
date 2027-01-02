@@ -31,7 +31,7 @@ export function TrackCardSection({ section }: { section: RecommendationSection }
                 vinyl
               />
               <p className="mt-2 truncate text-[15px] font-medium text-ink group-hover:underline">{item.track.title}</p>
-              <p className="truncate text-[13px] text-muted">{item.track.artistName}</p>
+              <p className="truncate text-[13px] text-ink-sub">{item.track.artistName}</p>
             </Link>
           </li>
         ))}

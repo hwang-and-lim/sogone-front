@@ -34,7 +34,7 @@ export function FavoriteTracksEditor({ initial, onCancel, onSaved }: FavoriteTra
   return (
     <div className="flex flex-col gap-4">
       <div className="flex items-center justify-between gap-4">
-        <p aria-live="polite" className="text-[13px] text-muted">
+        <p aria-live="polite" className="text-[13px] text-ink-sub">
           {tracks.length} / {MAX_FAVORITE_TRACKS}곡
         </p>
         <Button variant="glass" onClick={() => setPicking(true)} disabled={saving} className="font-semibold">

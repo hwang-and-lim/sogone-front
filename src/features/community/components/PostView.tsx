@@ -38,14 +38,14 @@ export function PostView({ postId }: { postId: string }) {
 function HiddenPost({ post, by }: { post: PostDetail; by: "REPORT" | "BLOCK" }) {
   return (
     <section className="flex min-h-80 flex-col items-center justify-center gap-6 text-center">
-      <p className="text-xl font-bold">{by === "REPORT" ? "신고해서 숨긴 글이에요" : "차단한 사용자의 글이에요"}</p>
+      <p className="text-[22px] font-bold">{by === "REPORT" ? "신고해서 숨긴 글이에요" : "차단한 사용자의 글이에요"}</p>
       <div className="flex flex-wrap justify-center gap-2">
         {by === "REPORT" && (
           <Button variant="glass" onClick={() => showReported("POST", post.postId)}>
             다시 보기
           </Button>
         )}
-        <Link href={`/community?type=${post.type}`} prefetch={false} className="inline-flex h-[52px] items-center rounded-full bg-accent px-6 text-[15px] font-bold text-white">
+        <Link href={`/community?type=${post.type}`} prefetch={false} className="inline-flex h-[52px] items-center rounded-btn bg-accent px-6 text-[15px] font-bold text-white">
           커뮤니티로
         </Link>
       </div>
@@ -62,8 +62,8 @@ function Post({ post }: { post: PostDetail }) {
   const albums = attachments.some((item) => item.kind === "ALBUM");
 
   return (
-    <div className="mx-auto flex w-full max-w-[760px] flex-col gap-6">
-      <Link href={`/community?type=${post.type}`} prefetch={false} className="flex h-12 items-center self-start text-sm text-ink-sub hover:text-ink">
+    <div className="mx-auto flex w-full max-w-[760px] flex-col gap-8">
+      <Link href={`/community?type=${post.type}`} prefetch={false} className="flex h-12 min-w-12 items-center self-start text-[15px] text-ink-sub hover:text-ink">
         ← 커뮤니티
       </Link>
 
@@ -71,14 +71,14 @@ function Post({ post }: { post: PostDetail }) {
         <p className="glass rounded-[20px] p-4 text-[15px]">신고가 쌓여 가려진 글이에요. 확인이 끝날 때까지 다른 사람에게 보이지 않아요.</p>
       )}
 
-      <article className="flex flex-col gap-6">
-        <header className="flex flex-col gap-4">
+      <article className="flex flex-col gap-8">
+        <header className="flex flex-col gap-3">
           <div className="flex items-start justify-between gap-4">
             <Link href={`/users/${user.userId}`} prefetch={false} className="group flex min-w-0 items-center gap-2">
               <UserAvatar user={user} className="size-12 text-[15px]" />
               <span className="min-w-0">
                 <span className="block truncate text-[15px] font-semibold group-hover:underline">{user.nickname}</span>
-                <span className="block text-[13px] text-muted">
+                <span className="block text-[13px] text-ink-sub">
                   {genre && `${genre.name} `}
                   {typeLabel(post.type)}, <time dateTime={post.createdAt}>{timeAgo(post.createdAt)}</time>
                 </span>
@@ -86,10 +86,10 @@ function Post({ post }: { post: PostDetail }) {
             </Link>
             {post.isMine ? (
               <div className="flex shrink-0 gap-2">
-                <Link href={`/community/posts/${postId}/edit`} prefetch={false} className="flex h-12 min-w-12 items-center justify-center text-sm text-ink-sub hover:text-ink">
+                <Link href={`/community/posts/${postId}/edit`} prefetch={false} className="flex h-12 min-w-12 items-center justify-center text-[15px] text-ink-sub hover:text-ink">
                   고치기
                 </Link>
-                <button type="button" onClick={() => setDeleting(true)} className="h-12 min-w-12 text-sm text-ink-sub hover:text-ink">
+                <button type="button" onClick={() => setDeleting(true)} className="h-12 min-w-12 text-[15px] text-ink-sub hover:text-ink">
                   지우기
                 </button>
               </div>
@@ -100,10 +100,10 @@ function Post({ post }: { post: PostDetail }) {
               </div>
             )}
           </div>
-          <h1 className="text-2xl leading-snug font-extrabold tracking-tight break-words sm:text-[32px]">{post.title}</h1>
+          <h1 className="text-[22px] leading-snug font-extrabold tracking-tight break-words">{post.title}</h1>
         </header>
 
-        <p className="text-base leading-relaxed break-words whitespace-pre-line">{post.body}</p>
+        <p className="text-[15px] leading-relaxed break-words whitespace-pre-line">{post.body}</p>
 
         {tags.length > 0 && (
           <ul aria-label="태그" className="flex flex-wrap gap-2">
@@ -112,7 +112,7 @@ function Post({ post }: { post: PostDetail }) {
                 <Link
                   href={`/community?${new URLSearchParams({ type: post.type, sort: "LATEST", tag: tag.name })}`}
                   prefetch={false}
-                  className="glass flex h-12 items-center rounded-full px-4 text-[13px] font-semibold hover:bg-white/70"
+                  className="glass flex h-12 items-center rounded-btn px-4 text-[13px] font-semibold hover:bg-white/70"
                 >
                   <span className="truncate">#{tag.name}</span>
                 </Link>
@@ -122,7 +122,7 @@ function Post({ post }: { post: PostDetail }) {
         )}
 
         {attachments.length > 0 && (
-          <section aria-labelledby="attachments-title" className="glass-card rounded-[20px] px-4 py-2">
+          <section aria-labelledby="attachments-title" className="glass-card card-20 [--card-p:16px] px-4 py-2">
             <div className="flex flex-wrap items-center justify-between gap-x-4">
               <h2 id="attachments-title" className="flex h-12 items-center text-[15px] font-bold">
                 {post.type === "RECOMMEND" ? "추천 " : "첨부한 "}
@@ -165,7 +165,7 @@ function AuthorFollow({ userId, nickname }: { userId: number; nickname: string }
 
 export function PostSkeleton() {
   return (
-    <SkeletonGroup label="글을 불러오는 중" className="mx-auto flex w-full max-w-[760px] flex-col gap-6 pt-[72px]">
+    <SkeletonGroup label="글을 불러오는 중" className="mx-auto flex w-full max-w-[760px] flex-col gap-8 pt-[72px]">
       <div className="flex items-center gap-2">
         <SkeletonBox className="size-12 rounded-full" />
         <SkeletonBox className="h-4 w-32 rounded" />

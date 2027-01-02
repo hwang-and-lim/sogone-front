@@ -28,7 +28,7 @@ export function PagedList<T, P extends Page<T> = Page<T>>({
   getKey,
   renderItem,
   renderList,
-  listClassName = "",
+  listClassName = "flex flex-col gap-0.5",
   empty,
   errorMessage,
   header,
@@ -67,7 +67,7 @@ export function PagedList<T, P extends Page<T> = Page<T>>({
         ? empty
         : (renderList?.(items) ?? <ul className={listClassName}>{items.map((item) => renderItem?.(item))}</ul>)}
       {moreError && (
-        <p role="alert" className="text-center text-sm font-semibold text-accent-strong">
+        <p role="alert" className="text-center text-[15px] font-semibold text-accent-strong">
           {moreError}
         </p>
       )}

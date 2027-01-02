@@ -81,16 +81,16 @@ function TrackContent({ initial }: { initial: TrackDetail }) {
   };
 
   return (
-    <div className="grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_340px] md:grid-rows-[auto_auto_1fr]">
-      <div className="flex flex-col gap-4 md:col-start-1 md:pt-6 md:pr-6">
+    <div className="grid items-start gap-8 md:grid-cols-[minmax(0,1fr)_340px] md:grid-rows-[auto_auto_1fr]">
+      <div className="flex flex-col gap-4 md:col-start-1 md:pt-4">
         <TrackHero track={initial} />
         {!initial.available && (
-          <p className="text-[13px] text-muted">Apple Music에서 내려간 곡이에요. 남긴 평가는 그대로 볼 수 있어요.</p>
+          <p className="text-[13px] text-ink-sub">Apple Music에서 내려간 곡이에요. 남긴 평가는 그대로 볼 수 있어요.</p>
         )}
         <PreviewCard appleId={appleId} previewUrl={initial.available ? initial.previewUrl : null} />
       </div>
 
-      <aside className="flex flex-col gap-6 md:col-start-2 md:row-span-3 md:row-start-1">
+      <aside className="flex flex-col gap-8 md:col-start-2 md:row-span-3 md:row-start-1">
         <RatingPanel
           rating={rating}
           myScore={myRating?.score ?? null}
@@ -110,7 +110,7 @@ function TrackContent({ initial }: { initial: TrackDetail }) {
         {posts.status !== "error" && <RelatedPosts posts={posts.data} />}
       </aside>
 
-      <div className="pt-6 md:col-start-1 md:pr-6">
+      <div className="min-w-0 md:col-start-1">
         <ReviewPreview
           target="tracks"
           appleId={appleId}
@@ -120,7 +120,7 @@ function TrackContent({ initial }: { initial: TrackDetail }) {
       </div>
 
       {similar.status !== "error" && similar.data?.length !== 0 && (
-        <div className="pt-6 md:col-start-1 md:pr-6">
+        <div className="min-w-0 md:col-start-1">
           <SimilarTracks items={similar.data} />
         </div>
       )}

@@ -38,7 +38,7 @@ export function splitArtists(displayName: string, artists: ArtistRef[]): Part[] 
   return parts;
 }
 
-/** 누르면 아티스트 상세로 가는 이름. 여러 명이면 이름마다 따로 연결해요 */
+/** 누르면 아티스트 상세로 가는 이름. 여러 명이면 이름마다 따로 연결해요. 누르는 영역은 위로 넓혀서 48px이에요 */
 export function ArtistLinks({ displayName, artists }: { displayName: string; artists: ArtistRef[] }) {
   return splitArtists(displayName, artists).map(({ text, appleId }, index) =>
     appleId ? (
@@ -46,7 +46,7 @@ export function ArtistLinks({ displayName, artists }: { displayName: string; art
         key={index}
         href={`/artists/${appleId}`}
         prefetch={false}
-        className="-my-1 inline-block py-1 underline-offset-4 hover:underline"
+        className="relative inline-block leading-8 underline-offset-4 before:absolute before:bottom-0 before:left-0 before:h-12 before:w-full before:min-w-12 hover:underline"
       >
         {text}
       </Link>

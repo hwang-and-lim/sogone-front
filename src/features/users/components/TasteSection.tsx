@@ -25,8 +25,8 @@ export function TasteSection({ nickname }: { nickname: string }) {
   }
 
   return (
-    <section aria-labelledby="taste" className="glass-card flex flex-col gap-6 rounded-[20px] p-6">
-      <h2 id="taste" className="text-[13px] text-muted">
+    <section aria-labelledby="taste" className="glass-card flex flex-col gap-8 card-20 card-p-4">
+      <h2 id="taste" className="text-[13px] text-ink-sub">
         {nickname}님의 취향
       </h2>
       {report.status === "error" ? (
@@ -43,12 +43,12 @@ export function TasteSection({ nickname }: { nickname: string }) {
 function Locked({ report: { ratingCount, nextLevel } }: { report: TasteReport }) {
   const required = nextLevel?.requiredCount ?? 30;
   return (
-    <div className="-mt-4 flex flex-col gap-4">
+    <div className="-mt-5 flex flex-col gap-3">
       <p className="text-[22px] leading-snug font-extrabold tracking-tight">
         {nextLevel?.remaining ?? Math.max(0, required - ratingCount)}곡만 더 평가하면 취향을 알려 드려요
       </p>
       <Bar ratio={ratingCount / required} strong />
-      <p className="text-[13px] text-muted">
+      <p className="text-[13px] text-ink-sub">
         {ratingCount} / {required}곡
       </p>
     </div>
@@ -60,21 +60,21 @@ function Summary({ report: { keyword, scoreDistribution, topGenres = [] } }: { r
   const topRatio = topGenres[0]?.ratio || 1;
   return (
     <>
-      <div className="-mt-4 flex flex-col gap-2">
-        <p className="text-[22px] leading-snug font-extrabold tracking-tight break-words sm:text-[30px]">{keyword ?? tendency}</p>
-        {keyword && tendency && <p className="text-base text-ink-sub">{tendency}</p>}
+      <div className="-mt-5 flex flex-col gap-3">
+        <p className="text-[22px] leading-snug font-extrabold tracking-tight break-words">{keyword ?? tendency}</p>
+        {keyword && tendency && <p className="text-[15px] text-ink-sub">{tendency}</p>}
       </div>
-      <div className="grid gap-6 md:grid-cols-2">
+      <div className="grid gap-8 md:grid-cols-2">
         {topGenres.length > 0 && (
-          <div className="flex min-w-0 flex-col gap-2">
-            <h3 className="text-base font-bold">많이 평가한 장르</h3>
-            <ul className="flex flex-col gap-2">
+          <div className="flex min-w-0 flex-col gap-3">
+            <h3 className="text-[15px] font-bold">많이 평가한 장르</h3>
+            <ul className="flex flex-col gap-0.5">
               {topGenres.map(({ genre, ratio }, index) => (
-                <li key={genre.id} className="grid grid-cols-[96px_1fr_40px] items-center gap-2">
+                <li key={genre.id} className="grid h-8 grid-cols-[96px_1fr_40px] items-center gap-2">
                   <span className="truncate text-[15px] font-medium">{genre.name}</span>
                   {/* 가장 많은 장르를 기준으로 길이를 맞춰요 */}
                   <Bar ratio={ratio / topRatio} strong={index === 0} />
-                  <span className="text-right text-[13px] text-muted">{Math.round(ratio * 100)}%</span>
+                  <span className="text-right text-[13px] text-ink-sub">{Math.round(ratio * 100)}%</span>
                 </li>
               ))}
             </ul>
@@ -89,7 +89,7 @@ function Summary({ report: { keyword, scoreDistribution, topGenres = [] } }: { r
 function Bar({ ratio, strong }: { ratio: number; strong: boolean }) {
   return (
     <span aria-hidden className="block h-2 overflow-hidden rounded-full bg-ink/10">
-      <span className={`block h-full rounded-full ${strong ? "bg-ink" : "bg-muted"}`} style={{ width: `${Math.min(1, ratio) * 100}%` }} />
+      <span className={`block h-full rounded-full ${strong ? "bg-ink" : "bg-ink-sub"}`} style={{ width: `${Math.min(1, ratio) * 100}%` }} />
     </span>
   );
 }
@@ -97,16 +97,16 @@ function Bar({ ratio, strong }: { ratio: number; strong: boolean }) {
 function Distribution({ histogram, average }: { histogram: number[]; average: number | null }) {
   const max = Math.max(1, ...histogram);
   return (
-    <div className="flex min-w-0 flex-col gap-2">
+    <div className="flex min-w-0 flex-col gap-3">
       <div className="flex items-baseline justify-between gap-4">
-        <h3 className="text-base font-bold">별점 분포</h3>
+        <h3 className="text-[15px] font-bold">별점 분포</h3>
         {average !== null && (
-          <p className="text-[13px] text-muted">
+          <p className="text-[13px] text-ink-sub">
             평균 <strong className="text-ink">{average.toFixed(1)}</strong>
           </p>
         )}
       </div>
-      <ul className="flex h-28 items-end gap-1">
+      <ul className="flex h-28 items-end gap-2">
         {histogram.map((count, index) => (
           <li key={index} className="flex h-full flex-1 items-end">
             <span className="sr-only">
@@ -116,7 +116,7 @@ function Distribution({ histogram, average }: { histogram: number[]; average: nu
           </li>
         ))}
       </ul>
-      <p aria-hidden className="flex justify-between text-[13px] text-muted">
+      <p aria-hidden className="flex justify-between text-[13px] text-ink-sub">
         <span>0.5</span>
         <span>5.0</span>
       </p>

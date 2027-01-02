@@ -21,20 +21,20 @@ export function ReviewRow({ target, review, showDate = false }: ReviewRowProps) 
   return (
     <li className="py-4 last:pb-0">
       <div className="flex items-center gap-2">
-        <UserAvatar user={review.user} className="size-8 text-[13px]" />
         <Link
           href={`/users/${review.user.userId}`}
           prefetch={false}
-          className="truncate text-[15px] font-semibold hover:underline"
+          className="group -my-2 flex h-12 min-w-0 items-center gap-2"
         >
-          {review.user.nickname}
+          <UserAvatar user={review.user} className="size-8 text-[13px]" />
+          <span className="truncate text-[15px] font-semibold group-hover:underline">{review.user.nickname}</span>
         </Link>
         {showDate && (
-          <time dateTime={review.updatedAt} className="shrink-0 text-[13px] text-muted">
+          <time dateTime={review.updatedAt} className="shrink-0 text-[13px] text-ink-sub">
             {new Date(review.updatedAt).toLocaleDateString("ko-KR")}
           </time>
         )}
-        <span className="ml-auto inline-flex shrink-0 items-center gap-2 text-sm font-semibold">
+        <span className="ml-auto inline-flex shrink-0 items-center gap-2 text-[15px] font-semibold">
           <StarIcon className="size-3 text-accent" />
           <span className="sr-only">별점</span>
           {scoreLabel(review.score)}
@@ -42,7 +42,7 @@ export function ReviewRow({ target, review, showDate = false }: ReviewRowProps) 
         <MoreMenu target={{ type, id: review.ratingId, user: review.user, preview: review.review }} />
       </div>
       {review.review && (
-        <p className="mt-2 text-base leading-relaxed break-words whitespace-pre-line">{review.review}</p>
+        <p className="mt-2 text-[15px] leading-relaxed break-words whitespace-pre-line">{review.review}</p>
       )}
       {review.tags.length > 0 && (
         <ul aria-label="태그" className="mt-2 flex flex-wrap gap-2">

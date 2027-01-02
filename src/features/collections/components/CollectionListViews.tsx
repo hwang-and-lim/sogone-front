@@ -21,8 +21,8 @@ const PREVIEW_COUNT = 5;
 export function CollectionsView() {
   const [sort, setSort] = useState<CollectionSort>("POPULAR");
   return (
-    <div className="flex flex-col gap-6">
-      <h1 className="text-[28px] font-extrabold tracking-tight sm:text-4xl">컬렉션</h1>
+    <div className="flex flex-col gap-8">
+      <h1 className="text-[22px] font-extrabold tracking-tight sm:text-5xl sm:leading-tight">컬렉션</h1>
       <Chips label="정렬" options={SORTS} value={sort} onChange={setSort} />
       <CollectionPages key={sort} fetchPage={useCallback((page: number) => getCollections(sort, page), [sort])} empty="아직 공개된 컬렉션이 없어요." />
     </div>
@@ -32,12 +32,12 @@ export function CollectionsView() {
 /** 다른 사용자의 공개 컬렉션 */
 export function UserCollectionsView({ userId }: { userId: string }) {
   return (
-    <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-2">
-        <Link href={`/users/${userId}`} prefetch={false} className="flex h-12 items-center self-start text-sm text-ink-sub hover:text-ink">
+    <div className="flex flex-col gap-8">
+      <div className="flex flex-col gap-3">
+        <Link href={`/users/${userId}`} prefetch={false} className="flex h-12 min-w-12 items-center self-start text-[15px] text-ink-sub hover:text-ink">
           ← 프로필
         </Link>
-        <h1 className="text-[28px] font-extrabold tracking-tight sm:text-4xl">컬렉션</h1>
+        <h1 className="text-[22px] font-extrabold tracking-tight sm:text-5xl sm:leading-tight">컬렉션</h1>
       </div>
       <CollectionPages fetchPage={useCallback((page: number) => getUserCollections(Number(userId), page), [userId])} empty="공개한 컬렉션이 없어요." />
     </div>

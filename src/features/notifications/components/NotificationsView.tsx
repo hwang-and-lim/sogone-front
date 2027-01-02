@@ -57,10 +57,10 @@ export function NotificationsView() {
   };
 
   return (
-    <div className="mx-auto flex w-full max-w-[720px] flex-col gap-6">
-      <div className="flex flex-col gap-2">
+    <div className="mx-auto flex w-full max-w-[720px] flex-col gap-8">
+      <div className="flex flex-col gap-3">
         <div className="flex min-h-[52px] items-center justify-between gap-4">
-          <h1 className="text-2xl font-extrabold sm:text-4xl">알림</h1>
+          <h1 className="text-[22px] font-extrabold sm:text-5xl sm:leading-tight">알림</h1>
           {(me.data?.unreadNotificationCount ?? 0) > 0 && (
             <Button variant="glass" onClick={readAll} loading={saving} className="font-semibold">
               모두 읽음
@@ -68,7 +68,7 @@ export function NotificationsView() {
           )}
         </div>
         {failed && (
-          <p role="alert" className="text-sm font-semibold text-accent-strong">
+          <p role="alert" className="text-[15px] font-semibold text-accent-strong">
             읽음으로 바꾸지 못했어요. 다시 눌러 주세요.
           </p>
         )}
@@ -77,11 +77,11 @@ export function NotificationsView() {
         fetchPage={getNotifications}
         getKey={(item) => item.notificationId}
         renderList={(items) => (
-          <div className="flex flex-col gap-6">
+          <div className="flex flex-col gap-8">
             {groupByDate(items).map(({ title, items: group }) => (
-              <section key={title} className="flex flex-col gap-2">
-                <h2 className="text-sm font-semibold text-muted">{title}</h2>
-                <ul>
+              <section key={title} className="flex flex-col gap-3">
+                <h2 className="text-[13px] font-semibold text-ink-sub">{title}</h2>
+                <ul className="flex flex-col gap-0.5">
                   {group.map((item) => (
                     <NotificationRow key={item.notificationId} item={item} read={isRead(item)} onOpen={() => open(item)} />
                   ))}
@@ -105,7 +105,7 @@ function NotificationRow({ item, read, onOpen }: RowProps) {
   const content = (
     <>
       {item.actor ? (
-        <UserAvatar user={item.actor} className="size-11 text-base" />
+        <UserAvatar user={item.actor} className="size-11 text-[15px]" />
       ) : (
         <span aria-hidden className="glass grid size-11 shrink-0 place-items-center rounded-full">
           <BellIcon className="size-5" />
@@ -115,7 +115,7 @@ function NotificationRow({ item, read, onOpen }: RowProps) {
         <span className="block text-[15px] break-words group-hover:underline">
           <Message item={item} />
         </span>
-        <time dateTime={item.createdAt} className="block text-[13px] text-muted">
+        <time dateTime={item.createdAt} className="block text-[13px] text-ink-sub">
           {timeAgo(item.createdAt)}
         </time>
       </span>

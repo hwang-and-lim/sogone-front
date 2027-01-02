@@ -40,11 +40,11 @@ export function Modal({ open, title, onClose, wide = false, children }: ModalPro
       // 안에 띄운 다른 모달이 닫힐 때의 신호도 여기로 와서, 이 모달이 닫힐 때만 알려요
       onClose={(event) => event.target === event.currentTarget && onClose()}
       onClick={(event) => event.target === ref.current && onClose()}
-      className={`glass-bar m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] overflow-y-auto overscroll-contain rounded-[28px] p-0 text-left text-ink backdrop:bg-[rgb(10_12_13/0.3)] backdrop:backdrop-blur-[1.5px] ${
+      className={`glass-bar m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] overflow-y-auto overscroll-contain card-28 p-0 [--card-p:24px] text-left text-ink backdrop:bg-[rgb(10_12_13/0.3)] backdrop:backdrop-blur-[1.5px] ${
         wide ? "max-w-[640px]" : "max-w-[480px]"
       }`}
     >
-      <div className="flex flex-col gap-2 p-6">
+      <div className="flex flex-col gap-3 p-6">
         <div className="flex items-center justify-between">
           <h2 id={titleId} className="text-lg font-bold">
             {title}
@@ -53,12 +53,12 @@ export function Modal({ open, title, onClose, wide = false, children }: ModalPro
             type="button"
             onClick={onClose}
             aria-label="닫기"
-            className="-mr-2 grid size-12 place-items-center rounded-full text-muted hover:bg-ink/5 hover:text-ink"
+            className="-mr-2 grid size-12 place-items-center rounded-full text-ink-sub hover:bg-ink/5 hover:text-ink"
           >
             <CloseIcon className="size-5" />
           </button>
         </div>
-        <div className="flex flex-col gap-6">{children}</div>
+        <div className="flex flex-col gap-8">{children}</div>
       </div>
     </dialog>
   );

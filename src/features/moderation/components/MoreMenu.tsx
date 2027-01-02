@@ -68,7 +68,7 @@ export function MoreMenu({ target, isBlocked = false, onBlocked }: MoreMenuProps
         onClick={() => setStep("menu")}
         aria-label={`${user.nickname}님의 ${TARGET_LABELS[target.type]} 더보기`}
         aria-haspopup="dialog"
-        className="-my-2 -mr-2 grid size-12 shrink-0 place-items-center rounded-full text-muted hover:bg-ink/5 hover:text-ink"
+        className="-my-2 -mr-2 grid size-12 shrink-0 place-items-center rounded-full text-ink-sub hover:bg-ink/5 hover:text-ink"
       >
         <MoreIcon className="size-5" />
       </button>
@@ -97,14 +97,14 @@ export function MoreMenu({ target, isBlocked = false, onBlocked }: MoreMenuProps
         )}
         {step === "reported" && (
           <>
-            <p className="text-sm text-muted">
+            <p className="text-[13px] text-ink-sub">
               검토 결과는 알림으로 알려 드릴게요.
               {target.type !== "USER" && " 신고한 내용은 내 화면에서 숨길게요."}
             </p>
             {!isBlocked && (
               <div className="flex flex-col gap-2">
                 <MenuButton label={`${user.nickname}님 차단하기`} onClick={() => setStep("block")} />
-                <p className="text-[13px] text-muted">{BLOCK_HINT}</p>
+                <p className="text-[13px] text-ink-sub">{BLOCK_HINT}</p>
               </div>
             )}
             <Button onClick={close}>확인</Button>
@@ -113,7 +113,7 @@ export function MoreMenu({ target, isBlocked = false, onBlocked }: MoreMenuProps
         {step === "block" && <BlockConfirm target={target} onCancel={close} onDone={handleBlocked} />}
         {step === "blocked" && (
           <>
-            <p className="text-sm text-muted">{user.nickname}님의 글·댓글·리뷰를 숨길게요. 설정의 차단 목록에서 언제든 해제할 수 있어요.</p>
+            <p className="text-[13px] text-ink-sub">{user.nickname}님의 글·댓글·리뷰를 숨길게요. 설정의 차단 목록에서 언제든 해제할 수 있어요.</p>
             <Button onClick={close}>확인</Button>
           </>
         )}
@@ -124,7 +124,7 @@ export function MoreMenu({ target, isBlocked = false, onBlocked }: MoreMenuProps
 
 function MenuButton({ label, onClick }: { label: string; onClick: () => void }) {
   return (
-    <button type="button" onClick={onClick} className="glass min-h-12 w-full rounded-2xl px-4 py-2 text-left text-[15px] font-semibold break-words hover:bg-white/70">
+    <button type="button" onClick={onClick} className="glass min-h-12 w-full rounded-btn px-4 py-2 text-left text-[15px] font-semibold break-words hover:bg-white/70">
       {label}
     </button>
   );
@@ -156,7 +156,7 @@ function ReportForm({ target, onCancel, onDone }: StepProps) {
 
   return (
     <>
-      <p className="glass line-clamp-3 rounded-2xl p-4 text-sm font-semibold break-words">
+      <p className="glass line-clamp-3 rounded-2xl p-4 text-[15px] font-semibold break-words">
         {target.user.nickname}님의 {TARGET_LABELS[target.type]}
         {target.preview && `: ${target.preview}`}
       </p>
@@ -165,7 +165,7 @@ function ReportForm({ target, onCancel, onDone }: StepProps) {
         {REASONS.map(({ value, label }) => (
           <label
             key={value}
-            className="glass flex h-12 cursor-pointer items-center justify-between rounded-2xl px-4 text-[15px] font-semibold has-checked:outline-2 has-checked:outline-accent has-focus-visible:outline-2 has-focus-visible:outline-accent/50"
+            className="glass flex h-12 cursor-pointer items-center justify-between rounded-btn px-4 text-[15px] font-semibold has-checked:outline-2 has-checked:outline-accent has-focus-visible:outline-2 has-focus-visible:outline-accent/50"
           >
             {label}
             <input type="radio" name={id} value={value} checked={reason === value} onChange={() => setReason(value)} className="sr-only" />
@@ -185,7 +185,7 @@ function ReportForm({ target, onCancel, onDone }: StepProps) {
           rows={3}
           className="glass w-full resize-y rounded-2xl p-4 text-[15px] leading-relaxed outline-none focus:outline-2 focus:outline-accent/50"
         />
-        <div className="flex justify-between gap-2 text-xs text-muted">
+        <div className="flex justify-between gap-2 text-[13px] text-ink-sub">
           <p>신고한 사람은 상대에게 알리지 않아요.</p>
           <p className="shrink-0">
             {detail.length} / {MAX_DETAIL}
@@ -217,7 +217,7 @@ function BlockConfirm({ target, onCancel, onDone }: StepProps) {
     <>
       <div className="flex flex-col gap-2">
         <p className="text-[15px] font-semibold break-words">{target.user.nickname}님을 차단할까요?</p>
-        <p className="text-sm text-muted">{BLOCK_HINT}</p>
+        <p className="text-[13px] text-ink-sub">{BLOCK_HINT}</p>
       </div>
       <Actions error={error} saving={saving} label="차단하기" onCancel={onCancel} onConfirm={block} />
     </>
@@ -230,7 +230,7 @@ function Actions({ error, saving, disabled, label, onCancel, onConfirm }: Action
   return (
     <>
       {error && (
-        <p role="alert" className="text-sm font-semibold text-accent-strong">
+        <p role="alert" className="text-[15px] font-semibold text-accent-strong">
           {error}
         </p>
       )}

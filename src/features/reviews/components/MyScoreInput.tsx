@@ -24,9 +24,9 @@ export function MyScoreInput({ target, myScore, busy, error, onRate, onDelete }:
   return (
     <div>
       <div className="flex h-12 items-center gap-2">
-        <p className="text-base font-bold">{myScore ? "내 별점" : isAlbum ? "이 앨범 어땠나요?" : "이 곡 어땠나요?"}</p>
+        <p className="text-[15px] font-bold">{myScore ? "내 별점" : isAlbum ? "이 앨범 어땠나요?" : "이 곡 어땠나요?"}</p>
         {myScore && (
-          <p className="text-sm font-semibold text-accent-strong" aria-live="polite">
+          <p className="text-[15px] font-semibold text-ink" aria-live="polite">
             {scoreLabel(myScore)}점
           </p>
         )}
@@ -35,7 +35,7 @@ export function MyScoreInput({ target, myScore, busy, error, onRate, onDelete }:
             type="button"
             onClick={() => setConfirming(true)}
             disabled={busy}
-            className="ml-auto flex h-12 min-w-12 items-center justify-end text-[13px] text-muted underline-offset-2 hover:text-ink hover:underline"
+            className="ml-auto flex h-12 min-w-12 items-center justify-end text-[13px] text-ink-sub underline-offset-2 hover:text-ink hover:underline"
           >
             지우기
           </button>

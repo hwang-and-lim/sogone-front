@@ -31,17 +31,17 @@ export function TextField({ label, hint, counter, error, trailing, className = "
           id={id}
           aria-invalid={error ? true : undefined}
           aria-describedby={message ? messageId : undefined}
-          className="min-w-0 flex-1 bg-transparent text-[15px] text-ink outline-none placeholder:text-muted"
+          className="h-full min-w-0 flex-1 bg-transparent text-[15px] text-ink outline-none placeholder:text-ink-sub"
           {...inputProps}
         />
         {trailing}
       </div>
       {(message || counter) && (
-        <div className="flex justify-between gap-2 text-xs">
-          <p id={messageId} className={error ? "text-accent-strong" : "text-muted"} role={error ? "alert" : undefined}>
+        <div className="flex justify-between gap-2 text-[13px]">
+          <p id={messageId} className={error ? "text-accent-strong" : "text-ink-sub"} role={error ? "alert" : undefined}>
             {message}
           </p>
-          {counter && <p className="shrink-0 text-muted">{counter}</p>}
+          {counter && <p className="shrink-0 text-ink-sub">{counter}</p>}
         </div>
       )}
     </div>

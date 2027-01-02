@@ -44,7 +44,7 @@ export function CollectionDetailView({ id }: { id: string }) {
   if (by) {
     return (
       <section className="flex min-h-80 flex-col items-center justify-center gap-6 text-center">
-        <p className="text-xl font-bold">{by === "REPORT" ? "신고해서 숨긴 컬렉션이에요" : "차단한 사용자의 컬렉션이에요"}</p>
+        <p className="text-[22px] font-bold">{by === "REPORT" ? "신고해서 숨긴 컬렉션이에요" : "차단한 사용자의 컬렉션이에요"}</p>
         {by === "REPORT" && (
           <Button variant="glass" onClick={() => showReported("COLLECTION", Number(id))}>
             다시 보기
@@ -66,20 +66,20 @@ function Collection({ collection, onChanged }: { collection: CollectionDetail; o
   const close = () => setModal(null);
 
   return (
-    <div className="mx-auto flex w-full max-w-[760px] flex-col gap-6">
+    <div className="mx-auto flex w-full max-w-[760px] flex-col gap-8">
       <header className="flex flex-col gap-4">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
           <CollectionCover seed={collectionId} urls={items.slice(0, 4).map(({ track }) => track.artworkUrl)} sizes="180px" className="w-[140px] shrink-0 sm:w-[180px]" />
           <div className="flex min-w-0 flex-1 flex-col gap-2">
-            <h1 className="text-2xl leading-snug font-extrabold tracking-tight break-words sm:text-[32px]">{title}</h1>
+            <h1 className="text-[22px] leading-snug font-extrabold tracking-tight break-words">{title}</h1>
             {description && <p className="text-[15px] break-words whitespace-pre-line text-ink-sub">{description}</p>}
-            <p className="text-[13px] text-muted">
+            <p className="text-[13px] text-ink-sub">
               {items.length}곡{isMine && `, ${visibilityLabel(isPublic)}`}
             </p>
             <div className="flex items-center justify-between gap-4">
               <Link href={`/users/${user.userId}`} prefetch={false} className="group flex min-h-12 min-w-0 items-center gap-2">
                 <UserAvatar user={user} className="size-8 text-[13px]" />
-                <span className="truncate text-sm font-semibold group-hover:underline">{user.nickname}</span>
+                <span className="truncate text-[15px] font-semibold group-hover:underline">{user.nickname}</span>
               </Link>
               <MoreMenu target={{ type: "COLLECTION", id: collectionId, user, preview: title }} />
             </div>
@@ -123,7 +123,7 @@ function Collection({ collection, onChanged }: { collection: CollectionDetail; o
           {items.length === 0 ? (
             <p className="py-4 text-[15px] text-ink-sub">{isMine ? "아직 담은 곡이 없어요. 곡 추가를 눌러 담아 보세요." : "아직 담긴 곡이 없어요."}</p>
           ) : (
-            <ol className="divide-y divide-line">
+            <ol className="flex flex-col gap-0.5 divide-y divide-line">
               {items.map((item) => (
                 <ItemRow key={item.track.appleId} item={item} />
               ))}
@@ -170,7 +170,7 @@ function Collection({ collection, onChanged }: { collection: CollectionDetail; o
 
 function TextButton({ onClick, children }: { onClick: () => void; children: string }) {
   return (
-    <button type="button" onClick={onClick} className="h-12 min-w-12 px-2 text-sm text-ink-sub hover:text-ink">
+    <button type="button" onClick={onClick} className="h-12 min-w-12 px-2 text-[15px] text-ink-sub hover:text-ink">
       {children}
     </button>
   );
@@ -183,7 +183,7 @@ function ItemRow({ item: { track, rating, myScore } }: { item: CollectionItem })
         <Artwork seed={track.appleId} artworkUrl={track.artworkUrl} alt="" sizes="56px" className="w-12 shrink-0 sm:w-14" />
         <span className="min-w-0 flex-1">
           <span className="block truncate text-[15px] font-medium group-hover:underline">{track.title}</span>
-          <span className="block truncate text-[13px] text-muted">
+          <span className="block truncate text-[13px] text-ink-sub">
             {track.artistName}
             {rating?.average != null && `, 평균 ${rating.average.toFixed(1)}`}
           </span>
@@ -198,7 +198,7 @@ function ItemRow({ item: { track, rating, myScore } }: { item: CollectionItem })
 
 export function CollectionSkeleton() {
   return (
-    <div className="mx-auto flex w-full max-w-[760px] flex-col gap-6">
+    <div className="mx-auto flex w-full max-w-[760px] flex-col gap-8">
       <SkeletonGroup label="컬렉션을 불러오는 중" className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
         <SkeletonBox className="aspect-square w-[140px] shrink-0 rounded-md sm:w-[180px]" />
         <div className="flex flex-1 flex-col gap-2">

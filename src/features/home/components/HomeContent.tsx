@@ -25,7 +25,7 @@ function HomeView({ data }: { data: HomeResponse }) {
   const today = data.today.items[0];
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-8">
       <Greeting nickname={data.greeting.nickname} ratingCount={data.greeting.ratingCount} />
 
       {today && (
@@ -90,9 +90,9 @@ function useWishlist(data: HomeResponse) {
 
 function PreparingNotice() {
   return (
-    <section className="glass-card rounded-[20px] p-6 text-center">
+    <section className="glass-card card-20 card-p-4 text-center">
       <p className="text-lg font-bold text-ink">취향 분석 중...</p>
-      <p className="mt-2 text-sm text-ink-sub">평가한 곡을 바탕으로 추천을 준비하고 있어요. 잠시 후 다시 확인해 주세요.</p>
+      <p className="mt-3 text-[15px] text-ink-sub">평가한 곡을 바탕으로 추천을 준비하고 있어요. 잠시 후 다시 확인해 주세요.</p>
     </section>
   );
 }
@@ -101,11 +101,11 @@ function HomeError({ error }: { error: unknown }) {
   if (error instanceof ApiError && error.code === "NOT_ONBOARDED") {
     return (
       <section className="flex min-h-80 flex-col items-center justify-center text-center">
-        <p className="text-xl font-bold text-ink">좋아하는 음악을 먼저 알려주세요</p>
-        <p className="mt-2 text-ink-sub">몇 곡만 고르면 취향에 맞는 곡을 추천해 드려요.</p>
+        <p className="text-[22px] font-bold text-ink">좋아하는 음악을 먼저 알려주세요</p>
+        <p className="mt-3 text-[15px] text-ink-sub">몇 곡만 고르면 취향에 맞는 곡을 추천해 드려요.</p>
         <Link
           href="/onboarding"
-          className="mt-6 inline-flex h-12 items-center rounded-full bg-accent px-6 font-bold text-white"
+          className="mt-6 inline-flex h-12 items-center rounded-btn bg-accent px-6 text-[15px] font-bold text-white"
         >
           취향 고르러 가기
         </Link>
@@ -115,12 +115,12 @@ function HomeError({ error }: { error: unknown }) {
 
   return (
     <section className="flex min-h-80 flex-col items-center justify-center text-center">
-      <p className="text-xl font-bold text-ink">홈을 불러오지 못했어요</p>
-      <p className="mt-2 text-ink-sub">잠시 후 다시 시도해 주세요.</p>
+      <p className="text-[22px] font-bold text-ink">홈을 불러오지 못했어요</p>
+      <p className="mt-3 text-[15px] text-ink-sub">잠시 후 다시 시도해 주세요.</p>
       <button
         type="button"
         onClick={() => window.location.reload()}
-        className="mt-6 inline-flex h-12 items-center rounded-full bg-accent px-6 font-bold text-white"
+        className="mt-6 inline-flex h-12 items-center rounded-btn bg-accent px-6 text-[15px] font-bold text-white"
       >
         다시 시도
       </button>

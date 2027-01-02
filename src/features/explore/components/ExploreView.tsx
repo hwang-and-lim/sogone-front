@@ -18,9 +18,9 @@ import { LoadError } from "./PagedList";
 /** 탐색 (디자인: w-07-explore, m-07-explore) */
 export function ExploreView() {
   return (
-    <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-2">
-        <h1 className="text-2xl font-extrabold tracking-tight sm:text-4xl">무엇을 찾고 있나요?</h1>
+    <div className="flex flex-col gap-8">
+      <div className="flex flex-col gap-3">
+        <h1 className="text-[22px] font-extrabold tracking-tight sm:text-5xl sm:leading-tight">무엇을 찾고 있나요?</h1>
         <Form role="search" action="/search" prefetch={false} className="max-w-[760px]">
           <SearchField label="곡, 앨범, 아티스트, 사용자 검색" name="q" large />
         </Form>
@@ -40,7 +40,7 @@ function RecentSearches() {
 
   return (
     <section aria-labelledby="recent-searches" className="flex items-center gap-2">
-      <h2 id="recent-searches" className="shrink-0 text-[13px] text-muted">
+      <h2 id="recent-searches" className="shrink-0 text-[13px] text-ink-sub">
         최근 검색
       </h2>
       <ul className="flex min-w-0 flex-1 gap-2 overflow-x-auto">
@@ -49,14 +49,14 @@ function RecentSearches() {
             <Link
               href={`/search?${new URLSearchParams({ q })}`}
               prefetch={false}
-              className="glass flex h-12 max-w-[200px] items-center rounded-full px-4 text-sm font-medium hover:bg-white/70"
+              className="glass flex h-12 max-w-[200px] items-center rounded-btn px-4 text-[15px] font-medium hover:bg-white/70"
             >
               <span className="truncate">{q}</span>
             </Link>
           </li>
         ))}
       </ul>
-      <button type="button" onClick={clearRecentSearches} className="h-12 min-w-12 shrink-0 text-[13px] text-muted hover:text-ink">
+      <button type="button" onClick={clearRecentSearches} className="h-12 min-w-12 shrink-0 text-[13px] text-ink-sub hover:text-ink">
         지우기
       </button>
     </section>
@@ -70,7 +70,7 @@ function GenreSection() {
     <section aria-labelledby="explore-genres">
       <SectionHeader id="explore-genres" title="장르별로 보기" />
       {genres.status === "loading" && (
-        <div role="status" aria-label="장르를 불러오는 중" className="grid animate-pulse grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-4">
+        <div role="status" aria-label="장르를 불러오는 중" className="grid animate-pulse grid-cols-2 gap-4 sm:grid-cols-4">
           {Array.from({ length: 8 }, (_, index) => (
             <div key={index} className="h-[88px] rounded-[20px] bg-ink/10 sm:h-[120px]" />
           ))}
@@ -78,13 +78,13 @@ function GenreSection() {
       )}
       {genres.status === "error" && <LoadError message="장르를 불러오지 못했어요." onRetry={genres.reload} />}
       {genres.status === "success" && (
-        <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-4">
+        <ul className="grid grid-cols-2 gap-4 sm:grid-cols-4">
           {genres.data.map((genre) => (
             <li key={genre.id}>
               <Link
                 href={`/genres/${genre.slug}`}
                 prefetch={false}
-                className="glass relative block h-[88px] overflow-hidden rounded-[20px] p-4 text-base font-bold transition hover:bg-white/60 sm:h-[120px] sm:text-lg"
+                className="glass relative block h-[88px] overflow-hidden rounded-[20px] p-4 text-[15px] font-bold transition hover:bg-white/60 sm:h-[120px] sm:text-lg"
               >
                 {genre.name}
                 <GenreCover genre={genre} className="-right-2 -bottom-2 size-14 sm:size-[76px]" />
@@ -115,18 +115,18 @@ function WeeklyChartSection() {
   return (
     <section aria-labelledby="explore-weekly">
       <div className="flex items-start justify-between gap-4">
-        <div className="mb-2">
+        <div className="mb-3">
           <h2 id="explore-weekly" className="text-lg font-bold tracking-tight sm:text-[22px]">
             이번 주 많이 평가된 곡
           </h2>
-          {chart.data && <p className="text-[13px] text-muted">{weekRange(chart.data.weekStart)} 평가 수 기준</p>}
+          {chart.data && <p className="text-[13px] text-ink-sub">{weekRange(chart.data.weekStart)} 평가 수 기준</p>}
         </div>
         {items.length > CHART_PREVIEW && (
           <button
             type="button"
             aria-expanded={expanded}
             onClick={() => setExpanded((prev) => !prev)}
-            className="-my-2 h-12 min-w-12 shrink-0 text-right text-[13px] text-muted hover:text-ink"
+            className="-my-2 h-12 min-w-12 shrink-0 text-right text-[13px] text-ink-sub hover:text-ink"
           >
             {expanded ? "접기" : "더보기"}
           </button>
@@ -137,7 +137,7 @@ function WeeklyChartSection() {
       {chart.status === "success" && items.length === 0 && (
         <p className="py-4 text-[15px] text-ink-sub">이번 주에 평가된 곡이 아직 없어요.</p>
       )}
-      <ol className="divide-y divide-line">
+      <ol className="flex flex-col gap-0.5 divide-y divide-line">
         {items.slice(0, expanded ? undefined : CHART_PREVIEW).map((item) => (
           <TrackRow
             key={item.track.appleId}
@@ -159,11 +159,11 @@ function NewReleaseSection() {
 
   return (
     <section aria-labelledby="explore-releases">
-      <div className="mb-2">
+      <div className="mb-3">
         <h2 id="explore-releases" className="text-lg font-bold tracking-tight sm:text-[22px]">
           평점 높은 신보
         </h2>
-        <p className="text-[13px] text-muted">최근 90일 발매, 평가 5개 이상</p>
+        <p className="text-[13px] text-ink-sub">최근 90일 발매, 평가 5개 이상</p>
       </div>
       {releases.status === "loading" && (
         <CoverSkeletons
@@ -174,7 +174,7 @@ function NewReleaseSection() {
         />
       )}
       {/* relative: 별점의 sr-only 글자가 가로 스크롤 밖으로 나가 화면이 넓어지지 않게 */}
-      <ul className="relative -mx-4 flex snap-x scroll-px-4 gap-4 overflow-x-auto px-4 pb-2 sm:-mx-6 sm:scroll-px-6 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-6 lg:gap-y-6 lg:overflow-visible lg:px-0">
+      <ul className="relative -mx-4 flex snap-x scroll-px-4 gap-4 overflow-x-auto px-4 pb-2 sm:-mx-6 sm:scroll-px-6 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-6 lg:overflow-visible lg:px-0">
         {releases.data?.items.map(({ album, rating }) => (
           <li key={album.appleId} className="w-[150px] shrink-0 snap-start lg:w-auto">
             <CoverCard

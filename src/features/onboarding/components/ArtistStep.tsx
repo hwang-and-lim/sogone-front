@@ -11,7 +11,7 @@ import { getOnboardingArtists, searchArtists } from "../api";
 import type { Artist, Genre } from "../types";
 import { CheckBadge, StepFooter, StepHeader } from "./parts";
 
-const ARTIST_GRID = "grid grid-cols-3 gap-x-4 gap-y-6 sm:grid-cols-5 md:grid-cols-7";
+const ARTIST_GRID = "grid grid-cols-3 gap-4 sm:grid-cols-5 md:grid-cols-7";
 
 type ArtistStepProps = {
   genres: Genre[];
@@ -48,11 +48,11 @@ export function ArtistStep({ genres, selected, onToggle, onNext, onBack }: Artis
         description={`${genres.map((g) => g.name).join(", ")} 아티스트 중에서 1명 이상 골라 주세요.`}
       />
 
-      <div className="mt-6">
+      <div className="mt-8">
         <SearchField label="아티스트 검색" value={query} onChange={(e) => setQuery(e.target.value)} />
       </div>
 
-      <div className="mt-6 min-h-[264px]">
+      <div className="mt-8 min-h-[264px]">
         {list.status === "loading" && (
           <SkeletonGroup label="아티스트를 불러오는 중" className={ARTIST_GRID}>
             {Array.from({ length: 14 }, (_, index) => (
@@ -64,10 +64,10 @@ export function ArtistStep({ genres, selected, onToggle, onNext, onBack }: Artis
           </SkeletonGroup>
         )}
         {list.status === "error" && (
-          <p className="py-6 text-center text-sm text-accent-strong">아티스트를 불러오지 못했어요.</p>
+          <p className="py-6 text-center text-[15px] text-accent-strong">아티스트를 불러오지 못했어요.</p>
         )}
         {list.status === "success" && artists.length === 0 && (
-          <p className="py-6 text-center text-sm text-muted">
+          <p className="py-6 text-center text-[13px] text-ink-sub">
             {searching ? "검색 결과가 없어요." : "보여드릴 아티스트가 없어요. 검색해서 골라 주세요."}
           </p>
         )}
@@ -93,7 +93,7 @@ export function ArtistStep({ genres, selected, onToggle, onNext, onBack }: Artis
                         <CheckBadge className="absolute bottom-0 right-0 size-7 ring-2 ring-[#f1f2eb]" />
                       )}
                     </span>
-                    <span className="max-w-full truncate text-sm font-medium">{artist.name}</span>
+                    <span className="max-w-full truncate text-[15px] font-medium">{artist.name}</span>
                   </button>
                 </li>
               );
@@ -103,7 +103,7 @@ export function ArtistStep({ genres, selected, onToggle, onNext, onBack }: Artis
       </div>
 
       <StepFooter>
-        <p className="text-[13px] text-muted" aria-live="polite">
+        <p className="text-[13px] text-ink-sub" aria-live="polite">
           {selected.length}명 골랐어요
         </p>
         <Button onClick={onNext} disabled={selected.length === 0}>

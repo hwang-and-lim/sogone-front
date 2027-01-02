@@ -53,7 +53,7 @@ export function OnboardingFlow() {
 
   if (genres.status === "loading") return <GenreStep genres={null} selected={[]} onToggle={() => {}} onNext={() => {}} />;
   if (genres.status === "error")
-    return <p className="py-6 text-center text-sm text-accent-strong">장르를 불러오지 못했어요. 새로고침해 주세요.</p>;
+    return <p className="py-6 text-center text-[15px] text-accent-strong">장르를 불러오지 못했어요. 새로고침해 주세요.</p>;
 
   // 순서대로 저장돼요 (user_favorite_genres.sort_order)
   const toggleGenre = (id: number) =>

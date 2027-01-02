@@ -34,10 +34,10 @@ const SOURCES: Record<NonNullable<WishlistItem["source"]>, string> = {
 export function WishlistView() {
   const [filter, setFilter] = useState<WishlistFilter>("UNRATED");
   return (
-    <div className="mx-auto flex w-full max-w-[760px] flex-col gap-6">
-      <div className="flex flex-col gap-2">
-        <h1 className="text-[28px] font-extrabold tracking-tight sm:text-4xl">들어볼래요</h1>
-        <p className="text-[15px] text-muted">들어 본 곡에 별점을 남기면 평가 전 목록에서 빠져요.</p>
+    <div className="mx-auto flex w-full max-w-[760px] flex-col gap-8">
+      <div className="flex flex-col gap-3">
+        <h1 className="text-[22px] font-extrabold tracking-tight sm:text-5xl sm:leading-tight">들어볼래요</h1>
+        <p className="text-[15px] text-ink-sub">들어 본 곡에 별점을 남기면 평가 전 목록에서 빠져요.</p>
       </div>
       <Chips label="평가 여부" options={FILTERS} value={filter} onChange={setFilter} />
       <WishlistPages key={filter} filter={filter} />
@@ -73,7 +73,7 @@ function WishlistPages({ filter }: { filter: WishlistFilter }) {
       errorMessage={() => "담은 곡을 불러오지 못했어요. 다시 시도해 주세요."}
       header={(first) =>
         first.totalElements > 0 && (
-          <p className="text-[13px] text-muted">{Math.max(0, first.totalElements - removed.size).toLocaleString("ko-KR")}곡, 최근 담은 순</p>
+          <p className="text-[13px] text-ink-sub">{Math.max(0, first.totalElements - removed.size).toLocaleString("ko-KR")}곡, 최근 담은 순</p>
         )
       }
     />
@@ -117,7 +117,7 @@ function WishlistRow({ item, inWishlist, onChange }: WishlistRowProps) {
           <span className="min-w-0 flex-1">
             <span className="block truncate text-[15px] font-medium group-hover:underline">{track.title}</span>
             <span className="block truncate text-[13px] text-ink-sub">{track.artistName}</span>
-            {source && <span className="block truncate text-xs text-muted">{SOURCES[source]}</span>}
+            {source && <span className="block truncate text-[13px] text-ink-sub">{SOURCES[source]}</span>}
           </span>
           {myScore !== null && <ScoreBadge score={myScore} />}
         </Link>
@@ -130,7 +130,7 @@ function WishlistRow({ item, inWishlist, onChange }: WishlistRowProps) {
           aria-label={`${track.title} 들어볼래요`}
           className="grid size-12 shrink-0 place-items-center rounded-full hover:bg-ink/5"
         >
-          <BookmarkIcon filled={inWishlist} className={`size-5 ${inWishlist ? "text-accent" : "text-muted"}`} />
+          <BookmarkIcon filled={inWishlist} className={`size-5 ${inWishlist ? "text-accent" : "text-ink-sub"}`} />
         </button>
       </div>
       {failed && (

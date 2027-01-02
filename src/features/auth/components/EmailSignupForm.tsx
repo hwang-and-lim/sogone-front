@@ -96,7 +96,7 @@ export function EmailSignupForm({ onSuccess, onSwitch }: EmailSignupFormProps) {
   const allRequired = terms.service && terms.privacy && terms.marketing;
 
   return (
-    <form onSubmit={submit} className="flex flex-col gap-6" noValidate>
+    <form onSubmit={submit} className="flex flex-col gap-8" noValidate>
       <TextField
         label="이메일"
         type="email"
@@ -183,7 +183,7 @@ export function EmailSignupForm({ onSuccess, onSwitch }: EmailSignupFormProps) {
       </fieldset>
 
       {errors.form && (
-        <p role="alert" className="text-sm font-semibold text-accent-strong">
+        <p role="alert" className="text-[15px] font-semibold text-accent-strong">
           {errors.form}
         </p>
       )}
@@ -213,7 +213,7 @@ function InlineAction({
       disabled={disabled || loading}
       aria-busy={loading || undefined}
       onClick={onClick}
-      className="tap-target -mr-2 inline-flex h-8 items-center gap-2 shrink-0 rounded-full bg-ink px-4 text-xs font-bold text-white transition hover:bg-ink/85 disabled:bg-ink/25"
+      className="tap-target -mr-2 inline-flex h-8 items-center gap-2 shrink-0 rounded-full bg-ink px-4 text-[13px] font-bold text-white transition hover:bg-ink/85 disabled:bg-ink/25"
     >
       {loading && <Spinner className="size-3" />}
       {children}

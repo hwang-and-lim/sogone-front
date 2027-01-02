@@ -8,7 +8,7 @@ import { useHiddenBy } from "@/features/moderation/hidden";
 import { ARTWORK_QUALITY, artworkSrc, fallbackGradient } from "@/lib/artwork";
 import type { CollectionCard } from "../types";
 
-export const COLLECTION_GRID = "grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 lg:grid-cols-5";
+export const COLLECTION_GRID = "grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5";
 
 type CollectionCoverProps = { seed: number; urls: (string | null)[]; sizes: string; className?: string };
 
@@ -43,7 +43,7 @@ export function CollectionTile({ collection, mine = false }: CollectionTileProps
     <li className="min-w-0">
       <Link href={`/collections/${collectionId}`} prefetch={false} className="group block">
         <CollectionCover seed={collectionId} urls={coverArtworkUrls} sizes="(min-width: 640px) 200px, 45vw" />
-        <p className="mt-2 truncate text-base font-semibold group-hover:underline">{title}</p>
+        <p className="mt-2 truncate text-[15px] font-semibold group-hover:underline">{title}</p>
         <p className="truncate text-[13px] text-ink-sub">
           {itemCount}곡, {mine ? visibilityLabel(isPublic) : user.nickname}
         </p>

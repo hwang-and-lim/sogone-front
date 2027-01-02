@@ -58,7 +58,7 @@ export function TagPicker({ appleId, labelledBy, selected, onChange }: TagPicker
               aria-pressed={active}
               disabled={full && !active}
               onClick={() => toggle(name)}
-              className={`h-12 rounded-full px-4 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 ${
+              className={`h-12 min-w-12 rounded-btn px-4 text-[15px] font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 ${
                 active ? "bg-ink text-white" : "glass text-ink hover:bg-white/70"
               }`}
             >
@@ -70,7 +70,7 @@ export function TagPicker({ appleId, labelledBy, selected, onChange }: TagPicker
           type="button"
           disabled={full}
           onClick={() => setTyping(true)}
-          className="inline-flex h-12 items-center gap-2 rounded-full border border-dashed border-ink/40 px-4 text-sm font-semibold text-ink-sub hover:text-ink disabled:cursor-not-allowed disabled:opacity-50"
+          className="inline-flex h-12 items-center gap-2 rounded-btn border border-dashed border-ink/40 px-4 text-[15px] font-semibold text-ink-sub hover:text-ink disabled:cursor-not-allowed disabled:opacity-50"
         >
           <PlusIcon className="size-4" />
           직접 입력

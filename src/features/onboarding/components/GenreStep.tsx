@@ -8,7 +8,7 @@ import { CheckBadge, StepFooter, StepHeader } from "./parts";
 
 export const MIN_GENRES = 3;
 
-const GENRE_GRID = "mt-6 grid grid-cols-2 gap-2 sm:grid-cols-4";
+const GENRE_GRID = "mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4";
 
 type GenreStepProps = {
   /** null이면 불러오는 중이에요 */
@@ -45,7 +45,7 @@ export function GenreStep({ genres, selected, onToggle, onNext }: GenreStepProps
                   on ? "outline-2 -outline-offset-2 outline-accent" : ""
                 }`}
               >
-                <span className="absolute left-4 top-4 text-base font-bold">{genre.name}</span>
+                <span className="absolute left-4 top-4 text-[15px] font-bold">{genre.name}</span>
                 {on && <CheckBadge className="absolute left-4 top-[50px] size-6" />}
                 <GenreCover genre={genre} className="right-[-10px] top-[38px] size-14" />
               </button>
@@ -55,7 +55,7 @@ export function GenreStep({ genres, selected, onToggle, onNext }: GenreStepProps
       </ul>
 
       <StepFooter>
-        <p className="text-[13px] text-muted" aria-live="polite">
+        <p className="text-[13px] text-ink-sub" aria-live="polite">
           {selected.length}개 골랐어요
         </p>
         <Button onClick={onNext} disabled={selected.length < MIN_GENRES}>

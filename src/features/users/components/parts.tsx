@@ -41,7 +41,7 @@ export function RatedCover({ rating }: { rating: UserRating }) {
     <li className="min-w-0">
       <Link href={item.href} prefetch={false} className="group block">
         <Artwork seed={item.appleId} artworkUrl={item.artworkUrl} alt="" sizes="(min-width: 640px) 140px, 45vw" vinyl />
-        <p className="mt-2 truncate text-sm font-medium group-hover:underline">{item.title}</p>
+        <p className="mt-2 truncate text-[15px] font-medium group-hover:underline">{item.title}</p>
         <ScoreBadge score={rating.score} />
       </Link>
     </li>
@@ -116,13 +116,13 @@ type SectionProps = {
 
 export function ProfileSection({ id, title, moreHref, action, children }: SectionProps) {
   return (
-    <section aria-labelledby={id} className="flex min-w-0 flex-col gap-2">
+    <section aria-labelledby={id} className="flex min-w-0 flex-col gap-3">
       <div className="flex items-center justify-between gap-4">
         <h2 id={id} className="min-w-0 scroll-mt-24 text-lg font-bold tracking-tight break-words sm:text-[22px]">
           {title}
         </h2>
         {moreHref && (
-          <Link href={moreHref} prefetch={false} aria-label={`${title} 더보기`} className="-my-2 flex h-12 min-w-12 shrink-0 items-center justify-end text-[13px] text-muted hover:text-ink">
+          <Link href={moreHref} prefetch={false} aria-label={`${title} 더보기`} className="-my-2 flex h-12 min-w-12 shrink-0 items-center justify-end text-[13px] text-ink-sub hover:text-ink">
             더보기
           </Link>
         )}

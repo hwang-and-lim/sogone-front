@@ -32,8 +32,8 @@ export function ReviewListView({ target, appleId }: { target: RatingTarget; appl
   const [version, setVersion] = useState(0);
 
   return (
-    <section className="glass-card flex flex-col gap-6 rounded-[20px] p-6">
-      <h1 className="text-2xl font-extrabold sm:text-[32px]">리뷰</h1>
+    <section className="glass-card flex flex-col gap-8 card-20 card-p-4">
+      <h1 className="-mb-5 text-[22px] font-extrabold">리뷰</h1>
 
       <div className="flex flex-wrap items-center gap-x-4 gap-y-6">
         {detail.status === "loading" ? (
@@ -57,7 +57,7 @@ export function ReviewListView({ target, appleId }: { target: RatingTarget; appl
             </div>
             <span className="min-w-0">
               <span className="block truncate text-lg font-bold group-hover:underline">{subject?.title ?? (target === "albums" ? "앨범으로 돌아가기" : "곡으로 돌아가기")}</span>
-              <span className="block truncate text-sm text-ink-sub">{subject?.artistName}</span>
+              <span className="block truncate text-[15px] text-ink-sub">{subject?.artistName}</span>
             </span>
           </Link>
         )}
@@ -75,7 +75,7 @@ export function ReviewListView({ target, appleId }: { target: RatingTarget; appl
               type="button"
               aria-pressed={sort === value}
               onClick={() => setSort(value)}
-              className={`h-12 rounded-full px-4 text-sm font-semibold transition ${
+              className={`h-12 min-w-12 rounded-btn px-4 text-[15px] font-semibold transition ${
                 sort === value ? "bg-ink text-white" : "glass text-ink hover:bg-white/70"
               }`}
             >
@@ -138,14 +138,14 @@ function ReviewPages({ target, appleId, sort }: { target: RatingTarget; appleId:
 
   return (
     <>
-      <p className="pt-2 text-[13px] text-muted">전체 {first.data.totalElements.toLocaleString("ko-KR")}개</p>
-      <ul className="divide-y divide-line">
+      <p className="pt-2 text-[13px] text-ink-sub">전체 {first.data.totalElements.toLocaleString("ko-KR")}개</p>
+      <ul className="flex flex-col gap-0.5 divide-y divide-line">
         {reviews.map((review) => (
           <ReviewRow key={review.ratingId} target={target} review={review} showDate />
         ))}
       </ul>
       {failed && (
-        <p role="alert" className="text-center text-sm font-semibold text-accent-strong">
+        <p role="alert" className="text-center text-[15px] font-semibold text-accent-strong">
           다음 리뷰를 불러오지 못했어요. 다시 눌러 주세요.
         </p>
       )}
@@ -160,7 +160,7 @@ function ReviewPages({ target, appleId, sort }: { target: RatingTarget; appleId:
 
 export function ReviewListSkeleton() {
   return (
-    <div className="glass-card rounded-[20px] p-6">
+    <div className="glass-card card-20 card-p-4">
       <ReviewRowsSkeleton />
     </div>
   );

@@ -39,13 +39,13 @@ export function MusicRow({ item, score = null }: MusicRowProps) {
         <Artwork seed={music.appleId} artworkUrl={music.artworkUrl} alt="" sizes="48px" className="w-12 shrink-0" />
         <span className="min-w-0 flex-1">
           <span className="block truncate text-[15px] font-medium group-hover:underline">{music.title}</span>
-          <span className="block truncate text-[13px] text-muted">
+          <span className="block truncate text-[13px] text-ink-sub">
             {item.kind === "ALBUM" && "앨범, "}
             {music.artistName}
           </span>
         </span>
         {score !== null && (
-          <span className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold">
+          <span className="inline-flex shrink-0 items-center gap-2 text-[15px] font-semibold">
             <StarIcon className="size-3 text-accent" />
             <span className="sr-only">글쓴이의 별점</span>
             {scoreLabel(score)}
@@ -59,7 +59,7 @@ export function MusicRow({ item, score = null }: MusicRowProps) {
 
 export function AttachmentList({ attachments }: { attachments: PostAttachment[] }) {
   return (
-    <ul>
+    <ul className="flex flex-col gap-0.5">
       {attachments.map((item) => (
         <MusicRow key={pickedKey(item)} item={item} score={item.authorScore} />
       ))}

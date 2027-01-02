@@ -28,7 +28,7 @@ export function EmailAuthModal({ mode, onModeChange, onClose }: EmailAuthModalPr
 
 export function SwitchLink({ question, action, onClick }: { question: string; action: string; onClick: () => void }) {
   return (
-    <p className="text-center text-sm text-ink-sub">
+    <p className="text-center text-[15px] text-ink-sub">
       {question}{" "}
       <button type="button" onClick={onClick} className="tap-target font-bold text-accent-strong hover:underline">
         {action}

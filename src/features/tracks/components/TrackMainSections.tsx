@@ -12,7 +12,7 @@ function SectionTitle({ children, more }: { children: React.ReactNode; more?: st
     <div className="flex items-center justify-between">
       <h2 className="text-lg font-bold sm:text-[22px]">{children}</h2>
       {more && (
-        <Link href={more} prefetch={false} className="-my-2 flex h-12 min-w-12 items-center justify-end text-[13px] text-muted hover:text-ink">
+        <Link href={more} prefetch={false} className="-my-2 flex h-12 min-w-12 items-center justify-end text-[13px] text-ink-sub hover:text-ink">
           더보기
         </Link>
       )}
@@ -34,13 +34,13 @@ export function ReviewPreview({ target, appleId, reviews, total }: ReviewPreview
       </SectionTitle>
       {reviews.status === "loading" && total > 0 && <ReviewRowsSkeleton />}
       {reviews.status === "error" && (
-        <p className="mt-2 text-sm text-muted">리뷰를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.</p>
+        <p className="mt-3 text-[13px] text-ink-sub">리뷰를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.</p>
       )}
       {isEmpty && (
-        <p className="mt-2 text-sm text-muted">아직 리뷰가 없어요. 첫 리뷰를 남겨 보세요.</p>
+        <p className="mt-3 text-[13px] text-ink-sub">아직 리뷰가 없어요. 첫 리뷰를 남겨 보세요.</p>
       )}
       {reviews.data && reviews.data.length > 0 && (
-        <ul className="mt-2 divide-y divide-line">
+        <ul className="mt-3 flex flex-col gap-0.5 divide-y divide-line">
           {reviews.data.map((review) => (
             <ReviewRow key={review.ratingId} target={target} review={review} />
           ))}
@@ -50,7 +50,7 @@ export function ReviewPreview({ target, appleId, reviews, total }: ReviewPreview
   );
 }
 
-const SIMILAR_GRID = "mt-2 grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-4";
+const SIMILAR_GRID = "mt-3 grid grid-cols-2 gap-4 sm:grid-cols-4";
 
 /** 비슷한 곡. items가 null이면 불러오는 중이에요 */
 export function SimilarTracks({ items }: { items: SimilarTrack[] | null }) {

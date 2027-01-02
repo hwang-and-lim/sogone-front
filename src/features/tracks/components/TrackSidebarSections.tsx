@@ -21,16 +21,16 @@ export function RatingDistribution({ rating }: { rating: RatingDetail }) {
   return (
     <section>
       <SideHeading>별점 분포</SideHeading>
-      <ul className="mt-2 flex flex-col gap-2">
+      <ul className="mt-3 flex flex-col gap-0.5">
         {[5, 4, 3, 2, 1].map((star) => {
           const n = stars[star - 1];
           const percent = total === 0 ? 0 : Math.round((n / total) * 100);
           return (
-            <li key={star} className="flex items-center gap-2 text-[13px] text-muted">
+            <li key={star} className="flex h-8 items-center gap-2 text-[13px] text-ink-sub">
               <span className="w-7 shrink-0">{star}점</span>
               <span className="glass h-2 flex-1 overflow-hidden rounded">
                 <span
-                  className={`block h-full rounded ${n > 0 && strong.includes(n) ? "bg-ink" : "bg-muted"}`}
+                  className={`block h-full rounded ${n > 0 && strong.includes(n) ? "bg-ink" : "bg-ink-sub"}`}
                   style={{ width: `${percent}%` }}
                 />
               </span>
@@ -48,13 +48,13 @@ export function TopTags({ tags }: { tags: TrackDetail["topTags"] }) {
   return (
     <section>
       <SideHeading>많이 붙은 태그</SideHeading>
-      <ul className="mt-2 flex flex-wrap gap-2">
+      <ul className="mt-3 flex flex-wrap gap-2">
         {tags.map((tag) => (
           <li key={tag.id}>
             <Link
               href={`/tags/${tag.id}`}
               prefetch={false}
-              className="glass inline-flex h-12 items-center rounded-full px-4 text-[13px] font-medium ring-1 ring-line ring-inset hover:bg-white/60"
+              className="glass inline-flex h-12 items-center rounded-btn px-4 text-[13px] font-medium ring-1 ring-line ring-inset hover:bg-white/60"
             >
               #{tag.name}
             </Link>
@@ -78,7 +78,7 @@ export function ListenLinks({ trackId, links }: { trackId?: string; links: Strea
     <section>
       <SideHeading>다른 앱에서 듣기</SideHeading>
       {links ? (
-        <ul className="mt-2 grid grid-cols-2 gap-2">
+        <ul className="mt-3 grid grid-cols-2 gap-2">
           {SERVICES.map(({ key, service, label, icon, className }) =>
             links[key] ? (
               <li key={key}>
@@ -89,7 +89,7 @@ export function ListenLinks({ trackId, links }: { trackId?: string; links: Strea
                   onClick={() => {
                     if (trackId) reportListen({ appleId: trackId, eventType: "OUTBOUND_CLICK", service, screen: "TRACK" });
                   }}
-                  className={`tap-target flex h-11 items-center gap-2 rounded-full px-2 text-sm font-bold whitespace-nowrap transition hover:scale-[1.02] min-[360px]:px-4 ${className}`}
+                  className={`tap-target flex h-11 items-center gap-2 rounded-btn px-2 text-[15px] font-bold whitespace-nowrap transition hover:scale-[1.02] min-[360px]:px-4 ${className}`}
                 >
                   <Image src={icon} alt="" width={22} height={22} unoptimized className="size-[22px] shrink-0" />
                   <span className="min-w-0 flex-1 truncate">{label}</span>
@@ -100,7 +100,7 @@ export function ListenLinks({ trackId, links }: { trackId?: string; links: Strea
           )}
         </ul>
       ) : (
-        <p className="mt-2 text-[13px] text-muted">Apple Music에서 내려간 곡이라 링크를 보여 드릴 수 없어요.</p>
+        <p className="mt-3 text-[13px] text-ink-sub">Apple Music에서 내려간 곡이라 링크를 보여 드릴 수 없어요.</p>
       )}
     </section>
   );
@@ -115,7 +115,7 @@ export function RelatedPosts({ posts }: { posts: PostCard[] | null }) {
     <section>
       <SideHeading>이 곡이 추천된 글</SideHeading>
       {!shown && <RowsSkeleton label="추천된 글을 불러오는 중" rows={2} />}
-      <ul>
+      <ul className="flex flex-col gap-0.5">
         {shown?.map((post) => {
           const first = post.attachments[0];
           const art = first?.kind === "TRACK" ? first.track : first?.album;
@@ -136,7 +136,7 @@ export function RelatedPosts({ posts }: { posts: PostCard[] | null }) {
                     {post.user.nickname}님의 추천 {post.attachments.length}곡
                   </p>
                 </div>
-                <span className="flex shrink-0 h-6 items-center gap-2 text-[13px] text-muted">
+                <span className="flex shrink-0 h-6 items-center gap-2 text-[13px] text-ink-sub">
                   <HeartIcon className="size-3.5" />
                   {post.likeCount}
                 </span>

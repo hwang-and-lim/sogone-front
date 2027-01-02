@@ -79,7 +79,7 @@ function EditForm({ profile, onClose, onSaved }: Omit<ProfileEditModalProps, "op
   };
 
   return (
-    <form onSubmit={submit} noValidate className="flex flex-col gap-6">
+    <form onSubmit={submit} noValidate className="flex flex-col gap-8">
       <PhotoField profile={profile} photo={photo} error={photoError} disabled={saving} onChange={setPhoto} onError={setPhotoError} />
       <TextField
         label="닉네임"
@@ -101,14 +101,14 @@ function EditForm({ profile, onClose, onSaved }: Omit<ProfileEditModalProps, "op
           rows={3}
           placeholder="어떤 음악을 좋아하는지 적어 보세요"
           aria-describedby={`${bioId}-count`}
-          className="glass resize-none rounded-[14px] p-4 text-[15px] outline-none placeholder:text-muted focus-visible:outline-2 focus-visible:outline-accent/50"
+          className="glass resize-none rounded-[14px] p-4 text-[15px] outline-none placeholder:text-ink-sub focus-visible:outline-2 focus-visible:outline-accent/50"
         />
-        <p id={`${bioId}-count`} className={`text-right text-xs ${bioLength > MAX_BIO ? "font-semibold text-accent-strong" : "text-muted"}`}>
+        <p id={`${bioId}-count`} className={`text-right text-[13px] ${bioLength > MAX_BIO ? "font-semibold text-accent-strong" : "text-ink-sub"}`}>
           {bioLength}/{MAX_BIO}
         </p>
       </div>
       {error && (
-        <p role="alert" className="text-sm font-semibold text-accent-strong">
+        <p role="alert" className="text-[15px] font-semibold text-accent-strong">
           {error}
         </p>
       )}
@@ -155,8 +155,8 @@ function PhotoField({ profile, photo, error, disabled, onChange, onError }: Phot
 
   return (
     <div role="group" aria-label="프로필 사진" className="flex items-center gap-4">
-      <UserAvatar user={{ nickname: profile.nickname, profileImageUrl: shownUrl }} className="size-[88px] text-[30px]" />
-      <div className="flex min-w-0 flex-col gap-2">
+      <UserAvatar user={{ nickname: profile.nickname, profileImageUrl: shownUrl }} className="size-[88px] text-[22px]" />
+      <div className="flex min-w-0 flex-col gap-3">
         <div className="flex flex-wrap gap-2">
           <input ref={inputRef} type="file" accept={IMAGE_TYPES.join(",")} onChange={pick} hidden />
           <Button variant="glass" disabled={disabled} aria-describedby={hintId} onClick={() => inputRef.current?.click()} className="px-4! font-semibold">
@@ -168,7 +168,7 @@ function PhotoField({ profile, photo, error, disabled, onChange, onError }: Phot
             </Button>
           )}
         </div>
-        <p id={hintId} role={error ? "alert" : undefined} className={`text-[13px] ${error ? "font-semibold text-accent-strong" : "text-muted"}`}>
+        <p id={hintId} role={error ? "alert" : undefined} className={`text-[13px] ${error ? "font-semibold text-accent-strong" : "text-ink-sub"}`}>
           {error ?? "JPG나 PNG, 10MB까지"}
         </p>
       </div>
