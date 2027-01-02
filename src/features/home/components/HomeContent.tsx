@@ -6,7 +6,6 @@ import { ApiError } from "@/lib/api/client";
 import { useAsync } from "@/hooks/useAsync";
 import { addToWishlist, getHome, removeFromWishlist, reportImpression } from "../api";
 import type { HomeResponse, RecommendationItem } from "../types";
-import { CommunitySection } from "./CommunitySection";
 import { ForYouSection } from "./ForYouSection";
 import { Greeting } from "./Greeting";
 import { HomeSkeleton } from "./HomeSkeleton";
@@ -47,10 +46,6 @@ function HomeView({ data }: { data: HomeResponse }) {
             <TrackCardSection key={section.section} section={section} />
           ),
         )
-      )}
-
-      {data.community.posts.length > 0 && (
-        <CommunitySection title={data.community.title} posts={data.community.posts.slice(0, 3)} />
       )}
     </div>
   );
